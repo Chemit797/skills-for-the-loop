@@ -1,0 +1,2 @@
+# Keep the SHA-256 of example files stable across operating systems.
+* text=auto eol=lf

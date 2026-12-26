@@ -1,0 +1,10 @@
+# Keep research inputs and local credentials out of commits.
+/local/
+.env
+.env.*
+
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db

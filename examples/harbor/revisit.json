@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-05-05T08:00:00Z",
+  "rows": [
+    {
+      "table": "回访专栏",
+      "id": "2",
+      "url": "https://xq26.example.invalid/notes/",
+      "status": "ok",
+      "version": "index-2",
+      "path": "notes/index.md",
+      "sha256": "c7ebd919f345c69ecc0782b6910e3d87ebbd14274e7893841021bbed4256bfb0",
+      "local": "notes/index-2.md"
+    },
+    {
+      "table": "回访仓库",
+      "id": "2",
+      "repo": "xq26-demo/harbor",
+      "status": "ok",
+      "version": "3c2d71f06bdea4c871a03dc415d8fe21d0830ba9",
+      "path": "README.md",
+      "sha256": "8c66b13c25218e66510792d5eae08b7b2fb249289736305c1ae9a5be96278648",
+      "local": "repo/README.md"
+    },
+    {
+      "table": "回访仓库",
+      "id": "3",
+      "repo": "xq26-demo/harbor",
+      "status": "ok",
+      "version": "3c2d71f06bdea4c871a03dc415d8fe21d0830ba9",
+      "path": "reports/README.md",
+      "sha256": "47e40dbc6f7f51d03917f4cbf149ce716d3bd49a66c95c2511687c2b834c24cd",
+      "local": "repo/reports/README.md"
+    },
+    {
+      "table": "回访榜单",
+      "id": "2",
+      "url": "https://xq26.example.invalid/board",
+      "status": "ok",
+      "version": "board-1",
+      "path": "board.md",
+      "sha256": "eb9136325f7cebbeb5922eeeaaed8249c0b4981560f98fca7d4cc80fc6e2644c",
+      "local": "board.md"
+    }
+  ]
+}
