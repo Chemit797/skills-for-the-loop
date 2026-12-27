@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "items/data/附件/east/routes.csv",
+      "bytes": 81,
+      "sha256": "01a336e138e089cef1b1bc731f22d3f3ba848d24b98d0ac1b07144888434d5ea"
+    },
+    {
+      "path": "items/code/附件/r2/route.sql",
+      "bytes": 231,
+      "sha256": "a13fe5e485428348d1aef22ae1ddb68b72934cf55324485b8ed271f83343c431"
+    },
+    {
+      "path": "items/code/附件/job.json",
+      "bytes": 437,
+      "sha256": "ceaed963ae673439967405f5e4f284525b8f64a070e10c3bd19e4dd7b338c8bd"
+    },
+    {
+      "path": "items/evaluation/附件/report.csv",
+      "bytes": 52,
+      "sha256": "0e85a71354754aa1b7347e18032122b423fa683bf749e9df025491d11e0091fb"
+    }
+  ]
+}

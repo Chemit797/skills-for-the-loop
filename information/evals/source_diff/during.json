@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-01-02T08:00:00Z",
+  "complete": false,
+  "rows": [
+    {
+      "table": "中途检查",
+      "id": "7",
+      "repo": "DEMO/stable",
+      "status": "unreachable"
+    }
+  ]
+}

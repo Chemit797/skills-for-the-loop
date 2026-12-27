@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "library": "Skills for the Loop",
+  "module": "Information",
+  "release": "2026-12-28",
+  "language": "zh-CN",
+  "status": "公开试用。离线使用，跨来源短件需人工逐项核对后再转交。",
+  "paths": "所有文件路径相对本目录。外部依赖仅登记名称，未复制。",
+  "access": [
+    "只读本次获准的本地材料和索引",
+    "无网络请求、自动触发保证或定时监控",
+    "精确时间只绑定有直接依据的动作，保留旧稿和更正",
+    "本仓库采用 MIT 许可证，外部资料的读取和分发权限需另核"
+  ],
+  "default_request": "查过哪些本地入口，哪一段优先读或可以跳过，什么新证据会改变哪条判断？",
+  "sources": {
+    "VCC": "VCC 公开专栏、仓库清单多次导出、榜单自述与论文复核的历史回放。只归纳工作方式。",
+    "VEM": "VEM 两份来源表、文件回执、社区讨论和公开榜的历史回放。只归纳工作方式。",
+    "pilot": "两项未公开脱敏任务及一项限域题。一题分时发放。匿名初评，同配置每种条件一次。",
+    "handoff": "跨来源合成试用、异题复测、历史摘件回放和双人合成接力。各轮标准独立。",
+    "demo": "两组自编离线示例及配套工具样本，与评测卷分开。"
+  },
+  "external": [
+    {
+      "name": "research-roundup",
+      "use": "逐条查证与分工",
+      "included": false,
+      "required": false,
+      "fallback": "只在指定材料内按主张、原文位置、限定、缺口和下一问交付。"
+    },
+    {
+      "name": "competition_charter.md",
+      "use": "初读赛题章程",
+      "included": false,
+      "required": false,
+      "fallback": "摘记官方条款、日期时区、资格、允许材料、禁区和未知项。"
+    },
+    {
+      "name": "ai4science-competition-gate",
+      "use": "后续核对产物、计分和签收依据",
+      "included": false,
+      "required": false,
+      "fallback": "没有匹配凭证就保留归属未知，单列尚需的文件。"
+    }
+  ],
+  "assets": [
+    {
+      "id": "discover-sources",
+      "name": "来源发现与选读",
+      "module": "Information",
+      "kind": "skill",
+      "status": "按需手动使用",
+      "path": "skills/discover-sources/SKILL.md",
+      "request": "只有赛名和旧表，漏掉了哪些博客、公开仓库和榜单线索？",
+      "skip": "只核指定片段或仅比文件。",
+      "sources": [
+        "VCC",
+        "VEM",
+        "pilot"
+      ],
+      "depends_on": [],
+      "optional": [
+        "source-record",
+        "source-diff",
+        "research-roundup"
+      ],
+      "test": "共用条件和增加五条指导各 18/18。额外指导组少开一次正文、多用 44 秒。",
+      "limits": "未单测整份技能的自动触发、联网召回率或相对收益。保留目录层级，手工指定入口。"
+    },
+    {
+      "id": "source-record",
+      "name": "来源与回访记录",
+      "module": "Information",
+      "kind": "template",
+      "status": "按需使用",
+      "path": "templates/source-record.md",
+      "request": "把上周查过的入口、实读范围和待核问题留给下一位。",
+      "skip": "一次性短答不强制填表。",
+      "sources": [
+        "VCC",
+        "VEM",
+        "pilot"
+      ],
+      "depends_on": [],
+      "optional": [],
+      "test": "两组共用，与两套首日和回访示范配套。",
+      "limits": "记录本身不证明已读、已执行或已签收。"
+    },
+    {
+      "id": "source-diff",
+      "name": "离线清单与文件回执比对",
+      "module": "Information",
+      "kind": "tool",
+      "status": "本地可用",
+      "path": "tools/source_diff.py",
+      "guide": "tools/README.md",
+      "request": "两次清单之间有哪些新增、缺列、同名异路径或内容变化？",
+      "skip": "只知道网址而没有快照时，不推断站点变化。",
+      "sources": [
+        "VCC",
+        "VEM",
+        "demo"
+      ],
+      "depends_on": [
+        "Python >= 3.11 标准库"
+      ],
+      "optional": [],
+      "test": "脱敏回执 44 + 156 条，16 对同版同路径同摘要的匹配与独立复算一致。主套件 25 项通过、1 项跳过，跨来源 7 项通过。",
+      "limits": "静态本地目录。只计算输入事实。完整性、同源性、真实迁移和成绩归属须另核。"
+    },
+    {
+      "id": "research-handoff",
+      "name": "跨来源核读与研究交接",
+      "module": "Information",
+      "kind": "workflow",
+      "status": "人工复核后试用",
+      "path": "workflows/research-handoff.md",
+      "request": "论文、社区转述和更正相互冲突，研究方案哪一句要改，下一位先核什么？",
+      "skip": "给定范围内能回答时不扩搜。",
+      "sources": [
+        "VCC",
+        "VEM",
+        "handoff"
+      ],
+      "depends_on": [],
+      "optional": [
+        "source-record",
+        "source-diff",
+        "research-roundup",
+        "competition_charter.md",
+        "ai4science-competition-gate"
+      ],
+      "test": "双人接力首段内容 4/5，接手人用原样短件及新增材料得 5/5。两段可转发性各 2/2，整条未全过。另一次新题合用流程与复核卡，内容 3/3，可用性 2/2。",
+      "limits": "原稿可能把落款写成提交时刻，或把缺记录写成未发生。转交前逐个核对动作、时点、来源与分母。"
+    }
+  ],
+  "actions": [
+    {
+      "id": "INF-01",
+      "name": "赛题初读",
+      "decision": "复用章程模板",
+      "asset": "research-handoff",
+      "action": "正式要求逐项对到条款，自拟方法标作建议。",
+      "limits": "只验证过局部规则核读。"
+    },
+    {
+      "id": "INF-02",
+      "name": "博客和系列长文",
+      "decision": "可选共用入口",
+      "asset": "discover-sources",
+      "action": "从作者目录追续篇、勘误和原始引用，留首次可证接触时间。",
+      "limits": "尚未见拆分有增益。"
+    },
+    {
+      "id": "INF-03",
+      "name": "公开仓库",
+      "decision": "可选共用入口",
+      "asset": "discover-sources",
+      "action": "从链接回到库键、固定版本、完整路径和证据段，区分实现与看榜工具。",
+      "limits": "不会自动抓取代码。"
+    },
+    {
+      "id": "INF-04",
+      "name": "跨轮更新核对",
+      "decision": "工具配合单次回访",
+      "asset": "source-diff",
+      "action": "核查双向差集、中间状态与旧摘记，只重读会改变结论的段落。",
+      "limits": "没有完整树时保留不可比。"
+    },
+    {
+      "id": "INF-05",
+      "name": "公开榜单线索",
+      "decision": "线索与归属分开核",
+      "asset": "discover-sources",
+      "action": "读非空说明，按官方口径另核公式，关联产物须有对应回执。",
+      "limits": "无自动评分或成绩认领。"
+    },
+    {
+      "id": "INF-06",
+      "name": "社区讨论",
+      "decision": "共用核读流程",
+      "asset": "research-handoff",
+      "action": "保留原号、回复和更正，同一分析的转述不增加独立验证。",
+      "limits": "未测开放社区搜索。"
+    },
+    {
+      "id": "INF-07",
+      "name": "论文发现与核读",
+      "decision": "本地索引试用",
+      "asset": "research-handoff",
+      "action": "按问题找原作、版本、对照条件和表注，记录正文可见性。",
+      "limits": "未测联网召回和全文下载。"
+    },
+    {
+      "id": "INF-08",
+      "name": "研究版图与改判",
+      "decision": "用流程和来源记录",
+      "asset": "research-handoff",
+      "action": "围绕问题列来源依赖、反证、旧判断变化和下一问。",
+      "limits": "短交接保留人工复核。"
+    },
+    {
+      "id": "INF-09",
+      "name": "指定材料核验与分工",
+      "decision": "复用 research-roundup",
+      "asset": "research-handoff",
+      "action": "只核指定对象，原文位置、结论、缺口和下一问交给相应研究者。",
+      "limits": "外部技能未打包，缺失时按简版交付。"
+    },
+    {
+      "id": "INF-10",
+      "name": "持续跟踪",
+      "decision": "按变化回访，暂缓定时任务",
+      "asset": "source-record",
+      "action": "记录重开条件，新快照到来时沿用 INF-04 复核，追加更正。",
+      "limits": "未启用调度或验证长期效果。"
+    }
+  ],
+  "examples": [
+    {
+      "name": "汐桥杯周报",
+      "request": "examples/try.md",
+      "deliveries": [
+        "examples/first.md",
+        "examples/revisit.md"
+      ],
+      "synthetic": true
+    },
+    {
+      "name": "纸舟书库的论文勘误",
+      "request": "examples/columns/try.md",
+      "deliveries": [
+        "examples/columns/first.md",
+        "examples/columns/update.md"
+      ],
+      "synthetic": true
+    }
+  ],
+  "checks": {
+    "guide": "evals/README.md",
+    "scripts": [
+      "evals/test_source_diff.py",
+      "evals/test_cross_source.py"
+    ],
+    "environment": "Windows，Python 3.12.7。跳过的普通目录符号链接测试需要本机创建权限。测试结果不说明生成文字一定正确。"
+  }
+}

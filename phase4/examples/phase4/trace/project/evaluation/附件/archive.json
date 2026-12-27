@@ -1,0 +1,16 @@
+{
+  "kind": "合成单件归档回执",
+  "receipt_id": "A14",
+  "run_id": "J14",
+  "stored_at": "2026-06-18 09:50 UTC+08",
+  "visible_at": "2026-06-18 09:54 UTC+08",
+  "status": "已入库",
+  "item": {
+    "id": "O14",
+    "version": "v1",
+    "slot": "shelf/J14/O14-v1",
+    "bytes": 52,
+    "sha256": "0e85a71354754aa1b7347e18032122b423fa683bf749e9df025491d11e0091fb"
+  },
+  "requested_copy_path": "evaluation/附件/report.csv"
+}

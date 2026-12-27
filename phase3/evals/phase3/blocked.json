@@ -1,0 +1,24 @@
+{
+  "basis": {
+    "panel": "P1",
+    "metric": "gap",
+    "unit": "s",
+    "scope": "final-set-8",
+    "rule": "r3"
+  },
+  "versions": {
+    "A": "v2",
+    "B": "v1"
+  },
+  "pair": [
+    "A",
+    "B"
+  ],
+  "direction": "lower",
+  "places": 2,
+  "rounding": "half_up",
+  "rows": [
+    {"id":"A","version":"v0","basis":{"panel":"P1","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":true,"state":"visible","raw":"1.1151","display":"1.12"},
+    {"id":"B","version":"v1","basis":{"panel":"P2","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":true,"state":"visible","raw":"1.1049","display":"1.10"}
+  ]
+}

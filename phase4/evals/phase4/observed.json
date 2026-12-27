@@ -1,0 +1,1101 @@
+{
+  "python": "3.12.7",
+  "platform": "win32",
+  "suite": {
+    "passed": 41,
+    "skipped": [],
+    "cases": [
+      {
+        "case": "F01",
+        "input": "同名不同目录、大小写摘要和零字节件",
+        "package": "工具",
+        "args": [
+          "files",
+          "F01.json"
+        ],
+        "expected_exit": 0,
+        "exit": 0,
+        "expected": {
+          "listed": 3,
+          "read": 3,
+          "compared": 3,
+          "matched": 3,
+          "items.0.actual_sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060"
+        },
+        "actual": {
+          "listed": 3,
+          "read": 3,
+          "compared": 3,
+          "matched": 3,
+          "items.0.actual_sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060"
+        }
+      },
+      {
+        "case": "F02",
+        "input": "等长错版及长度声明错误",
+        "package": "工具",
+        "args": [
+          "files",
+          "F02.json"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "compared": 2,
+          "matched": 0,
+          "items.0.status": "mismatch",
+          "items.0.bytes_match": true,
+          "items.0.sha256_match": false,
+          "items.1.status": "mismatch",
+          "items.1.sha256_match": true
+        },
+        "actual": {
+          "compared": 2,
+          "matched": 0,
+          "items.0.status": "mismatch",
+          "items.0.bytes_match": true,
+          "items.0.sha256_match": false,
+          "items.1.status": "mismatch",
+          "items.1.sha256_match": true
+        }
+      },
+      {
+        "case": "F03",
+        "input": "有件、缺件及无对照混合",
+        "package": "工具",
+        "args": [
+          "files",
+          "F03.json"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "listed": 3,
+          "read": 2,
+          "compared": 1,
+          "matched": 1,
+          "items.1.status": "missing",
+          "items.2.status": "no_baseline",
+          "items.2.actual_sha256": "5da8f23decf397b13f4f55b6fb8a61936238bfe08ed9d901132974f1beccc45c"
+        },
+        "actual": {
+          "listed": 3,
+          "read": 2,
+          "compared": 1,
+          "matched": 1,
+          "items.1.status": "missing",
+          "items.2.status": "no_baseline",
+          "items.2.actual_sha256": "5da8f23decf397b13f4f55b6fb8a61936238bfe08ed9d901132974f1beccc45c"
+        }
+      },
+      {
+        "case": "F04",
+        "input": "只有一项基线，即使单项相符也不算完整核验",
+        "package": "工具",
+        "args": [
+          "files",
+          "F04.json"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "read": 2,
+          "compared": 0,
+          "matched": 0,
+          "items.0.sha256_match": true,
+          "items.1.bytes_match": true,
+          "items.0.status": "no_baseline",
+          "items.1.status": "no_baseline"
+        },
+        "actual": {
+          "read": 2,
+          "compared": 0,
+          "matched": 0,
+          "items.0.sha256_match": true,
+          "items.1.bytes_match": true,
+          "items.0.status": "no_baseline",
+          "items.1.status": "no_baseline"
+        }
+      },
+      {
+        "case": "F05",
+        "input": "仅有字节数且明确不符",
+        "package": "工具",
+        "args": [
+          "files",
+          "F05.json"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "items.0.status": "mismatch",
+          "items.0.sha256_match": null,
+          "compared": 0
+        },
+        "actual": {
+          "items.0.status": "mismatch",
+          "items.0.sha256_match": null,
+          "compared": 0
+        }
+      },
+      {
+        "case": "F06",
+        "input": "空清单",
+        "package": "工具",
+        "args": [
+          "files",
+          "F06.json"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "listed": 0,
+          "read": 0,
+          "compared": 0,
+          "matched": 0
+        },
+        "actual": {
+          "listed": 0,
+          "read": 0,
+          "compared": 0,
+          "matched": 0
+        }
+      },
+      {
+        "case": "F07",
+        "input": "全缺",
+        "package": "工具",
+        "args": [
+          "files",
+          "F07.json"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "read": 0,
+          "compared": 0,
+          "items.0.status": "missing"
+        },
+        "actual": {
+          "read": 0,
+          "compared": 0,
+          "items.0.status": "missing"
+        }
+      },
+      {
+        "case": "F08",
+        "input": "重复路径的大小写变体",
+        "package": "工具",
+        "args": [
+          "files",
+          "F08.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "路径重复",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: files 第 2 项 路径重复"
+        }
+      },
+      {
+        "case": "F09",
+        "input": "布尔值冒充字节数",
+        "package": "工具",
+        "args": [
+          "files",
+          "F09.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "非负整数",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: files 第 1 项 仅支持路径、非负整数字节数及完整 SHA-256"
+        }
+      },
+      {
+        "case": "F10",
+        "input": "短摘要",
+        "package": "工具",
+        "args": [
+          "files",
+          "F10.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "完整 SHA-256",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: files 第 1 项 仅支持路径、非负整数字节数及完整 SHA-256"
+        }
+      },
+      {
+        "case": "F11",
+        "input": "后项越界",
+        "package": "工具",
+        "args": [
+          "files",
+          "F11.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "路径非法",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: files 第 2 项 路径非法"
+        }
+      },
+      {
+        "case": "F12",
+        "input": "设备名",
+        "package": "工具",
+        "args": [
+          "files",
+          "F12.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "路径非法",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: files 第 1 项 路径非法"
+        }
+      },
+      {
+        "case": "F13",
+        "input": "目录冒充单件",
+        "package": "工具",
+        "args": [
+          "files",
+          "F13.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "普通文件",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 需要单独的普通文件"
+        }
+      },
+      {
+        "case": "F14",
+        "input": "拒绝未约定的恢复声明",
+        "package": "工具",
+        "args": [
+          "files",
+          "F14.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "仅支持",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: files 第 1 项 仅支持路径、非负整数字节数及完整 SHA-256"
+        }
+      },
+      {
+        "case": "F15",
+        "input": "重名字段",
+        "package": "工具",
+        "args": [
+          "files",
+          "重键.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "重名字段",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: JSON 对象有重名字段"
+        }
+      },
+      {
+        "case": "F16",
+        "input": "清单越界",
+        "package": "工具",
+        "args": [
+          "files",
+          "../边界.txt"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "相对文件路径",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 需要授权根内的相对文件路径，用 / 分隔"
+        }
+      },
+      {
+        "case": "F17",
+        "input": "指向另一合成目录的硬链接",
+        "package": "工具",
+        "args": [
+          "files",
+          "F17.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "普通文件",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 需要单独的普通文件"
+        }
+      },
+      {
+        "case": "P01",
+        "input": "换行、BOM、属性顺序及正文内部空白",
+        "package": "工具",
+        "args": [
+          "board",
+          "P01.json",
+          "P01.html"
+        ],
+        "expected_exit": 0,
+        "exit": 0,
+        "expected": {
+          "listed": 1,
+          "received": 1,
+          "matched": 1,
+          "items.0.diff_fields": [],
+          "actual.0.invalid": false
+        },
+        "actual": {
+          "listed": 1,
+          "received": 1,
+          "matched": 1,
+          "items.0.diff_fields": [],
+          "actual.0.invalid": false
+        }
+      },
+      {
+        "case": "P02",
+        "input": "仅正文或其他脚本提到编号，无构建诊断",
+        "package": "工具",
+        "args": [
+          "board",
+          "P02.json",
+          "P02.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "received": 0,
+          "items.0.presence": "unlisted",
+          "items.0.diagnostic": null,
+          "issue_count": null
+        },
+        "actual": {
+          "received": 0,
+          "items.0.presence": "unlisted",
+          "items.0.diagnostic": null,
+          "issue_count": null
+        }
+      },
+      {
+        "case": "P03",
+        "input": "同号错目录",
+        "package": "工具",
+        "args": [
+          "board",
+          "P03.json",
+          "P03.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "compared": 0,
+          "items.0.presence": "unlisted",
+          "actual.0.unexpected": true
+        },
+        "actual": {
+          "compared": 0,
+          "items.0.presence": "unlisted",
+          "actual.0.unexpected": true
+        }
+      },
+      {
+        "case": "P04",
+        "input": "同路径错号",
+        "package": "工具",
+        "args": [
+          "board",
+          "P04.json",
+          "P04.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "matched": 0,
+          "items.0.presence": "unlisted",
+          "actual.0.unexpected": true
+        },
+        "actual": {
+          "matched": 0,
+          "items.0.presence": "unlisted",
+          "actual.0.unexpected": true
+        }
+      },
+      {
+        "case": "P05",
+        "input": "同号同路径但表头、状态、引用及正文变化",
+        "package": "工具",
+        "args": [
+          "board",
+          "P05.json",
+          "P05.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "compared": 1,
+          "matched": 0,
+          "items.0.diff_fields": [
+            "body",
+            "refs",
+            "source",
+            "state",
+            "version"
+          ],
+          "actual.0.state": "待核",
+          "actual.0.broken_refs": [
+            "X1"
+          ]
+        },
+        "actual": {
+          "compared": 1,
+          "matched": 0,
+          "items.0.diff_fields": [
+            "body",
+            "refs",
+            "source",
+            "state",
+            "version"
+          ],
+          "actual.0.state": "待核",
+          "actual.0.broken_refs": [
+            "X1"
+          ]
+        }
+      },
+      {
+        "case": "P06",
+        "input": "收录且原文一致，页面标记失效",
+        "package": "工具",
+        "args": [
+          "board",
+          "P06.json",
+          "P06.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "matched": 1,
+          "items.0.presence": "present",
+          "actual.0.invalid": true
+        },
+        "actual": {
+          "matched": 1,
+          "items.0.presence": "present",
+          "actual.0.invalid": true
+        }
+      },
+      {
+        "case": "P07",
+        "input": "同号同路径收录两份",
+        "package": "工具",
+        "args": [
+          "board",
+          "P07.json",
+          "P07.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "received": 2,
+          "duplicate_ids.actual": [
+            "d1"
+          ],
+          "duplicate_paths": [
+            "data/d1.md"
+          ],
+          "items.0.presence": "ambiguous",
+          "compared": 0
+        },
+        "actual": {
+          "received": 2,
+          "duplicate_ids.actual": [
+            "d1"
+          ],
+          "duplicate_paths": [
+            "data/d1.md"
+          ],
+          "items.0.presence": "ambiguous",
+          "compared": 0
+        }
+      },
+      {
+        "case": "P08",
+        "input": "页面多收，不能只查声明条目",
+        "package": "工具",
+        "args": [
+          "board",
+          "P08.json",
+          "P08.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "listed": 1,
+          "received": 2,
+          "matched": 1,
+          "actual.1.unexpected": true
+        },
+        "actual": {
+          "listed": 1,
+          "received": 2,
+          "matched": 1,
+          "actual.1.unexpected": true
+        }
+      },
+      {
+        "case": "P09",
+        "input": "两边都空",
+        "package": "工具",
+        "args": [
+          "board",
+          "P09.json",
+          "P09.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "received": 0,
+          "compared": 0
+        },
+        "actual": {
+          "received": 0,
+          "compared": 0
+        }
+      },
+      {
+        "case": "P10",
+        "input": "页面尚在，原件缺失",
+        "package": "工具",
+        "args": [
+          "board",
+          "P10.json",
+          "P10.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "items.0.source_status": "missing",
+          "items.0.presence": "present",
+          "compared": 0
+        },
+        "actual": {
+          "items.0.source_status": "missing",
+          "items.0.presence": "present",
+          "compared": 0
+        }
+      },
+      {
+        "case": "P11",
+        "input": "原件编号不同",
+        "package": "工具",
+        "args": [
+          "board",
+          "P11.json",
+          "P11.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "items.0.source_status": "id_mismatch",
+          "items.0.diff_fields": [
+            "id"
+          ]
+        },
+        "actual": {
+          "items.0.source_status": "id_mismatch",
+          "items.0.diff_fields": [
+            "id"
+          ]
+        }
+      },
+      {
+        "case": "P12",
+        "input": "其他路径的诊断不能套用",
+        "package": "工具",
+        "args": [
+          "board",
+          "P12.json",
+          "P12.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "items.0.presence": "unlisted",
+          "items.0.diagnostic": null
+        },
+        "actual": {
+          "items.0.presence": "unlisted",
+          "items.0.diagnostic": null
+        }
+      },
+      {
+        "case": "P13",
+        "input": "清单内记录路径越界",
+        "package": "工具",
+        "args": [
+          "board",
+          "P13.json",
+          "P13.html"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "路径非法",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: records 第 1 项 路径非法"
+        }
+      },
+      {
+        "case": "P14",
+        "input": "仅全文命中",
+        "package": "工具",
+        "args": [
+          "board",
+          "P14.json",
+          "P14.html"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "script#files",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 缺完整的 script#files"
+        }
+      },
+      {
+        "case": "P15",
+        "input": "数据节点重复",
+        "package": "工具",
+        "args": [
+          "board",
+          "P15.json",
+          "P15.html"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "记录脚本重复",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 记录脚本重复或类型不符"
+        }
+      },
+      {
+        "case": "P16",
+        "input": "缺记录集合",
+        "package": "工具",
+        "args": [
+          "board",
+          "P16.json",
+          "P16.html"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "records",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 缺 records 集合"
+        }
+      },
+      {
+        "case": "P17",
+        "input": "损坏数据节点",
+        "package": "工具",
+        "args": [
+          "board",
+          "P17.json",
+          "P17.html"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "script#files",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 缺完整的 script#files"
+        }
+      },
+      {
+        "case": "P18",
+        "input": "原件不可解码",
+        "package": "工具",
+        "args": [
+          "board",
+          "P18.json",
+          "P18.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "items.0.source_status": "unreadable"
+        },
+        "actual": {
+          "items.0.source_status": "unreadable"
+        }
+      },
+      {
+        "case": "P19",
+        "input": "明确指定的页面缺件",
+        "package": "工具",
+        "args": [
+          "board",
+          "P01.json",
+          "无页.html"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "页面不存在",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 授权根、清单或页面不存在、不可读或解析失败"
+        }
+      },
+      {
+        "case": "P20",
+        "input": "拒读根外页面",
+        "package": "工具",
+        "args": [
+          "board",
+          "P01.json",
+          "../边界.txt"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "相对文件路径",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 需要授权根内的相对文件路径，用 / 分隔"
+        }
+      },
+      {
+        "case": "P21",
+        "input": "记录相符但没有诊断字段",
+        "package": "工具",
+        "args": [
+          "board",
+          "P21.json",
+          "P21.html"
+        ],
+        "expected_exit": 1,
+        "exit": 1,
+        "expected": {
+          "matched": 1,
+          "issue_count": null
+        },
+        "actual": {
+          "matched": 1,
+          "issue_count": null
+        }
+      },
+      {
+        "case": "P22",
+        "input": "页面引用含无效 Unicode",
+        "package": "工具",
+        "args": [
+          "board",
+          "P22.json",
+          "P22.html"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "解析失败",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 授权根、清单或页面不存在、不可读或解析失败"
+        }
+      },
+      {
+        "case": "D01",
+        "input": "无依赖",
+        "package": "缺依赖",
+        "args": [
+          "files",
+          "D01.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "依赖",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 依赖 tools/source_diff.py 缺失、不可读或版本不符，未核输入"
+        }
+      },
+      {
+        "case": "D02",
+        "input": "依赖版本错误",
+        "package": "异版",
+        "args": [
+          "files",
+          "D02.json"
+        ],
+        "expected_exit": 2,
+        "exit": 2,
+        "expected": "依赖",
+        "actual": {
+          "stdout": "",
+          "stderr": "check_scope.py: error: 依赖 tools/source_diff.py 缺失、不可读或版本不符，未核输入"
+        }
+      }
+    ]
+  },
+  "replay": {
+    "checks": [
+      {
+        "stage": "首查",
+        "mode": "board",
+        "expected": [
+          5,
+          5,
+          5,
+          5,
+          0
+        ],
+        "actual": [
+          5,
+          5,
+          5,
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "首查",
+        "mode": "files",
+        "expected": [
+          4,
+          3,
+          3,
+          3,
+          1
+        ],
+        "actual": [
+          4,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "stage": "只补文件",
+        "mode": "board",
+        "expected": [
+          5,
+          5,
+          5,
+          5,
+          0
+        ],
+        "actual": [
+          5,
+          5,
+          5,
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "只补文件",
+        "mode": "files",
+        "expected": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ],
+        "actual": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "订正后读旧页",
+        "mode": "board",
+        "expected": [
+          7,
+          5,
+          5,
+          5,
+          1
+        ],
+        "actual": [
+          7,
+          5,
+          5,
+          5,
+          1
+        ]
+      },
+      {
+        "stage": "订正后读旧页",
+        "mode": "files",
+        "expected": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ],
+        "actual": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "换读新版留存页",
+        "mode": "board",
+        "expected": [
+          7,
+          7,
+          7,
+          7,
+          0
+        ],
+        "actual": [
+          7,
+          7,
+          7,
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "换读新版留存页",
+        "mode": "files",
+        "expected": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ],
+        "actual": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "恢复前",
+        "mode": "files",
+        "expected": [
+          4,
+          0,
+          0,
+          0,
+          1
+        ],
+        "actual": [
+          4,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "stage": "恢复后",
+        "mode": "files",
+        "expected": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ],
+        "actual": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "多出一件",
+        "mode": "files",
+        "expected": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ],
+        "actual": [
+          4,
+          4,
+          4,
+          4,
+          0
+        ]
+      }
+    ],
+    "absent_from_old_page": [
+      "L15",
+      "M15"
+    ],
+    "planning": {
+      "orders": 6,
+      "pairs": 4,
+      "old_m": 100,
+      "new_m": 88,
+      "mean_saved_m": 3.0
+    },
+    "restored": [
+      {
+        "path": "code/附件/job.json",
+        "bytes": 437,
+        "sha256": "ceaed963ae673439967405f5e4f284525b8f64a070e10c3bd19e4dd7b338c8bd"
+      },
+      {
+        "path": "code/附件/r2/route.sql",
+        "bytes": 231,
+        "sha256": "a13fe5e485428348d1aef22ae1ddb68b72934cf55324485b8ed271f83343c431"
+      },
+      {
+        "path": "data/附件/east/routes.csv",
+        "bytes": 81,
+        "sha256": "01a336e138e089cef1b1bc731f22d3f3ba848d24b98d0ac1b07144888434d5ea"
+      },
+      {
+        "path": "evaluation/附件/report.csv",
+        "bytes": 52,
+        "sha256": "0e85a71354754aa1b7347e18032122b423fa683bf749e9df025491d11e0091fb"
+      }
+    ],
+    "extra_detected_by_inventory": "另组/report.csv",
+    "generated_pages": false,
+    "executed_query": false,
+    "unchanged": true
+  },
+  "sha256": {
+    "evals/phase4/test_scope.py": "f8c198ab2222e1065133a3c7ede510739cc02c4271c3b0d27468631c06b6a378",
+    "evals/phase4/replay.py": "79e756f918f8dcb532b79cf502d5560d2c0263987cbc0c7738fc4c6e35650fed",
+    "tools/source_diff.py": "08c0e6b870c01c6486348dafab87e5c6102fbc755c49ceba99c317ee9f3ab7ae",
+    "tools/phase4/check_scope.py": "2d2c2ca6a485ff995eee43a563de3f9e1ce17cdcd53d9a31c2bd077451f4aedd"
+  },
+  "unchanged": true
+}

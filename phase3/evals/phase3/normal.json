@@ -1,0 +1,32 @@
+{
+  "basis": {
+    "panel": "P1",
+    "metric": "gap",
+    "unit": "s",
+    "scope": "final-set-8",
+    "rule": "r3"
+  },
+  "versions": {
+    "A": "v2",
+    "B": "v1",
+    "C": "v3",
+    "D": "v1",
+    "E": "v1",
+    "F": "v1"
+  },
+  "pair": [
+    "A",
+    "B"
+  ],
+  "direction": "lower",
+  "places": 2,
+  "rounding": "half_up",
+  "rows": [
+    {"id":"A","version":"v2","basis":{"panel":"P1","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":true,"state":"visible","raw":"1.1151","display":"1.12"},
+    {"id":"B","version":"v1","basis":{"panel":"P1","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":true,"state":"visible","raw":"1.1049","display":"1.10"},
+    {"id":"C","version":"v3","basis":{"panel":"P1","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":true,"state":"visible","raw":"1.1151","display":"1.12"},
+    {"id":"D","version":"v1","basis":{"panel":"P1","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":true,"state":"visible","raw":"1.1200","display":"1.12"},
+    {"id":"E","version":"v1","basis":{"panel":"P1","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":true,"state":"missing","raw":null,"display":null},
+    {"id":"F","version":"v1","basis":{"panel":"P1","metric":"gap","unit":"s","scope":"final-set-8","rule":"r3"},"eligible":false,"state":"visible","raw":"0.0000","display":"0.00"}
+  ]
+}

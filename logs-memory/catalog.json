@@ -2,9 +2,9 @@
   "schema_version": 1,
   "library": "Skills for the Loop",
   "module": "Logs & Memory",
-  "release": "2026-12-27",
+  "release": "2026-12-28",
   "language": "zh-CN",
-  "status": "本地试用。转述旧判断和交接差异时须人工复核证据限度与复查条件。",
+  "status": "公开试用。转述旧判断和交接差异时须人工复核证据限度与复查条件。",
   "paths": "相对本目录。保留目录层级，不必注册独立 Skill。",
   "access": [
     "只读明确授权的本地资料",

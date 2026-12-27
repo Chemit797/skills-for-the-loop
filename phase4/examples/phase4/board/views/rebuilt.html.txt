@@ -1,0 +1,382 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="application-name" content="ai4s-workspace-v1"><meta name="board-version" content="ee5e32b956ec9a2b0fbd8e19979ac3617bfd57f46208f305490b4c31229ad3ec"><meta name="board-generated" content="2026-12-27T22:31:33+08:00"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI4Science · 双人工作台</title><style>:root{--ink:#1b2c31;--muted:#596970;--line:#d7dfde;--teal:#006f64;--leaf:#e5f4ef;--blue:#305ea4;--orange:#a34b24;--quiet:#f5f7f6;--paper:white;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}body{margin:0;font:14px/1.7 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:white;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}button,a,select,summary{color:inherit;cursor:pointer;text-decoration:none}a:hover,summary:hover{color:var(--teal)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.45}h1{font-size:24px}h2{font-size:18px}h3{font-size:15px}.ic{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #c9d4d3;border-radius:5px;background:white;min-width:0;max-width:100%;padding:7px 10px}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.45;font-weight:550;font-size:13px;padding:8px 12px;white-space:nowrap}button:hover,.btn:hover{color:var(--teal);background:var(--leaf)}button.main,.btn{color:white;background:var(--teal);border-radius:5px;border:1px solid var(--teal)}button.main:hover,.btn:hover{color:white;background:#04594e}button.bare{border:0;background:none;padding:5px}.icon{padding:7px}.row,.top,.who,nav,.brand,.rail,.item,.head,.jump,.sectionHead{display:flex;gap:10px;align-items:center}.between,.top,.head,.sectionHead{justify-content:space-between}.row{flex-wrap:wrap}.grow{flex:1;min-width:0}.muted,small,.small,.sub{color:var(--muted);font-size:13px}.mono,code{font:13px/1.65 var(--mono)}.top,main,#issue{max-width:1540px;width:94%;margin:auto}header{border-bottom:1px solid var(--line)}.top{min-height:65px;gap:24px}.brand{font-size:17px;font-weight:700;white-space:nowrap}.brand>span{line-height:0;color:white;background:var(--teal);padding:7px;border-radius:6px}.brand .ic{width:20px;height:20px}.brand b{color:var(--teal)}nav{gap:25px;white-space:nowrap;overflow:auto;scrollbar-width:thin}nav a{border-bottom:3px solid transparent;padding:21px 0 17px;font-weight:500;color:var(--muted)}nav .on{color:var(--teal);border-color:var(--teal);font-weight:bold}.head{margin:24px 0 19px;flex-wrap:wrap}.head>div{min-width:0}.head h1{margin-top:3px}.label{font-size:12px;color:var(--muted);font-weight:600}.green{color:var(--teal)}.accent{color:var(--orange)}.blue{color:var(--blue)}.tag{display:inline-flex;border-radius:3px;font-size:12px;line-height:1.6;padding:2px 6px;color:var(--teal);background:var(--leaf);white-space:nowrap}.tag.gray{background:#edf1f2;color:var(--muted)}.tag.amber{color:var(--orange);background:#fff0e7}.tag.blue{color:var(--blue);background:#edf3ff}.work{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(300px,26%);border-top:1px solid #becdca;border-bottom:1px solid #becdca}.work>*{min-width:0}.storage{background:#fafbfa;padding:19px 15px 14px 0;border-right:1px solid var(--line)}.rail{font-weight:650;color:var(--muted);margin-bottom:10px;font-size:13px}.dir{display:flex;gap:10px;align-items:center;padding:10px 9px;margin:4px 0;border-radius:5px}.dir strong{display:block;font-size:14px}.dir .ic{color:var(--muted)}.dir small{font:12px var(--mono);display:block}.dir.on,.dir:hover{background:#e3efea;color:var(--teal)}.dir b{margin-left:auto;font:13px var(--mono);color:var(--muted)}.cut{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.stage{display:flex;flex-direction:column;justify-content:center;background-color:#fafcfc;background-image:radial-gradient(#d9e3e1 .75px,transparent .95px);background-size:16px 16px}.stage svg.map{display:block;width:100%;height:auto;max-height:475px}.stage .row{padding:12px 19px;justify-content:space-between}.map text{font:14px "Microsoft YaHei",sans-serif;fill:var(--ink);pointer-events:none}.map .cap{font:12px var(--mono);fill:var(--muted)}.map .title{font-size:17px;font-weight:bold}.map .foot{font-size:13px;fill:var(--muted)}.map .wire{fill:none;stroke:#779994;stroke-width:2.1}.map a:hover rect,.map a:focus rect{stroke:var(--teal);stroke-width:2}.map .active text{fill:white}.map .active .cap{fill:#d5f2ec}.map .active .foot{fill:#e7faf7}.inspector{padding:19px 0 16px 22px;border-left:1px solid var(--line)}.inspector h2{margin:9px 0}.inspector .body{font-size:14px;max-height:222px;overflow:auto;line-height:1.85}.inspector .item{padding:9px 0}.inspector .sub{margin:7px 0}.body{white-space:pre-wrap;line-height:1.9}.prompt{color:var(--teal);padding:12px 0 0;margin-top:13px;border-top:1px solid var(--line)}.prompt b{display:block;font-size:12px;margin-bottom:3px}.sectionHead{margin:25px 0 12px;flex-wrap:wrap}.jump{font-size:13px;color:var(--teal);font-weight:600;gap:5px}.jump:hover{text-decoration:underline}.item{padding:14px 6px;border-bottom:1px solid var(--line);min-width:0;gap:13px;align-items:baseline}.item:hover{background:var(--quiet)}.item b{font-weight:600}.item .ic{align-self:center}.item .grow{line-height:1.65}.item p{margin-top:4px}.item .mono{color:var(--muted);font-size:12px}.flexcol{display:flex;flex-direction:column;gap:4px;min-width:0}.pair,.columns,.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.pair{gap:32px}.columns{grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr)}.pair>div,.columns>div{min-width:0}.person{font:bold 15px var(--mono);color:var(--blue)}.person.other{color:var(--teal)}.notice{border-left:3px solid #c66c38;background:#fff5eb;color:#7f4122;margin:15px 0;padding:13px}.docs{grid-template-columns:225px minmax(0,1fr)}.docs aside{min-width:0}.docs article{min-width:0;max-width:1000px}.docs aside a{display:block;padding:10px;border-bottom:1px solid var(--line)}.docs .on{background:var(--leaf);color:var(--teal);font-weight:600}.prose h1,.prose h2,.prose h3{margin:18px 0 9px}.prose p,.prose li{line-height:1.9;margin:10px 0}.prose code{background:#f0f3f3;padding:2px 5px}.prose pre{white-space:pre-wrap;background:var(--quiet);padding:14px}.scroll{overflow-x:auto}table{width:100%;text-align:left;font-size:14px;border-collapse:collapse;line-height:1.8}td,th{border-bottom:1px solid var(--line);vertical-align:top;padding:11px 14px}th{background:var(--quiet);font-size:13px;white-space:nowrap}td{min-width:100px}.file{font:13px/1.6 var(--mono);color:var(--muted)}.links{margin:15px 0}.gap{margin:14px 0}.pad{padding:14px 0}.next{padding:12px 15px;border-left:3px solid var(--teal);background:#f0f7f4;margin:14px 0}.thin{max-width:970px;margin:0 auto}.links a{color:var(--teal)}dialog{border:1px solid var(--line);border-radius:8px;width:min(94%,760px);max-height:90vh;padding:22px;color:var(--ink)}dialog::backdrop{background:#13282855}dialog header{padding-bottom:12px;margin-bottom:13px;position:sticky;top:-22px;background:white;z-index:2}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fields label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px}.full{grid-column:1/-1}textarea{resize:vertical;width:100%}form .row{margin-top:14px}.who{align-items:center;gap:4px}.who a{padding:6px 10px;border-radius:4px;font-size:13px;white-space:nowrap}.who .on{background:var(--leaf);color:var(--teal)}footer{margin:32px 0;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 16px;background:var(--ink);color:white;border-radius:5px;z-index:5}#toast:empty{display:none}.mobileSteps{display:none}.pageActions{white-space:nowrap}.rule{border-top:1px solid var(--line)}:focus-visible{outline:3px solid #d68645;outline-offset:2px}
+@media(max-width:1250px){.work{grid-template-columns:174px minmax(0,1fr) 290px}.top{gap:14px}nav{gap:16px}.inspector{padding-left:15px}.storage{padding-right:9px}.dir{gap:6px}.stage .row{padding:8px 10px}.map .foot{font-size:14px}}
+[hidden]{display:none!important}.trail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line);padding:14px 0}.trace{padding:2px 14px;border-left:1px solid var(--line);min-width:0}.trace:first-child{padding-left:0;border-left:0}.trace span{display:block;color:var(--muted);font-size:12px}.trace .mono{color:var(--blue);font-weight:bold}.trace strong{font-size:13px;line-height:1.5;display:block;margin-top:4px;font-weight:550}.trace.empty strong{color:var(--muted);font-weight:400}.trace:hover,.thread a:hover{background:var(--quiet)}.thread{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.thread a{color:var(--blue);font-weight:bold}.others{max-height:105px;overflow:auto}.others .item{font-size:13px}.inspector .others .small{display:none}.inspector .others .item{padding:6px 0}.inspector .row.gap{margin:10px 0}.stage .map{max-height:420px!important}.inspector h2{font-size:18px}.files>article,.docs .body{overflow-wrap:anywhere}.item .mono{max-width:32%}.item .grow{overflow-wrap:anywhere}.recordpath{color:var(--teal)}.recordpath:hover{text-decoration:underline}.map a{cursor:pointer}.map a:hover circle{stroke:var(--teal)}.item>.green{overflow-wrap:anywhere;max-width:30%}
+@media(max-width:950px){.trail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.trace:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:600px){.trail{grid-template-columns:repeat(2,minmax(0,1fr))}.trace:nth-child(4){padding-left:14px;border-left:1px solid var(--line)}.trace:nth-child(odd){border-left:0;padding-left:0}.item>.mono{max-width:100%}.item .grow{min-width:0}.file{max-width:100%}}
+@media(max-width:1050px){.top{flex-wrap:wrap;padding-top:12px;gap:0}nav{order:3;width:100%;gap:23px}nav a{padding:13px 0 9px}.work{grid-template-columns:185px minmax(0,1fr)}.inspector{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding-left:0}.inspector .body{max-height:none}.docs{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:730px){.top,main,#issue{width:92%}.work,.columns,.pair,.docs,.fields{grid-template-columns:1fr;gap:0}.fields{gap:11px}.storage{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;border:0;background:white;padding:5px 0 10px}.storage .rail,.storage .cut{display:none}.dir{padding:7px 8px;background:var(--quiet)}.dir strong{font-size:13px}.dir small{font-size:11px}.brand{font-size:15px}.top{gap:4px}.top .main{padding:7px 8px}.head{margin:16px 0 12px}h1{font-size:21px}.stage .map{display:none!important}.mobileSteps{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 6px}.mobileSteps a{background:white;border:1px solid var(--line);padding:10px 6px;border-radius:5px;display:flex;flex-direction:column}.mobileSteps a.on{background:var(--teal);color:white}.mobileSteps .on small{color:white}.mobileSteps a:nth-child(3){grid-column:2;grid-row:2}.mobileSteps a:nth-child(4){grid-column:1;grid-row:2}.item{flex-wrap:wrap;gap:5px 10px}.item .grow{min-width:62%}.docs aside{display:flex;overflow:auto;white-space:nowrap}.docs aside .cut{display:flex;padding:0;margin:0;border-top:0}.head label.row{gap:5px}.head>.row{gap:6px}.head>.row button{padding:8px}.head>.row .label{display:none}.head>.row select{font-size:14px}.item>.grow{overflow-wrap:anywhere}.docs aside a{flex:none}.docs article{padding-top:12px}.sectionHead{margin-top:20px}.who{overflow:auto}dialog{padding:16px}dialog header{top:-16px}input,select,textarea{font-size:16px}.pageActions .bare{display:none}.tag{white-space:normal}.pair>div+div{margin-top:16px}td{min-width:145px}td,th{padding:8px}}
+
+.rules-page{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(230px,1fr);gap:32px;margin-top:16px}.rules-page>article,.rules-page>aside{min-width:0}.rules-page>aside{border-left:1px solid var(--line);padding-left:22px}.rules-page aside p{margin:12px 0}.rules-page td{min-width:0}.rules-page td code{color:var(--teal)}.rules-page th[scope=row]{background:var(--paper);font-family:var(--mono)}.rules-page article input{width:90px}
+@media(max-width:800px){.rules-page{grid-template-columns:1fr;gap:18px}.rules-page>aside{border:0;padding:0}.rules-page td{min-width:86px}}
+@media(max-width:620px){.rules-page article .scroll{overflow:visible}.rules-page table,.rules-page tbody{display:block}.rules-page thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.rules-page tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.rules-page tr:last-child{border-bottom:1px solid var(--line)}.rules-page tr>*{min-width:0;border:none;padding:1px 0;white-space:normal}.rules-page th[scope=row]{grid-column:1;grid-row:1}.rules-page td:nth-child(2){grid-column:1;grid-row:2;color:var(--muted);font-size:12px}.rules-page td:nth-child(3){grid-column:1;grid-row:3;font-size:13px}.rules-page td:last-child{grid-row:1 / span 3;grid-column:2}}
+</style></head><body><header></header><div id="issue"></div><main></main><dialog id="sheet"></dialog><div id="toast" role="status"></div><script type="application/json" id="files">{"name": "青石书库", "members": ["audit", "desk"], "kind": "通用", "example": false, "uid": "da27d8dad924403e8cf8c0f703cf6f24", "folder_rules": 1, "records": [{"id": "D14", "round": "R14", "owner": "shared", "date": "2026-06-18", "time": "09:18", "title": "两份六月路线登记", "state": "记录", "source": "附件/catalog.md", "section": "data", "body": "合成记录，UTC+08。东库盘点表 07 是 E-701 v2，西库试排表 07 是 W-035 v1。两份都叫“六月路线”。取回单 F14 指向东库的 data/附件/east/routes.csv。\n\n原始条款和字段见 data/附件/catalog.md 的条件单 K3 第 2 条和东库字段表 v2 第 3 行。", "path": "data/D14.md"}, {"id": "C14", "round": "R14", "owner": "shared", "date": "2026-06-18", "time": "09:32", "title": "路线汇总入口登记", "state": "记录", "source": "附件/job.json", "refs": "D14", "section": "code", "body": "合成代码登记，UTC+08。代码表第 12 项登记 r2/route.sql，第 13 项登记同名的 r3/route.sql，建议下轮试用 r3。目录均相对 code/附件/。本次随件保留第 12 项的查询文本。\n\n本轮配置 Q14 v1 见 code/附件/job.json。配置内路径相对项目根，按 null_token 读缺值。登记本不记启动。", "path": "code/C14.md"}, {"id": "L14", "round": "R14", "owner": "shared", "date": "2026-06-18", "time": "09:47", "title": "查询台作业 J14", "state": "记录", "source": "附件/run.json", "refs": "D14 C14", "section": "logs", "body": "合成日志，UTC+08。查询台在 09:45 返回作业 J14 的记录。logs/附件/run.json 中 opened 记实际打开的输入，entry、config 记启动版本，output 记写出的产物。记录中的路径相对项目根。\n\n查询台显示 mean_saved_m 为 3.0，来源是同一次 J14。", "path": "logs/L14.md"}, {"id": "E14", "round": "R14", "owner": "shared", "date": "2026-06-18", "time": "09:56", "title": "路线差值与单件入库", "state": "记录", "source": "附件/archive.json", "refs": "L14", "section": "evaluation", "body": "合成记录，UTC+08。按 J14 的显示栏抄录，旧路线减新路线平均为 3.0 米。此栏没写有效单数。\n\n归档回执 A14 见 evaluation/附件/archive.json。入库号与版本见 item，requested_copy_path 是本地约定落点。", "path": "evaluation/E14.md"}, {"id": "M14", "round": "R14", "owner": "shared", "date": "2026-06-18", "time": "10:05", "title": "内部周报候选句", "state": "记录", "refs": "E14", "section": "memory", "body": "合成摘记，UTC+08。青石书库本轮周报拟写“东库这六单换新路线，平均少走 3 米”。依据是 E14，尚待核稿。", "path": "memory/M14.md"}, {"id": "L15", "round": "R14", "owner": "shared", "date": "2026-06-18", "time": "10:47", "title": "补到同一作业的原表副本", "state": "记录", "source": "附件/return.md", "refs": "L14 E14", "section": "logs", "body": "合成日志，UTC+08。10:40 收到交付单 F15 和 J14 的 O14 v1。对照 files.json 第 4 项，evaluation/附件/report.csv 的 52 字节和完整 SHA-256 均相符。报表列 pairs 为 4，old_sum_m 为 100，new_sum_m 为 88，mean_saved_m 为 3.0。\n\n这次拿到了可读的文件副本。没有新增作业或独立样本。", "path": "logs/L15.md"}, {"id": "M15", "round": "R14", "owner": "shared", "date": "2026-06-18", "time": "11:00", "title": "订正 M14 的适用范围", "state": "记录", "refs": "M14 L15 D14", "section": "memory", "body": "合成订正，UTC+08。保留 M14 原稿，撤回“东库这六单换新路线，平均少走 3 米”这一候选句。内部周报建议写“东库六单中，四单有新旧路线的规划长度。这四单的新路线平均短 3 米”。\n\nD14 所引字段表限定为规划长度。L15 补到的报表证实有效单数与均值。保留 3 米这个数，未扩大使用范围，也未确认签发。", "path": "memory/M15.md"}], "tickets": [], "issues": [], "sections": {"information": ["外部信息", "写原链接、快照日期、作者主张和自己仍未核实之处。"], "data": ["数据目录", "只登记数据身份、许可、可用时点、版本和划分。大文件留在原处。"], "analyze": ["分析", "先写一个决定，再写支持它与可能推翻它的观测；回看上一轮记忆。"], "decision": ["想法与决定", "谁决定试什么、和谁比、花多少、什么条件下停或改选。"], "code": ["实现", "记录实际代码路径、提交或摘要、配置和复现入口。方案草稿不能写成已执行。"], "evaluation": ["本地评估", "登记评估版本、比较对象、面板、指标、差值、回执与不可比项。官方回执另存。"], "memory": ["项目记忆", "只沉淀会改变下一次选择的判断，写明适用范围、反例和下一问。"], "logs": ["原始记录", "只追加已发生的事、时间与凭证，区分意图、启动、完成、本地读数和官方状态。"], "daily": ["双人日记", "每个人写自己的交接。请求、接收、退回、交付、确认都保留原记录。"], "review": ["复盘", "分开记录事实、解释和下次建议，注明当时未知、机会成本和反例。"]}, "templates": {"information": "原始链接与时间：\n作者说了什么：\n我们能确认什么：\n转成哪一个可检查的问题：", "data": "数据 ID / 版本 / 实际位置：\n许可与预测时可用信息：\n单位、缺失、来源去重：\n开发与独立留出：", "analyze": "本轮要作的决定：\n已知与冲突：\n最便宜的区分办法：\n哪种结果能改变当前做法：", "decision": "想法与反例：\n选择 / 拒绝及原因：\n基线、变量和提前约定的判据：\n时间、资源、默认退路：", "code": "父版本 → 当前版本：\n实际修改：\n入口、环境和配置摘要：\n运行记录或仍未执行：", "evaluation": "LOCAL / OFFICIAL、协议与比较范围：\n指标方向、父件与候选：\n比较结果和未覆盖项：\n回执定位：", "memory": "我们现在会改变什么：\n证据与适用范围：\n出现什么反例就撤回：\n下一轮先读哪条记录：", "logs": "观察时刻与时区：\n事件与原始凭证：\n明确没有发生或尚不清楚的事：", "daily": "今天多知道了什么：\n交给谁，具体要做什么：\n依据与验收标准：\n到何时还不能推进就退回：", "review": "事实与证据：\n原判断与替代解释：\n本次代价：\n战略与战术各如何调整：\n是否值得做成 Skill："}, "rules": {"version": 1, "required_for": {"information": ["source"], "data": ["source"], "analyze": ["next"], "decision": ["next"], "code": ["source"], "evaluation": ["source"], "memory": ["refs"], "logs": ["source"], "daily": [], "review": ["refs"]}, "board": {"inputs": ["information", "data"], "writeback": ["memory", "logs"], "cycle": ["analyze", "decision", "code", "evaluation"], "trail": ["analyze", "decision", "code", "evaluation", "logs", "memory"], "recent_limit": 3}, "legacy": false, "core_fields": ["id", "round", "owner", "date", "title"]}, "icons": {"network": "\n  \u003crect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  \u003crect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  \u003crect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" />\n  \u003cpath d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\" />\n  \u003cpath d=\"M12 12V8\" />\n", "git-fork": "\n  \u003ccircle cx=\"12\" cy=\"18\" r=\"3\" />\n  \u003ccircle cx=\"6\" cy=\"6\" r=\"3\" />\n  \u003ccircle cx=\"18\" cy=\"6\" r=\"3\" />\n  \u003cpath d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\" />\n  \u003cpath d=\"M12 12v3\" />\n", "route": "\n  \u003ccircle cx=\"6\" cy=\"19\" r=\"3\" />\n  \u003cpath d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" />\n  \u003ccircle cx=\"18\" cy=\"5\" r=\"3\" />\n", "microscope": "\n  \u003cpath d=\"M6 18h8\" />\n  \u003cpath d=\"M3 22h18\" />\n  \u003cpath d=\"M14 22a7 7 0 1 0 0-14h-1\" />\n  \u003cpath d=\"M9 14h2\" />\n  \u003cpath d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\" />\n  \u003cpath d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\" />\n", "chart-no-axes-combined": "\n  \u003cpath d=\"M12 16v5\" />\n  \u003cpath d=\"M16 14v7\" />\n  \u003cpath d=\"M20 10v11\" />\n  \u003cpath d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" />\n  \u003cpath d=\"M4 18v3\" />\n  \u003cpath d=\"M8 14v7\" />\n", "workflow": "\n  \u003crect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" />\n  \u003cpath d=\"M7 11v4a2 2 0 0 0 2 2h4\" />\n  \u003crect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" />\n", "library": "\n  \u003cpath d=\"m16 6 4 14\" />\n  \u003cpath d=\"M12 6v14\" />\n  \u003cpath d=\"M8 8v12\" />\n  \u003cpath d=\"M4 4v16\" />\n", "search": "\n  \u003ccircle cx=\"11\" cy=\"11\" r=\"8\" />\n  \u003cpath d=\"m21 21-4.3-4.3\" />\n", "arrow-up-right": "\n  \u003cpath d=\"M7 7h10v10\" />\n  \u003cpath d=\"M7 17 17 7\" />\n", "arrow-right": "\n  \u003cpath d=\"M5 12h14\" />\n  \u003cpath d=\"m12 5 7 7-7 7\" />\n", "arrow-left": "\n  \u003cpath d=\"m12 19-7-7 7-7\" />\n  \u003cpath d=\"M19 12H5\" />\n", "chevron-right": "\n  \u003cpath d=\"m9 18 6-6-6-6\" />\n", "chevron-down": "\n  \u003cpath d=\"m6 9 6 6 6-6\" />\n", "check": "\n  \u003cpath d=\"M20 6 9 17l-5-5\" />\n", "move-right": "\n  \u003cpath d=\"M18 8L22 12L18 16\" />\n  \u003cpath d=\"M2 12H22\" />\n", "files": "\n  \u003cpath d=\"M20 7h-3a2 2 0 0 1-2-2V2\" />\n  \u003cpath d=\"M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z\" />\n  \u003cpath d=\"M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8\" />\n", "file-text": "\n  \u003cpath d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  \u003cpath d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  \u003cpath d=\"M10 9H8\" />\n  \u003cpath d=\"M16 13H8\" />\n  \u003cpath d=\"M16 17H8\" />\n", "scale": "\n  \u003cpath d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" />\n  \u003cpath d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" />\n  \u003cpath d=\"M7 21h10\" />\n  \u003cpath d=\"M12 3v18\" />\n  \u003cpath d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" />\n", "panels-top-left": "\n  \u003crect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  \u003cpath d=\"M3 9h18\" />\n  \u003cpath d=\"M9 21V9\" />\n", "shuffle": "\n  \u003cpath d=\"m18 14 4 4-4 4\" />\n  \u003cpath d=\"m18 2 4 4-4 4\" />\n  \u003cpath d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" />\n  \u003cpath d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" />\n  \u003cpath d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />\n", "scan-line": "\n  \u003cpath d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  \u003cpath d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  \u003cpath d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  \u003cpath d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n  \u003cpath d=\"M7 12h10\" />\n", "timer": "\n  \u003cline x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" />\n  \u003cline x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" />\n  \u003ccircle cx=\"12\" cy=\"14\" r=\"8\" />\n", "download": "\n  \u003cpath d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  \u003cpolyline points=\"7 10 12 15 17 10\" />\n  \u003cline x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />\n", "copy": "\n  \u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" />\n  \u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />\n", "x": "\n  \u003cpath d=\"M18 6 6 18\" />\n  \u003cpath d=\"m6 6 12 12\" />\n", "layers": "\n  \u003cpath d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  \u003cpath d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  \u003cpath d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />\n", "database": "\n  \u003cellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />\n  \u003cpath d=\"M3 5V19A9 3 0 0 0 21 19V5\" />\n  \u003cpath d=\"M3 12A9 3 0 0 0 21 12\" />\n", "boxes": "\n  \u003cpath d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\" />\n  \u003cpath d=\"m7 16.5-4.74-2.85\" />\n  \u003cpath d=\"m7 16.5 5-3\" />\n  \u003cpath d=\"M7 16.5v5.17\" />\n  \u003cpath d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\" />\n  \u003cpath d=\"m17 16.5-5-3\" />\n  \u003cpath d=\"m17 16.5 4.74-2.85\" />\n  \u003cpath d=\"M17 16.5v5.17\" />\n  \u003cpath d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\" />\n  \u003cpath d=\"M12 8 7.26 5.15\" />\n  \u003cpath d=\"m12 8 4.74-2.85\" />\n  \u003cpath d=\"M12 13.5V8\" />\n", "book-open": "\n  \u003cpath d=\"M12 7v14\" />\n  \u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />\n", "clipboard-list": "\n  \u003crect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />\n  \u003cpath d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />\n  \u003cpath d=\"M12 11h4\" />\n  \u003cpath d=\"M12 16h4\" />\n  \u003cpath d=\"M8 11h.01\" />\n  \u003cpath d=\"M8 16h.01\" />\n", "list-filter": "\n  \u003cpath d=\"M3 6h18\" />\n  \u003cpath d=\"M7 12h10\" />\n  \u003cpath d=\"M10 18h4\" />\n", "circle-help": "\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cpath d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n  \u003cpath d=\"M12 17h.01\" />\n", "circle-check": "\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cpath d=\"m9 12 2 2 4-4\" />\n", "circle-alert": "\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cline x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  \u003cline x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />\n", "corner-down-right": "\n  \u003cpolyline points=\"15 10 20 15 15 20\" />\n  \u003cpath d=\"M4 4v7a4 4 0 0 0 4 4h12\" />\n", "flag": "\n  \u003cpath d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" />\n  \u003cline x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />\n", "calendar-clock": "\n  \u003cpath d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\" />\n  \u003cpath d=\"M16 2v4\" />\n  \u003cpath d=\"M8 2v4\" />\n  \u003cpath d=\"M3 10h5\" />\n  \u003cpath d=\"M17.5 17.5 16 16.3V14\" />\n  \u003ccircle cx=\"16\" cy=\"16\" r=\"6\" />\n", "list": "\n  \u003cpath d=\"M3 12h.01\" />\n  \u003cpath d=\"M3 18h.01\" />\n  \u003cpath d=\"M3 6h.01\" />\n  \u003cpath d=\"M8 12h13\" />\n  \u003cpath d=\"M8 18h13\" />\n  \u003cpath d=\"M8 6h13\" />\n", "target": "\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"6\" />\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"2\" />\n", "crosshair": "\n  \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cline x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" />\n  \u003cline x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" />\n  \u003cline x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" />\n  \u003cline x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" />\n", "link-2": "\n  \u003cpath d=\"M9 17H7A5 5 0 0 1 7 7h2\" />\n  \u003cpath d=\"M15 7h2a5 5 0 1 1 0 10h-2\" />\n  \u003cline x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" />\n", "archive": "\n  \u003crect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" />\n  \u003cpath d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" />\n  \u003cpath d=\"M10 12h4\" />\n", "refresh-ccw": "\n  \u003cpath d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  \u003cpath d=\"M3 3v5h5\" />\n  \u003cpath d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\" />\n  \u003cpath d=\"M16 16h5v5\" />\n", "expand": "\n  \u003cpath d=\"m21 21-6-6m6 6v-4.8m0 4.8h-4.8\" />\n  \u003cpath d=\"M3 16.2V21m0 0h4.8M3 21l6-6\" />\n  \u003cpath d=\"M21 7.8V3m0 0h-4.8M21 3l-6 6\" />\n  \u003cpath d=\"M3 7.8V3m0 0h4.8M3 3l6 6\" />\n", "panel-left": "\n  \u003crect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  \u003cpath d=\"M9 3v18\" />\n", "users": "\n  \u003cpath d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  \u003ccircle cx=\"9\" cy=\"7\" r=\"4\" />\n  \u003cpath d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  \u003cpath d=\"M16 3.13a4 4 0 0 1 0 7.75\" />\n", "folder-open": "\n  \u003cpath d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />\n", "history": "\n  \u003cpath d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  \u003cpath d=\"M3 3v5h5\" />\n  \u003cpath d=\"M12 7v5l4 2\" />\n", "flask-conical": "\n  \u003cpath d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" />\n  \u003cpath d=\"M6.453 15h11.094\" />\n  \u003cpath d=\"M8.5 2h7\" />\n"}, "guides": {"workflow/共享录入.md": "本目录仅用于青石书库离线演练。\n"}}</script><script>'use strict';
+const $=s=>document.querySelector(s),D=JSON.parse($('#files').textContent),rows=D.records,byId=new Map(rows.map(r=>[r.id,r]));
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const ic=n=>`<svg class="ic" aria-hidden="true" viewBox="0 0 24 24">${D.icons[n]||''}</svg>`;
+const a=(dest,label,cls='')=>`<a href="#${esc(dest)}" class="${cls}">${label}</a>`;
+const btn=(act,t,icon,cls='')=>`<button type="button" class="${cls}" data-act="${esc(act)}" title="${esc(t)}">${ic(icon)}${cls.includes('icon')?'':esc(t)}</button>`;
+const jump=(dest,label)=>a(dest,esc(label)+ic('arrow-up-right'),'jump'),tag=(v,cl='')=>`<span class="tag ${cl}">${esc(v)}</span>`;
+const ids=v=>String(v||'').split(/\s+/).filter(Boolean);
+const order=['information','data','analyze','decision','code','evaluation','memory','logs','daily','review'];
+const labels={information:'外部信息',data:'数据目录',analyze:'分析',decision:'想法与决策',code:'代码实现',evaluation:'本地评估',memory:'研究记忆',logs:'日志与回执',daily:'双人交接',review:'赛后复盘'};
+const icons=['book-open','database','microscope','git-fork','boxes','scale','layers','history','users','file-text'];
+const placement=D.rules.board;
+const stageLabels={analyze:'Analysis',decision:'Idea / Decision',code:'Code',evaluation:'Evaluation'};
+const steps=placement.cycle,stages=steps.map(s=>stageLabels[s]);
+const rounds=[...new Set([...rows].reverse().map(r=>r.round))];
+if(!rounds.length)rounds.push('R01');
+const nav=[['board','研究循环'],['rules','录入规则'],['daily','双人交接'],['files','文件结构'],['start','入场顺序'],['skills','Skills 库'],['review','复盘']];
+const list=(items,empty='还没有记录')=>items.length?items.map(r=>a('note/'+r.id,`<span class="mono">${esc(r.id)}</span><div class="grow"><b>${esc(r.title)}</b><div class="small">${esc(r.date)} ${esc(r.time)} · ${esc(r.owner)}　${esc([r.event,r.state].filter(Boolean).join(' · '))}</div></div>${ic('chevron-right')}`,'item')).join(''):`<p class="sub pad">${esc(empty)}</p>`;
+const heading=(k,t,tools='')=>`<div class="head"><div><span class="label">${esc(k)}</span><h1>${esc(t)}</h1></div>${tools}</div>`;
+const section=(title,tools='')=>`<div class="sectionHead"><h2>${esc(title)}</h2>${tools}</div>`;
+const refs=v=>`<div class="row links">${ids(v).map(id=>byId.has(id)?jump('note/'+id,id+' · '+byId.get(id).title):tag('缺少 '+id,'amber')).join('')}</div>`;
+const options=(items,val)=>items.map(([k,t])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(t)}</option>`).join('');
+const roundChooser=()=>`<div class="row"><label class="row"><span class="label">研究轮次</span><select id="round">${options(rounds.map(k=>[k,k]),round)}</select></label>${rows.length?btn('brief','交接包','download')+btn('advance','下一轮','git-fork'):jump('start/0','开赛手册')}</div>`;
+let page,arg,round=rounds[0],current='analyze',lastY=0;
+const recordSet=()=>rows.filter(r=>r.round===round);
+const inSection=(k,all=false)=>(all?rows:recordSet()).filter(r=>r.section===k).reverse();
+const active=r=>r&&!r.invalid&&!['草稿','待核'].includes(r.state);
+const issues=D.issues||[];
+const after={information:'analyze',data:'analyze',logs:'memory',memory:'analyze'};
+steps.forEach((step,i)=>{after[step]=steps[i+1]||'memory'});
+const advanceFrom=r=>after[r.section]?btn('linked:'+after[r.section]+':'+r.id,r.section==='memory'?'带入下一轮':'续写'+labels[after[r.section]],'corner-down-right','main'):'';
+const recordPath=o=>`<a class="file recordpath" href="${esc(o.path.split('/').map(encodeURIComponent).join('/'))}" target="_blank" rel="noopener">${esc(o.path)} ${ic('arrow-up-right')}</a>`;
+function diagram(){
+ const node=(k,i,x,y)=>{
+  const t=inSection(k),sel=current===k,ok=t.filter(active).length;
+  return `<a href="#board/${round}/${k}" class="${sel?'active':''}" aria-label="${labels[k]}"><rect x="${x}" y="${y}" width="157" height="82" rx="6" fill="${sel?'#006f64':'white'}" stroke="${sel?'#006f64':'#a2bcb7'}"/><text class="cap" x="${x+12}" y="${y+21}">0${i+1}  ${stages[i]}</text><text class="title" x="${x+12}" y="${y+46}">${labels[k]}</text><text class="foot" x="${x+12}" y="${y+68}">${ok?ok+' 条记录':t.length?'草稿待核':'等待记录'}</text></a>`
+ };
+ const coords=[[84,165],[270,32],[459,165],[270,298]];
+ const paths=['M156 159 Q168 73 262 73','M435 73 Q535 74 535 158','M535 254 Q535 339 435 339','M262 339 Q157 339 157 255'];
+ return `<div class="stage"><div class="row"><b>研究循环</b><small>${esc(round)}　·　${recordSet().length} 条记录</small></div>
+ <svg class="map" viewBox="0 0 652 410" role="group" aria-label="本地输入与研究循环">
+ <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#547f78" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+ ${paths.map(d=>`<path d="${d}" class="wire" marker-end="url(#arr)"/>`).join('')}
+ <path d="M0 184H77 M78 233H3" class="wire" marker-end="url(#arr)" style="display:none"/>
+ <path d="M1 184H77" class="wire" marker-end="url(#arr)"/><path d="M78 233H3" class="wire" marker-end="url(#arr)"/>
+ <text x="20" y="174" class="foot">读取</text><text x="20" y="255" class="foot">回写</text>
+ ${steps.join(',')==='analyze,decision,code,evaluation'?'<text x="201" y="118" class="foot">提出</text><text x="456" y="118" class="foot">实现</text><text x="455" y="305" class="foot">检验</text><text x="196" y="305" class="foot">反思</text>':''}
+ <a href="#board/${round}/memory"><circle cx="349" cy="206" r="63" fill="#eaf2f0" stroke="#b5cfc8" stroke-dasharray="4 4"/><text x="349" y="196" class="title" text-anchor="middle">${esc(round.length>8?round.slice(0,7)+'…':round)}</text><text x="349" y="221" text-anchor="middle" class="foot">${inSection('memory').filter(active).length?'查看本轮记忆':'尚待回写'}</text></a>
+ ${steps.map((s,i)=>node(s,i,...coords[i])).join('')}</svg>
+ <div class="mobileSteps">${steps.map((k,i)=>a('board/'+round+'/'+k,`<b>0${i+1}　${labels[k]}　${['→','↓','←','↑'][i]}</b><small>${stages[i]} · ${inSection(k).length} 条</small>`,current===k?'on':'')).join('')}</div>
+ <div class="row">${jump('board/'+round+'/memory','回到研究记忆')}${jump('skills/'+current,'本环节的工具')}</div></div>`
+}
+function directory(k){
+ return a('board/'+round+'/'+k,ic(icons[order.indexOf(k)])+`<div><strong>${labels[k]}</strong><small>/${k}</small></div><b>${inSection(k).length}</b>`,'dir '+(k===current?'on':''))
+}
+function brief(){
+ const t=inSection(current),r=t.find(active)||t[0];
+ return `<div class="inspector"><div class="row between"><span class="file">/${current}</span>${btn('new:'+current,'写记录','file-text','bare')}</div>${r?`<h2>${esc(r.title)}</h2><div class="sub">${esc(r.id)} · ${esc(r.owner)} · ${esc(r.date)}</div><div class="row gap">${tag(r.state||'记录',active(r)?'':'amber')}${r.invalid?tag('待核','amber'):''}</div><p class="body">${esc(r.body)}</p>${r.next?`<div class="prompt"><b>下一步</b>${esc(r.next)}</div>`:''}<div class="row between gap">${jump('note/'+r.id,'依据与原件')}${advanceFrom(r)}</div>${r.refs?'<div class="thread">依据 '+ids(r.refs).map(id=>a('note/'+id,esc(id),'mono')).join(' ')+'</div>':''}${t.length>1?'<div class="others">'+list(t.filter(item=>item!==r))+'</div>':''}`:`<h2>${labels[current]}</h2><p>${esc(D.sections[current][1])}</p><p class="body cut">${esc(D.templates[current])}</p><div class="gap">${btn('new:'+current,'写第一条','file-text','main')}</div>`}
+ </div>`
+}
+function ticket(t){
+ return a('daily/'+t.ticket,`<span>${tag(t.status,t.actor?'amber':'')}</span><div class="grow"><b>${esc(t.title)}</b><p class="small">${esc(t.next||'本次请求已结清')}</p><span class="file">${esc(t.ticket)} · ${esc(t.round)} · ${esc(t.last)}</span></div><b class="green">${esc(t.actor||'已确认')}</b>${ic('chevron-right')}`,'item')
+}
+function board(){
+ const t=recordSet(),idea=inSection('analyze').find(active)||inSection('analyze')[0],pend=D.tickets.filter(t=>t.actor);
+ return heading(D.name+(D.example?'　·　历史复写与交接演练':''),idea?.title||'第一轮要解决什么问题？',roundChooser())+
+ `<div class="work"><aside class="storage"><div class="rail">${ic('folder-open')}共享资料</div>${placement.inputs.map(directory).join('')}<div class="rail cut">${ic('archive')}持续积累</div>${placement.writeback.map(directory).join('')}<div class="cut">${jump('files','全部文件结构')}${jump('rules','查看录入规则')}</div></aside>${diagram()}${brief()}</div>
+ ${trace()}<div class="columns"><div>${section('两人之间 · '+pend.length+' 项待办',jump('daily','交接记录'))}${pend.map(ticket).join('')||'<p class="sub">当前没有待接手的请求。</p>'}
+ </div><div>${section('本轮留下什么',jump('review','复盘文档'))}${list([...t].reverse().filter(r=>active(r)&&placement.writeback.includes(r.section)).slice(0,placement.recent_limit),'等第一条有凭证的结论。')}</div></div>
+ ${section('全部研究轮次',jump('start/2','研究回路实例'))}${rounds.map(k=>{const set=rows.filter(t=>t.round===k),name=set.find(t=>t.section==='analyze')?.title||'尚待定义';return a('board/'+k+'/analyze',`<span class="mono">${esc(k)}</span><div class="grow"><b>${esc(name)}</b><p class="small">${esc(set.filter(r=>r.section==='memory'&&active(r)).at(-1)?.next||'等本轮结论')}</p></div>${tag(set.length+' 条','gray')}${ic('arrow-right')}`,'item')}).join('')}`
+}
+function trace(){
+ const keys=placement.trail;
+ const links=keys.map(k=>inSection(k).find(active));
+ if(!rows.length)return '<div class="row cut">'+jump('files/information','01　登记题目与规则')+jump('files/data','02　核对数据')+jump('start/0','03　比较第一对结果')+'</div>';
+ return '<div class="trail">'+keys.map((k,i)=>{
+  let r=links[i];return r?a('note/'+r.id,`<span>${labels[k]}　<b class="mono">${esc(r.id)}</b></span><strong>${esc(r.title)}</strong>`,'trace'):a('board/'+round+'/'+k,`<span>${labels[k]}</span><strong>待记录</strong>`,'trace empty')
+ }).join('')+'</div>'
+}
+function sourceLink(o){
+ const parts=o.source.trim().split('/');
+ if(parts[0]!=='附件'||parts.length<2||parts.some(p=>!p||p==='.'||p==='..'||/[\\:\u0000-\u001f]/.test(p)))return '';
+ const url=[...o.path.split('/').slice(0,-1),...parts].map(encodeURIComponent).join('/');
+ return `<a class="jump" target="_blank" rel="noopener" href="${esc(url)}">打开附件 ${ic('arrow-up-right')}</a>`;
+}
+function note(){
+ const o=byId.get(arg);if(!o)return board();
+ const back=rows.filter(r=>ids(r.refs).includes(arg));
+ return `<div class="thin">${heading(labels[o.section]+'　/　'+o.round,o.title,jump('board/'+o.round+'/'+o.section,'回到该轮'))}
+ <div class="row between"><div class="row">${tag([o.event,o.state].filter(Boolean).join(' · ')||'记录')}<b>${esc(o.owner)}</b><small>${esc(o.date)}　${esc(o.time)}</small></div>${btn('copy:'+o.id,'复制路径','copy')}</div>
+ <p class="file gap">${recordPath(o)}</p><p class="body rule pad">${esc(o.body)}</p>${o.next?'<div class="next"><b>下一步　</b>'+esc(o.next)+'</div>':''}
+ ${o.source?'<div class="cut"><b>原始依据</b><p class="file body">'+esc(o.source)+'</p>'+sourceLink(o)+'</div>':''}
+ ${o.ticket?jump('daily/'+o.ticket,'交接 '+o.ticket):''}${o.refs?section('本条依据')+refs(o.refs):''}${back.length?section('后续引用')+list(back):''}
+ <div class="row cut">${advanceFrom(o)}${o.section!=='memory'?btn('next:'+o.id,'带入下一轮','git-fork'):''}${o.section!=='daily'?btn('linked:daily:'+o.id,'发起交接','users'):''}${btn('raw:'+o.id,'下载原记录','download')}</div></div>`
+}
+function files(){
+ const k=order.includes(arg)?arg:'information';
+ return heading(D.name,'文件结构',btn('new:'+k,'新增记录','file-text','main'))+`<div class="docs"><aside>${order.map(key=>a('files/'+key,'/'+key+'　'+inSection(key,true).length,key===k?'on':'')).join('')}<div class="cut">${jump('start/0','/workflow')}${jump('skills','/.agents/skills')}${jump('review','/skills · 复盘模板')}</div></aside><article>
+ <h2>${labels[k]}</h2><p class="file gap">${esc(k)}/　${k==='daily'?esc(D.members.join(' / '))+'　·　日期 / 记录.md':k==='data'?'external/':k==='evaluation'?'nexus/':''}</p><p class="sub gap">${esc(D.sections[k][1])}</p>${k==='daily'?jump('daily','按双方交接查看'):''}
+ ${k==='evaluation'?'<div class="next">VCC 的本地评估可引用 evaluation/nexus/ 的回执索引。已有评分器仍是运行状态的来源。</div>':''}
+ ${k==='data'?'<p class="small">data/external/ 放外部数据的版本与许可；外部文章与代码观点另归 information/。</p>':''}
+ ${list(inSection(k,true))}<h3 class="cut">记录模板</h3><p class="body gap">${esc(D.templates[k])}</p>${jump('skills/'+k,'相关 Skills 与工具')}</article></div>`
+}
+function daily(){
+ let pick=D.tickets.find(t=>t.ticket===arg),t=pick||D.tickets.find(t=>t.actor)||D.tickets.at(-1);
+ const intro=heading(D.name+(D.example?'　·　人物与分工为演练':'')+'　/　团队约定时区','双人交接',btn('new:daily','记一条交接','users','main'));
+ const last=t&&byId.get(t.ref);
+ return intro+`<div class="columns"><div>${section('按交接编号')+D.tickets.map(ticket).join('')}${D.tickets.length?'':'下一项由发起人提出，接手人明确接收。'}</div><div>${t?`<h3>${esc(t.ticket)}　${esc(t.owner)} → ${esc(t.to)}</h3><p class="small gap">${esc(t.event==='请求'?'发起人仍负责，等 '+t.to+' 明确接收。':t.actor?'下一位动作人：'+t.actor:'交付已被确认。')}</p>${list(t.history.map(id=>byId.get(id)))}<div class="gap">${t.actor?btn('reply:'+t.ticket,'追加回应','corner-down-right','main'):''}</div>`:jump('start/1','查看接班示例')}</div></div>
+ ${section('按成员看日报',jump('files/daily','日报文件'))}<div class="pair">${D.members.map((m,i)=>`<div><span class="person ${i?'other':''}">${esc(m)}</span>${list(inSection('daily',true).filter(r=>r.owner===m))}</div>`).join('')}</div>`
+}
+
+
+const fieldNames = {source:'原件位置',refs:'依据 ID',next:'下一步'};
+function rules(){
+ const rule = D.rules;
+ const names = keys => keys.map(key=>labels[key]).join(' → ');
+ const groups = [['共享资料',placement.inputs],['持续积累',placement.writeback],['研究循环',steps],['轮内记录条',placement.trail]];
+ const table = order.map(key=>{
+  const fields = rule.required_for[key].map(name=>`<code>${name}</code> ${fieldNames[name]}`).join('、');
+  return `<tr><th scope="row"><a href="#files/${key}">/${key}</a></th><td>${labels[key]}</td><td>${fields||'仅通用字段'}${key==='daily'?'。交接另填 ticket、event、time':''}</td><td>${btn('template:'+key,'取模板','download')}</td></tr>`
+ }).join('');
+ return heading(D.name,'共享文件夹录入规则',jump('board','回到看板'))+
+  `<div class="rules-page"><article><p>在对应目录保存一份 Markdown 文件，用 <code>round</code> 标记轮次。每条记录填写 ${rule.core_fields.map(k=>'<code>'+k+'</code>').join('、')}。文件名与 <code>id</code> 相同。</p>
+   <div class="row gap"><label>记录人 <select id="template-owner">${options(D.members.map(m=>[m,m]),D.members[0])}</select></label>
+   <label>轮次 <input id="template-round" value="${esc(round)}" maxlength="56"></label></div>
+   <div class="scroll"><table><thead><tr><th>存入目录</th><th>记录类型</th><th>正式记录还需填写</th><th>Markdown</th></tr></thead><tbody>${table}</tbody></table></div>
+   <p class="next" id="template-path" role="status">取一份模板，填写后将状态改为「记录」，保存到对应目录。</p></article>
+   <aside><h2>本场展示约定</h2>${groups.map(([title,keys])=>'<p><b>'+title+'</b><br>'+esc(names(keys)||'未设置')+'</p>').join('')}
+   <p>表格、图片或报告可放在记录旁的 <code>附件/</code>，将相对路径填入 <code>source</code>。</p><p>本轮回写最多显示 ${placement.recent_limit} 条有效记录。日报按 ticket 汇集，双方各写自己的文件。</p>
+   ${rule.legacy?'旧比赛沿用兼容规则。':'<p><a class="jump" href="工作区规则.toml">查看工作区规则.toml</a></p>'}
+   ${D.guides['workflow/共享录入.md']?btn('doc:workflow/共享录入.md','查看填写示例','book-open'):''}</aside></div>`;
+}
+function downloadTemplate(key){
+ const owner = $('#template-owner').value;
+ const chosen = $('#template-round').value.trim();
+ if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,55}$/.test(chosen)){
+  $('#template-path').textContent='轮次请用字母、数字、横杠或下划线，例如 R01。';
+  return
+ }
+ const stamp=localDate(),date=stamp.slice(0,10),time=stamp.slice(11,16);
+ const id=owner+'-'+Date.now();
+ const record={id,round:chosen,owner,date,time,title:'填写标题',state:'草稿'};
+ const fields=Object.entries(record).map(([name,value])=>name+': '+value);
+ fields.push(...D.rules.required_for[key].map(name=>name+': '));
+ const content=['---',...fields,'---','',D.templates[key],''].join('\n');
+ save(id+'.md',content);
+ const folder=key==='daily'?`daily/${owner}/${date}`:key;
+ $('#template-path').textContent=`填写后保存为 ${folder}/${id}.md。`;
+}
+
+
+const guidePaths=['workflow/开赛.md','workflow/接班.md','workflow/研究回路.md','workflow/适配.md'];
+function prose(s){
+ const fmt=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ let out='',table=false,pre=false;
+ for(let l of (s||'').split('\n')){
+  if(l.startsWith('```')){out+=pre?'</pre>':'<pre>';pre=!pre;continue}
+  if(pre){out+=esc(l)+'\n';continue}
+  if(l.startsWith('|')){
+   if(/^\|[ :-]+\|/.test(l))continue;
+   let t=table?'td':'th';if(!table)out+='<div class="scroll"><table>';table=true;
+   out+='<tr>'+l.slice(1,-1).split('|').map(v=>'<'+t+'>'+fmt(v)+'</'+t+'>').join('')+'</tr>';continue
+  }
+  if(table){out+='</table></div>';table=false}
+  if(!l.trim())continue;
+  let h=l.match(/^(#{1,3}) /),t=h?'h'+h[1].length:'p';
+  out+='<'+t+'>'+fmt(l.replace(/^#{1,3} /,'').replace(/^- /,'• '))+'</'+t+'>'
+ }
+ return '<div class="prose">'+out+(table?'</table></div>':'')+'</div>'
+}
+function start(){
+ const index=guidePaths[+arg]?+arg:0;
+ return heading('AI4Science　/　团队约定','从拿到题目到第一对结果',jump('board','回研究循环'))+`<div class="docs"><aside>${['开赛前两天','跨日接手','一轮研究实例','换一场比赛'].map((t,i)=>a('start/'+i,t,i===index?'on':'')).join('')}</aside><article>${prose(D.guides[guidePaths[index]])}</article></div>`
+}
+const assets=[
+ ['外部证据','research-roundup','information data analyze','已有 · 另需安装','论文、博客和 GitHub 的哪些结论可以改写方案？把作者的说法、自己复核的证据和未决项交给研究员。',''],
+ ['代理与门户','ai4science-competition-gate','data evaluation decision logs','项目内 · 试点','代理是否有资格挑选候选？特殊门户是否已经出分？分别依据来源独立性和条目级回执判断。','.agents/skills/ai4science-competition-gate/SKILL.md'],
+ ['跨轮接手','competition-round-bridge','daily memory review analyze logs','项目内 · 本轮新编','从已有的评估、决定和两份日报找出仍有分歧的判断，保留反例，交给下一人一条有凭证、可退回的请求。','.agents/skills/competition-round-bridge/SKILL.md'],
+ ['多角色协作','orchestration / orca-cli','decision code daily logs','Orca 环境','协调人指定写入对象，审阅人带反证回报，最后由同一人更新共同决定。调度器与实验身份由所在项目管理。',''],
+ ['Kaggle 平台','agentic-kaggle-skill','code evaluation','专用 · 另需安装','处理 Kaggle 原生提交、隐藏重跑和成绩状态。VCC 的历史记录没有证明参赛时用过这个 Skill。',''],
+ ['VEM 专项','vem-t1-matrix-history','analyze evaluation memory','专用 · 另需安装','仅用于 VEM T1 矩阵任务的父方案与四项得分历史。不会从 VCC 的分数推算新任务成绩。','']
+];
+function skills(){
+ const k=order.includes(arg)?arg:'all',arr=assets.filter(v=>k==='all'||ids(v[2]).includes(k));
+ return heading('按模块取用','Skills 库',`<select aria-label="模块" id="module">${options([['all','全部模块'],...order.map(t=>[t,labels[t]])],k)}</select>`)+arr.map(([h,n,keys,state,t,path])=>`<section class="cut"><div class="row between"><h2>${h}　<span class="mono">${n}</span></h2>${tag(state,path?'':'gray')}</div><p class="gap">${t}</p><div class="row">${ids(keys).map(m=>jump('files/'+m,labels[m])).join('')}${path?btn('doc:'+path,'阅读 Skill','book-open'):''}</div></section>`).join('')+section('可直接取用的项目资产')+Object.keys(D.guides).filter(k=>k.startsWith('.agents/')&&!k.endsWith('SKILL.md')||k.startsWith('skills/')).map(k=>`<div class="item"><span class="file grow">${esc(k)}</span>${btn('doc:'+k,'查看','book-open')}${btn('save:'+k,'下载','download')}</div>`).join('')
+}
+function review(){
+ return heading('事实　/　解释　/　下一次改法','复盘文档',btn('new:review','写复盘','file-text','main'))+
+ list(inSection('review',true),'还没有本场复盘。')+section('跨轮记忆')+list(inSection('memory',true))+
+ section('复盘模板')+prose(D.guides['skills/赛后复盘.md'])+
+ (D.example?`<div class="cut"><a class="jump" href="../archive/index.html">VCC 2026 历史图册 · 验证账本与原始定位 ${ic('arrow-up-right')}</a></div>`:'')
+}
+function save(name,s){
+ const a=document.createElement('a');a.download=name;
+ a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function briefFile(){
+ const out=['# '+D.name+' · '+round+' 交接',D.example?'案例复写，成员操作为演练。':'本机生成的研究快照。','请先核对原文件和回执，再判断哪些结论仍然成立。此文不赋予运行、外发或代签权限。'];
+ if(issues.length)out.push('## 待核',...issues);
+ const current=D.tickets.filter(t=>t.round===round);
+ out.push('## 双人交接',...current.map(t=>[t.ticket,t.title,t.status,t.actor?'下一位：'+t.actor:'双方已确认',t.next,t.history.join(' → ')].filter(Boolean).join(' · ')));
+ const seen=new Set(),follow=[];
+ function add(r){
+   if(seen.has(r.id))return;
+   seen.add(r.id);
+   out.push('### '+r.id+' · '+r.title,[r.path,r.owner,r.date,r.time,r.event,r.state,r.invalid?'引用有缺失':''].filter(Boolean).join(' · '),r.body);
+   if(r.source)out.push('取证位置：'+r.source);
+   if(r.refs)out.push('依据：'+r.refs);
+   if(r.next)out.push('下一步：'+r.next);
+   for(let id of ids(r.refs)){const older=byId.get(id);if(older&&older.round!==round)follow.push(older)}
+ }
+ for(let key of order){const entries=inSection(key);if(!entries.length)continue;out.push('## '+labels[key]);entries.forEach(add)}
+ if(follow.length)out.push('## 本轮直接引用的外轮记录');
+ for(const r of [...follow])add(r);
+ save(round+'-交接.md',out.join('\n\n')+'\n')
+}
+function show(t,s){
+ const el=$('#sheet');el.innerHTML=`<header class="row between"><h2>${esc(t)}</h2>${btn('close','关闭','x','icon')}</header>`+s;
+ if(!el.open)el.showModal();el.scrollTop=0
+}
+const localDate=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString();
+function draft(k,ref='',ticket='',fresh=false){
+ const t=D.tickets.find(x=>x.ticket===ticket),r=byId.get(ref),who=t?.actor||D.members[0];
+ const nextRound=()=>{let i=1;while(rounds.includes('R'+String(i).padStart(2,'0')))i++;return 'R'+String(i).padStart(2,'0')};
+ const init=fresh?nextRound():r?.round||t?.round||round;
+ const fields=(label,key,v='',type='text',more='')=>`<label>${label}<input name="${key}" type="${type}" value="${esc(v)}" ${more}></label>`;
+ let actions=({请求:['接收','退回'],接收:['交付','退回'],交付:['确认','退回'],退回:['请求']})[t?.event]||['','请求'];
+ show('新增记录',`<form id="write"><div class="fields">
+ <label>文件夹<select name="section">${options((t?['daily']:order).map(s=>[s,labels[s]+' /'+s]),k)}</select></label>
+ <label>记录人<select name="owner">${options((t?[who]:D.members).map(m=>[m,m]),who)}</select></label>
+ ${fields('轮次','round',init,'text','required pattern="[A-Za-z0-9][A-Za-z0-9_\\-]{0,55}" '+(t?'readonly':''))}${fields('日期','date',localDate().slice(0,10),'date','required')}
+ <label class="full">标题<input required name="title" value="${esc(t?.title||'')}" maxlength="95"></label>
+ <label>记录状态<select name="state"><option>记录</option><option>草稿</option><option>待核</option><option>历史复写</option><option>复盘建议</option></select></label>
+ ${fields('时间 · 团队约定时区','time',localDate().slice(11,16),'time','required')}
+ <div id="dailyFields" class="fields full"><label>交接动作<select name="event">${options(actions.map(s=>[s,s||'只写日报']),t?actions[0]:ref?'请求':'')}</select></label><label>对方<select name="to">${options(D.members.map(m=>[m,m]),D.members.find(m=>m!==who))}</select></label></div>
+ <label class="full">记录内容<textarea name="body" rows="5" required placeholder="${esc(D.templates[k])}"></textarea></label>
+ <label class="full">依据 ID · 空格分开<input name="refs" value="${esc(ref||(t?[t.ref,...(t.event==='交付'?t.proof:[])].join(' '):''))}"></label>
+ <label class="full">原件位置或观察时间<input name="source"></label>
+ <label class="full">下一步与验收条件<input name="next"></label>
+ </div>
+ <div class="row between"><span class="sub">${esc(D.name)} · 本地草稿</span><button class="main">${ic('download')}导出记录</button></div><div id="feedback" aria-live="polite"></div></form>`);
+ const form=$('#write'),ui=form.elements;
+ function update(){
+  const daily=ui.section.value==='daily';$('#dailyFields').hidden=!daily;
+  ui.body.placeholder=D.templates[ui.section.value];ui.to.value=D.members.find(x=>x!==ui.owner.value);
+  ui.next.required=daily&&ui.event.value==='请求';
+  ui.to.closest('label').hidden=ui.event.value!=='请求';
+  const required=['草稿','待核'].includes(ui.state.value)?[]:D.rules.required_for[ui.section.value];
+  ui.refs.required=(daily&&['确认','交付'].includes(ui.event.value))||required.includes('refs');
+  ui.next.required=ui.next.required||required.includes('next');
+  ui.source.required=required.includes('source');
+  ui.refs.placeholder=daily&&['确认','交付'].includes(ui.event.value)?'交付和确认需包含同一份非日报工件 ID':'例如 E01 L02';
+ }
+ form.onchange=update;update();
+ form.onsubmit=evt=>{
+  evt.preventDefault();const fields=Object.fromEntries(new FormData(form)),id=fields.owner+'-'+Date.now();
+  if(fields.section!=='daily'||!fields.event){delete fields.event;delete fields.to}
+  else {fields.ticket=t?.ticket||'H-'+id;if(fields.event!=='请求')delete fields.to}
+  const unknown=ids(fields.refs).filter(k=>!byId.has(k));
+  if(t&&fields.event&&fields.state!=='草稿'&&fields.state!=='待核'&&fields.date+fields.time<=byId.get(t.ref).date+byId.get(t.ref).time){$('#feedback').textContent='请核对先后，时间需晚于上一个交接动作（按分钟区分）。';return}
+  if(unknown.length){$('#feedback').textContent='找不到依据：'+unknown.join('、');return}
+  if(['交付','确认'].includes(fields.event)&&!ids(fields.refs).some(id=>{
+    const o=byId.get(id);return active(o)&&o.body&&o.section!=='daily'&&(fields.event!=='确认'||t.proof.includes(id))
+  })){$('#feedback').textContent='需包含本次交付的非日报工件 ID，例如评估、分析或回执。';return}
+  const name=id+'.json';
+  save(name,JSON.stringify({uid:D.uid,workspace:D.name,record:{...fields,id}},null,2));
+  $('#feedback').innerHTML=`<div class="next">已生成 ${name}。可将该文件拖到比赛目录的「更新看板.cmd」上。<br>或在工具目录执行：<br><code>python work.py import "工作区路径" "下载路径/${name}"</code></div>`
+ }
+}
+function search(){
+ const query=$('#query').value.trim().toLowerCase();
+ $('#found').innerHTML=list(rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(query)).reverse())
+}
+function render(){
+ if($('#sheet').open)$('#sheet').close();
+ const prev=page;let detail;
+ [page,arg,detail]=location.hash.slice(1).split('/');
+ const handlers={board,rules,daily,files,start,skills,review,note};
+ if(!Object.hasOwn(handlers,page))page='board';
+ if(page==='board'){
+   round=rounds.includes(arg)?arg:rounds[0];
+   current=order.includes(detail)?detail:'analyze'
+ }
+ $('body>header').innerHTML=`<div class="top">${a('board','<span>'+ic('workflow')+'</span><div>AI4Science <b>工作台</b></div>','brand')}<nav>${nav.map(([k,t])=>a(k==='board'?'board/'+round:k,t,page===k?'on':'')).join('')}</nav><div class="row pageActions">${btn('search','检索记录','search','icon')}${btn('add','新增记录','file-text','main')}</div></div>`;
+ $('#issue').innerHTML=issues.length?`<details class="notice"><summary>${issues.length} 处记录待核</summary>${issues.map(t=>'<p>'+esc(t)+'</p>').join('')}</details>`:'';
+ $('main').innerHTML=handlers[page]()+`<footer class="row between"><span>${esc(D.name)}　/　${D.example?'案例演示，日报为合成情境':'共享目录快照'}　·　${rows.length} 条</span><span>生成于 ${esc(document.querySelector('meta[name="board-generated"]').content.replace('T',' '))}</span></footer>`;
+ document.title=D.name+' · '+(nav.find(x=>x[0]===page)?.[1]||'记录');
+ if(prev!==page||page!=='board')window.scrollTo(0,0);
+ if(page==='board'&&detail&&innerWidth<730)$('.inspector').scrollIntoView({block:'nearest'});
+ const activeTab=$('nav .on');if(activeTab)activeTab.parentElement.scrollLeft=activeTab.offsetLeft-activeTab.parentElement.offsetLeft-15;
+}
+let timer;
+function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2200)}
+document.addEventListener('change',e=>{
+ if(e.target.id==='round')location.hash='board/'+e.target.value;
+ if(e.target.id==='module')location.hash='skills/'+e.target.value
+});
+document.addEventListener('click',async ev=>{
+ if(ev.target.closest('#found a'))$('#sheet').close();
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ const [act,k,id]=b.dataset.act.split(':');
+ if(act==='close')$('#sheet').close();
+ if(act==='template')downloadTemplate(k);
+ if(act==='search'){show('检索本地记录','<input id="query" style="width:100%" type="search" aria-label="搜索"><div id="found"></div>');$('#query').oninput=search;search();$('#query').focus()}
+ if(act==='doc')show(k,prose(D.guides[k]));
+ if(act==='save')save(k.split('/').at(-1),D.guides[k]);
+ if(act==='copy'){try{await navigator.clipboard.writeText(byId.get(k).path);toast('相对路径已复制')}catch{show('相对路径','<code>'+esc(byId.get(k).path)+'</code>')}}
+ if(act==='raw'){const r=byId.get(k);save(k+'.md','---\n'+Object.entries(r).filter(([key])=>!['body','section','path','invalid'].includes(key)).map(([key,v])=>key+': '+v).join('\n')+'\n---\n\n'+r.body+'\n')}
+ if(act==='add')draft(page==='daily'?'daily':page==='review'?'review':page==='files'&&order.includes(arg)?arg:page==='note'?byId.get(arg)?.section||'analyze':current);
+ if(act==='new')draft(k);
+ if(act==='advance')draft('analyze',inSection('memory').find(active)?.id||'','',true);
+ if(act==='brief')briefFile();
+ if(act==='next')draft('analyze',k,'',true);
+ if(act==='linked')draft(k,id,'',k==='analyze'&&byId.get(id)?.section==='memory');
+ if(act==='reply')draft('daily','',k)
+});
+window.addEventListener('hashchange',render);render();
+
+
+// The sandboxed, same-folder version page also works on file:// and mounted drives.
+(() => {
+ const marker = document.querySelector('meta[name="board-version"]').content;
+ const probeType = 'ai4s-page-check-v1';
+ if (window.parent !== window && new URLSearchParams(location.search).has('board-check')) {
+  parent.postMessage({type:probeType,version:marker}, '*');
+  return;
+ }
+ let probe;
+ let pending = false;
+ let refreshing = false;
+ let expected = '';
+ function refresh(){
+  if (!pending || refreshing || document.hidden || document.querySelector('#sheet').open) return;
+  refreshing = true;
+  location.reload();
+ }
+ function readVersion(url){
+  probe?.remove();
+  probe = document.createElement('iframe');
+  probe.hidden = true;
+  probe.title = '看板版本';
+  probe.setAttribute('sandbox', 'allow-scripts');
+  probe.src = url;
+  document.body.append(probe);
+ }
+ function check(){
+  if(!document.hidden && !refreshing) readVersion('看板版本.html?v=' + Date.now());
+ }
+ window.addEventListener('message', event => {
+  const stamp = event.data;
+  if(!probe || event.source !== probe.contentWindow || !['ai4s-board-version-v1',probeType].includes(stamp?.type) ||
+     !/^[a-f0-9]{64}$/.test(stamp.version)) return;
+  probe.remove();
+  probe = undefined;
+  if(stamp.type===probeType){
+   pending = stamp.version===expected && stamp.version!==marker;
+   refresh();
+  } else {
+   expected = stamp.version;
+   pending = false;
+   // A sync client can deliver the version file before the corresponding index.html.
+   if(expected !== marker) readVersion('index.html?board-check='+Date.now());
+  }
+ });
+ document.getElementById('sheet').addEventListener('close',refresh);
+ document.addEventListener('visibilitychange',()=>{refresh();check()});
+ setInterval(check,3000);
+})();
+
+</script></body></html>

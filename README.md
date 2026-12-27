@@ -1,65 +1,47 @@
 # Skills for the Loop
 
-面向 AI4Science 科研与竞赛的技能库。第一阶段 **Information** 帮你从已有资料里找出值得补读的原文，判断新证据改变了哪条结论，并把下一步交给队友。
+一套可离线使用的研究工作流程。它帮你查到原件、留下事前判断，并在新证据到达时把改动交给下一位队友。
 
-[使用指南](START.md) · [交接复核卡](CHECK.md) · [工具说明](tools/README.md) · [验证记录](evals/README.md) · [能力目录](catalog.json)
+[按问题选入口](START.md) · [下载完整 ZIP](https://raw.githubusercontent.com/Chemit797/skills-for-the-loop/main/downloads/skills-for-the-loop-2026-12-28.zip) · [校验文件](https://github.com/Chemit797/skills-for-the-loop/tree/main/downloads) · [中英文技能库](https://chemit797.github.io/ai4science-workflow/#/skills/library)
 
-## 第二阶段 · Logs & Memory
+## 先试一次交接
 
-昨天交付的结果今天有了更正。哪部分还能沿用，下一班先查哪里？
+> 夜班只够做一件事。听说新筛法能省一半时间，今晚该试吗？明早收到更正，哪些建议要改？
 
-从[使用指南](logs-memory/START.md)或[末班车与星图练习](logs-memory/examples/logs-memory/try.md)开始。按[交班流程](logs-memory/workflows/logs-memory/handoff.md)写一段能直接转发的记录，让队友只用前件和次日材料追加更新。转交前用[复核卡](logs-memory/CHECK.md)确认原话、版本、责任人和重开条件。
+打开[岬角观测站的夜班记录](examples/phase5/try.md)。先看交接簿和样片簿，写下建议。再按时间打开组长决定和作业回执，留一段能直接转发的交班话。第二天，换一个人只凭交班话和补件追加订正。每一步都有单独的示范，先自己作答再对照。
 
-[记录模板](logs-memory/templates/logs-memory/record.md) · [文件核对工具](logs-memory/tools/logs-memory/README.md) · [工具测试](logs-memory/evals/logs-memory/README.md) · [13 项能力目录](logs-memory/catalog.json)
+## 手头有具体问题时
 
-本模块无需安装新 Skill。运行模块示例前，请从仓库根目录执行 `cd logs-memory`。文件摘要一致只能说明字节相同，是否签收需要另查回执。
-
-## 从一个问题开始
-
-例如，公开榜单的说明栏链接了一个 GitHub 仓库。能把分数写在仓库的某次提交旁吗？
-
-从[汐桥杯周报](examples/try.md)开始。先按第一条请求读博客和仓库，再把首稿交给另一位队友，由对方根据次日的更正和榜单更新判断。做完再对照[首日记录](examples/first.md)和[回访结果](examples/revisit.md)。
-
-也可以从[纸舟书库](examples/columns/try.md)开始，看看论文勘误如何改变研究方案，以及哪些结论仍需实际测试。两套练习都使用虚构的本地材料。
-
-## 在自己的项目中使用
-
-[下载完整目录](https://github.com/Chemit797/skills-for-the-loop/archive/refs/heads/main.zip)并解压，或运行下面的命令。
-
-```sh
-git clone https://github.com/Chemit797/skills-for-the-loop.git
-cd skills-for-the-loop
-```
-
-保留目录结构，在仓库根目录让助手读取下表对应的文件即可。手工使用无需安装插件或 Python。
-
-| 现在要做什么 | 从哪里开始 | 应该得到什么 |
+| 我需要做什么 | 工作入口 | 可以直接用的材料 |
 | --- | --- | --- |
-| 查漏博客、代码仓库和榜单，决定先读什么 | [discover-sources](skills/discover-sources/SKILL.md) | 优先读的段落、跳过理由和未查范围 |
-| 比较上次和本次的来源清单 | [source_diff.py](tools/README.md) | 两份清单的差异、变化的文件和中间访问状态 |
-| 结合论文、讨论与更正更新研究判断 | [研究交接流程](workflows/research-handoff.md) | 带原件定位的改写、证据缺口和下一步 |
-| 给下一次回访留记录 | [来源记录模板](templates/source-record.md) | 已读范围、版本、判断和重查条件 |
+| 找到原始出处，核实博客、论文或榜单上的说法 | [Information](information/START.md) | [来源发现 Skill](information/skills/discover-sources/SKILL.md) · [快照比对](information/tools/README.md) · [周报练习](information/examples/try.md) |
+| 接昨天的工作，确认哪些决定仍有效 | [Logs & Memory](logs-memory/START.md) | [交班记录](logs-memory/templates/logs-memory/record.md) · [转交前复核](logs-memory/CHECK.md) · [两次接班练习](logs-memory/examples/logs-memory/try.md) |
+| 只够验证一种方案，先选哪个？结果回来后怎么改判？ | [分析、决策与复盘](phase3/START.md) | [事前决定卡](phase3/templates/phase3/decision.md) · [比较读数](phase3/tools/phase3/README.md) · [声桥项目](phase3/examples/phase3/analysis/try.md) |
+| 从一句看板结论查回数据、代码版本和运行记录 | [数据、代码、文件与看板](phase4/START.md) | [溯源记录](phase4/templates/phase4/provenance.md) · [清单核对](phase4/tools/phase4/README.md) · [书库换机练习](phase4/examples/phase4/board/try.md) |
 
-将自己的脱敏材料放在本地的 `local/` 目录中。这个目录已由 Git 忽略。把括号里的内容换成你的问题和时间，再交给助手。
+下载后保留目录结构。手工阅读只需文本阅读器。可以把下面的问题交给助手，明确本次可读范围。只核一个字段时，直接给该段材料即可。
 
-> 请按 `skills/discover-sources/SKILL.md`，只查 `local/` 中的索引及获准原件。截至〔时间与时区〕，〔这条研究判断〕还成立吗？请先给建议改写，指出最值得读的两处原文、哪些段落可以跳过、还缺什么，以及何时重查。保留旧稿。
+> 截至〔时间和时区〕，只查〔获准目录和版本〕。这条结论还能用于〔具体决定〕吗？请给出建议、原件位置、证据缺口和下一位应做的检查。保留旧稿，更正另写。
 
-若只需核对指定片段，直接限定文件和段落即可。转交结论前，请按[复核卡](CHECK.md)检查时间对应的动作、缺证范围、分数归属和数字分母。
+[总目录](catalog.json)按原编号收录 67 项研究动作。四模块共 19 条资产登记，含 8 条流程、5 条模板、5 条工具和 1 个可选 Skill。跨模块共用件按模块分别登记。每项外部依赖都列出手工做法。示例使用合成材料，私人记录请放在包外。
 
-## 用两份快照试跑
+## 试跑和核版
 
-可选的比对工具只用 Python 3.11 及以上版本的标准库。在仓库根目录运行以下命令。
+工具使用 Python 3.11 或以上版本的标准库。在解压后的 `skills-for-the-loop/` 中试一次快照比对。
 
 ```sh
+cd information
 python -I -B -X utf8 tools/source_diff.py examples/harbor/first.json examples/harbor/revisit.json
 ```
 
-在输出的 JSON 中，`issues` 应为空，`comparison.only_after` 只有榜单网址，`comparison.changed_digest` 指向专栏目录 `notes/index.md`。再去[新目录](examples/harbor/notes/index-2.md)看更正，判断周报要改哪一句。
+检查输出中的 `issues` 为空。`comparison.only_after` 中有新增榜单网址，`comparison.changed_digest` 指向 `notes/index.md`。再读[新目录](information/examples/harbor/notes/index-2.md)判断哪一句要改。每个模块的其他命令也从对应模块目录运行。
 
-当前版本只处理获准的本地材料。取得新快照后手动回访。工具不联网，也不定时监控。
+[验证结果和使用限制](VALIDATION.md)区分程序测试、静态看板回放与人工试用。检查完整下载包时，使用[同版清单和校验器](https://github.com/Chemit797/skills-for-the-loop/blob/main/downloads/README.md)。仓库的 Code 下载包含维护文件，请使用本页的完整 ZIP 进行逐件核验。
 
-## 关联项目
+升级时将新版解压到另一个空目录，保留旧包及其清单。核版后先用自己的典型问题试一次，再切换项目引用。遇到口径或版本冲突，恢复旧引用并保留新证据与订正。
 
-[AI4Science 科研工作流](https://chemit797.github.io/ai4science-workflow/#/skills/library)介绍技能在科研流程中的位置。网站的静态发行文件维护在 [Chemit797/ai4science-workflow](https://github.com/Chemit797/ai4science-workflow)。
+## 版本和许可
 
-本仓库采用 [MIT 许可证](LICENSE)。使用外部资料时请另行核对其授权范围。
+2026-12-28 整库版。原 Information 的[入口](information/START.md)与[模块目录](information/catalog.json)收在 `information/` 下。Git 仓库保留旧版技能、工具、模板和示例的直达路径，完整 ZIP 仅收录一套 Information 文件。原有验证记录见[两套测试和交接试用](information/evals/README.md)。
+
+本项目采用 [MIT 许可](LICENSE)。两张看板留存页里的图标附有 [Lucide](LUCIDE-LICENSE.txt) 与 [Feather](FEATHER-LICENSE.txt) 声明。详见[组件来源和再分发说明](NOTICE.md)。
