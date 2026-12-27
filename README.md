@@ -4,6 +4,16 @@
 
 [使用指南](START.md) · [交接复核卡](CHECK.md) · [工具说明](tools/README.md) · [验证记录](evals/README.md) · [能力目录](catalog.json)
 
+## 第二阶段 · Logs & Memory
+
+昨天交付的结果今天有了更正。哪部分还能沿用，下一班先查哪里？
+
+从[使用指南](logs-memory/START.md)或[末班车与星图练习](logs-memory/examples/logs-memory/try.md)开始。按[交班流程](logs-memory/workflows/logs-memory/handoff.md)写一段能直接转发的记录，让队友只用前件和次日材料追加更新。转交前用[复核卡](logs-memory/CHECK.md)确认原话、版本、责任人和重开条件。
+
+[记录模板](logs-memory/templates/logs-memory/record.md) · [文件核对工具](logs-memory/tools/logs-memory/README.md) · [工具测试](logs-memory/evals/logs-memory/README.md) · [13 项能力目录](logs-memory/catalog.json)
+
+本模块无需安装新 Skill。运行模块示例前，请从仓库根目录执行 `cd logs-memory`。文件摘要一致只能说明字节相同，是否签收需要另查回执。
+
 ## 从一个问题开始
 
 例如，公开榜单的说明栏链接了一个 GitHub 仓库。能把分数写在仓库的某次提交旁吗？

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "library": "Skills for the Loop",
+  "module": "Logs & Memory",
+  "release": "2026-12-27",
+  "language": "zh-CN",
+  "status": "本地试用。转述旧判断和交接差异时须人工复核证据限度与复查条件。",
+  "paths": "相对本目录。保留目录层级，不必注册独立 Skill。",
+  "access": [
+    "只读明确授权的本地资料",
+    "不访问网络，不代替接收或签收",
+    "保留旧版本和原始时间，另行追加订正"
+  ],
+  "default_request": "请给我一段下轮能接着用的短文，留下决定的依据、尚未解决的限制、当前责任和第一步所需的原件。",
+  "sources": {
+    "VCC": "历史决定、原始回执与后续复盘，仅用于提炼做法。",
+    "VEM": "事前目标、收官记录和同批次回执，核对缺失记录的影响。",
+    "pilot": "离线合成交接和接手试用，既往会话影响无法排除。",
+    "demo": "本包另编的两组公开练习，未附试用题和答案。"
+  },
+  "external": [
+    {
+      "name": "competition-round-bridge",
+      "use": "原工作区内的日报与跨轮交接",
+      "included": false,
+      "required": false,
+      "fallback": "从有效约定、本人记录、工件和确认回查。"
+    },
+    {
+      "name": "ai4science-competition-gate",
+      "use": "特殊门户或本地代理评估",
+      "included": false,
+      "required": false,
+      "fallback": "在获准的同条目、同板记录内对账，保留版本缺口。"
+    }
+  ],
+  "assets": [
+    {
+      "id": "log-handoff",
+      "name": "从日志接班",
+      "kind": "workflow",
+      "path": "workflows/logs-memory/handoff.md",
+      "request": "昨天决定了什么？现在谁在办，下一步从哪里开始？",
+      "skip": "只问单点可直接答。",
+      "limits": "不保证专项指引有增益。",
+      "module": "Logs & Memory",
+      "status": "按需使用",
+      "depends_on": [],
+      "optional": [
+        "log-record",
+        "log-review",
+        "source-record",
+        "check-file",
+        "competition-round-bridge",
+        "ai4science-competition-gate"
+      ]
+    },
+    {
+      "id": "log-record",
+      "name": "日志与订正片段",
+      "kind": "template",
+      "path": "templates/logs-memory/record.md",
+      "request": "只需要记一条事件或订正一项旧判断。",
+      "skip": "沿用现有格式即可。",
+      "limits": "填写不证明实际发生。",
+      "module": "Logs & Memory",
+      "status": "按需使用",
+      "depends_on": [],
+      "optional": []
+    },
+    {
+      "id": "log-review",
+      "name": "转述旧判断",
+      "kind": "workflow",
+      "path": "CHECK.md",
+      "request": "如何保留原话的证据限度和本次行动范围？",
+      "skip": "无旧判断需要转述时可略过。",
+      "limits": "须人工回读原文。",
+      "module": "Logs & Memory",
+      "status": "按需使用",
+      "depends_on": [],
+      "optional": []
+    },
+    {
+      "id": "source-record",
+      "name": "Information 来源记录",
+      "kind": "template",
+      "path": "templates/source-record.md",
+      "request": "要沿用原来的来源、版本、位置和已读范围。",
+      "skip": "不重复登记已有内容。",
+      "limits": "来源记录本身不代表已决定采用。",
+      "module": "Information",
+      "status": "按需使用",
+      "depends_on": [],
+      "optional": []
+    },
+    {
+      "id": "check-file",
+      "name": "本地单文件字节核对",
+      "kind": "tool",
+      "path": "tools/logs-memory/check_file.py",
+      "request": "有可信旧摘要，现件与它是否一致？",
+      "skip": "没有整件读取授权时跳过。",
+      "limits": "只适用静态本地独立普通文件。",
+      "module": "Logs & Memory",
+      "status": "按需使用",
+      "depends_on": [
+        "source-diff",
+        "Python >= 3.11 标准库"
+      ],
+      "optional": [],
+      "guide": "tools/logs-memory/README.md"
+    },
+    {
+      "id": "source-diff",
+      "name": "Information 原版文件校验依赖",
+      "kind": "tool",
+      "path": "tools/source_diff.py",
+      "request": "已有来源快照需要离线比对。",
+      "skip": "普通本地文件直接使用单件入口。",
+      "limits": "缺少来源信息不补造标识。",
+      "module": "Information",
+      "status": "按需使用",
+      "depends_on": [
+        "Python >= 3.11 标准库"
+      ],
+      "optional": [],
+      "guide": "tools/README.md"
+    }
+  ],
+  "actions": [
+    {
+      "id": "LOG-01",
+      "name": "研究日报",
+      "decision": "复用模板",
+      "asset": "log-record",
+      "action": "只写有据的本人动作，给出对象和交接状态。",
+      "limits": "多人并发录入未测。",
+      "basis": "两赛档案与工作区合成日报"
+    },
+    {
+      "id": "LOG-02",
+      "name": "会话整理",
+      "decision": "按需摘记",
+      "asset": "log-record",
+      "action": "授权摘要只留影响选择的提议、行动和凭据，明确哪些还待核。",
+      "limits": "不能靠聊天替代本人回执，未测持续自动整理。",
+      "basis": "历史交班与普通科研演练"
+    },
+    {
+      "id": "LOG-03",
+      "name": "单次工作记录",
+      "decision": "复用模板",
+      "asset": "log-record",
+      "action": "记起止、范围、产物和结束原因，区分主动中止、无结果和有据失败。",
+      "limits": "没有旧记录时保留未知。",
+      "basis": "两赛事前记录与回执"
+    },
+    {
+      "id": "LOG-04",
+      "name": "提交回执对账",
+      "decision": "复用已有门户核验",
+      "asset": "log-handoff",
+      "action": "按批次和条目标识核实，分开发布、已见分数、归档、独立恢复。",
+      "limits": "不据同名文件认定远端版本，未操作线上平台。",
+      "basis": "两赛收官记录与工具对照"
+    },
+    {
+      "id": "LOG-05",
+      "name": "时间线",
+      "decision": "沿用时点字段",
+      "asset": "log-record",
+      "action": "分别记录实际发生、观察、决定、确认的原时区和精度。",
+      "limits": "不同事件不强行排序，暂缓自动生成时间线。",
+      "basis": "两赛时区记录与合成边界测试"
+    },
+    {
+      "id": "LOG-06",
+      "name": "周报",
+      "decision": "从原记录摘编，暂缓独立入口",
+      "asset": "log-handoff",
+      "action": "比较时间窗内的新增证据、撤回和待办，留下位置。",
+      "limits": "只演练短摘，未验证长期自动汇编。",
+      "basis": "星图演练与限时试用"
+    },
+    {
+      "id": "MEM-01",
+      "name": "查历史尝试",
+      "decision": "按问题回查",
+      "asset": "log-handoff",
+      "action": "由问题、原表、编号和版本定位运行与当时决定，先核可比条件。",
+      "limits": "不承诺全库召回和跨目录自动串联。",
+      "basis": "历史台账与限时交接"
+    },
+    {
+      "id": "MEM-02",
+      "name": "失败经验与反例",
+      "decision": "复用交接流程",
+      "asset": "log-review",
+      "action": "记录反例推翻哪种用途、保留的风险和重开条件。",
+      "limits": "一次反例不支持普遍结论。",
+      "basis": "两赛复盘与两组离线演练"
+    },
+    {
+      "id": "MEM-03",
+      "name": "决策记忆",
+      "decision": "沿用日志和决定记录",
+      "asset": "log-record",
+      "action": "保留决定当时已见的依据，晚到资料另记。",
+      "limits": "不把后来观察到的结果写回旧决定。",
+      "basis": "两赛事前决定与事后记录"
+    },
+    {
+      "id": "MEM-04",
+      "name": "记忆提炼",
+      "decision": "并入交接",
+      "asset": "log-handoff",
+      "action": "只把会影响下次行动的判断移交，原始观察留在日志。",
+      "limits": "长期复用效果未测。",
+      "basis": "历史决定与跨日演练"
+    },
+    {
+      "id": "MEM-05",
+      "name": "冲突记忆订正",
+      "decision": "补充转述复核",
+      "asset": "log-review",
+      "action": "写明撤回用途、保留条件及证据限度，回指当前决定。",
+      "limits": "转述可能丢失限定，需逐句人工核实。",
+      "basis": "两赛改判与接手试用"
+    },
+    {
+      "id": "MEM-06",
+      "name": "恢复项目上下文",
+      "decision": "按需短交接",
+      "asset": "log-handoff",
+      "action": "在短件中保留旧值、单位、定位与一项首查，接手后用新增证据更新。",
+      "limits": "两次接手都找到目标并更新了判断。原话的证据限度和复查条件各有一次遗漏，移交前要人工核对。",
+      "basis": "同题交接与跨模型接手"
+    },
+    {
+      "id": "MEM-07",
+      "name": "跨轮交接",
+      "decision": "复用原工作区约定，补充文件比对",
+      "asset": "log-handoff",
+      "action": "把责任、下一行动、本人接收与指定版本确认分开。",
+      "limits": "目录、看板和摘要不能替代人的确认。追查差异需留能定位同一版本、同一处与复现条件的凭据。",
+      "basis": "工作区合成记录与两组演练"
+    }
+  ],
+  "examples": [
+    {
+      "name": "末班车到站预测赛",
+      "request": "examples/logs-memory/try.md",
+      "deliveries": [
+        "examples/logs-memory/race/handoff.md",
+        "examples/logs-memory/race/append.md"
+      ],
+      "synthetic": true
+    },
+    {
+      "name": "星图底片整理",
+      "request": "examples/logs-memory/try.md",
+      "deliveries": [
+        "examples/logs-memory/sky/handoff.md",
+        "examples/logs-memory/sky/append.md"
+      ],
+      "synthetic": true
+    }
+  ],
+  "checks": {
+    "guide": "evals/logs-memory/README.md",
+    "scripts": [
+      "evals/logs-memory/test_check_file.py"
+    ],
+    "environment": "Python 3.11 或更新版本。权限与平台有关的跳过项须单列。"
+  }
+}
