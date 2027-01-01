@@ -1,0 +1,3 @@
+interface:
+  display_name: "Remote Codex Account Reconnect"
+  short_description: "Reconnect remote Codex after OAuth account switches"

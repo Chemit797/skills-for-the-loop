@@ -1,17 +1,66 @@
-# 组件来源和许可
+# 组件来源与开源许可说明
 
-[MIT 许可](LICENSE)适用于本项目的代码、文档与合成练习。外部 Skill 和真实研究材料不在此包中。你自己接入的资料仍按各自的授权使用。
+本仓库的自研 Skill 与配套脚本默认采用 [MIT 许可](LICENSE)。
 
-## 两张看板留存页
+## 外部精选（curated-open）
 
-[初版](phase4/examples/phase4/board/views/first.html.txt)保存 5 条记录，[重建版](phase4/examples/phase4/board/views/rebuilt.html.txt)保存 7 条。两份均为合成演练的静态文本。复核程序仅读取其中的记录，无需执行页面脚本。
+以下 Skill 参考公开科研/工程方法论并按本库规范重写整理：
 
-- 页面外壳、样式和脚本来自本项目 AI4Science 工作台。用 `shell.html`、`style.css`、`app.js`、`rules.js`、`actions.js` 和 `live.js` 复组页面，放回各自的项目数据、时间和版本后，与两份留存文件逐字节相符。[生成器及源文件摘要](phase4/examples/phase4/board/observed.json)列在 `dependencies` 中。
-- 每页的 49 个内嵌图标与 [lucide-static 0.468.0](https://www.npmjs.com/package/lucide-static/v/0.468.0) 中同名 SVG 的内部标记逐一相符。[Lucide 的 ISC 声明](LUCIDE-LICENSE.txt)与该版本的 LICENSE 原文一致。两页使用同一组图标。
-- Lucide 包含衍生自 Feather 的图标，相关部分保留 [Cole Bemis 的 MIT 声明](FEATHER-LICENSE.txt)。可核 [Lucide 许可说明](https://lucide.dev/license)与 [Feather 的许可原件](https://github.com/feathericons/feather/blob/3dc050d97405062eba78aa57115c0a15c63abdaa/LICENSE)。
+| 模块 / Skill | 许可 | 参考来源 |
+| --- | --- | --- |
+| `data/anndata-ops` | MIT | scverse/anndata & K-Dense-AI/scientific-agent-skills |
+| `data/scanpy-qc-workflow` | MIT | scverse/scanpy & K-Dense-AI/scientific-agent-skills |
+| `memory/compound-knowledge` | MIT | EveryInc/compound-engineering-plugin |
+| `memory/memory-bank` | MIT | memory-bank pattern |
+| `analysis/first-principles` | MIT | first-principles-skill |
+| `analysis/peer-review` | MIT | K-Dense-AI/scientific-agent-skills |
+| `analysis/scientific-critical-thinking` | MIT | K-Dense-AI/scientific-agent-skills |
+| `analysis/statistical-analysis` | MIT | K-Dense-AI/scientific-agent-skills |
+| `decision/grill-me` | MIT | community grill-me pattern |
+| `decision/hypothesis-generation` | MIT | K-Dense-AI/scientific-agent-skills |
+| `decision/pre-mortem` | MIT | community pre-mortem pattern |
 
-再分发整个包或单独转交含图标的留存页时，请一并保留本项目 LICENSE、LUCIDE-LICENSE.txt 和 FEATHER-LICENSE.txt 的完整文本。
+## 存量收编（imported）
 
-## 图标核对清单
+以下 Skill 从本地现有科研工具集清洗、脱敏与规范化收录；涉及第三方工具或上游仓库的，保留原有许可声明：
 
-`archive`、`arrow-left`、`arrow-right`、`arrow-up-right`、`book-open`、`boxes`、`calendar-clock`、`chart-no-axes-combined`、`check`、`chevron-down`、`chevron-right`、`circle-alert`、`circle-check`、`circle-help`、`clipboard-list`、`copy`、`corner-down-right`、`crosshair`、`database`、`download`、`expand`、`file-text`、`files`、`flag`、`flask-conical`、`folder-open`、`git-fork`、`history`、`layers`、`library`、`link-2`、`list`、`list-filter`、`microscope`、`move-right`、`network`、`panel-left`、`panels-top-left`、`refresh-ccw`、`route`、`scale`、`scan-line`、`search`、`shuffle`、`target`、`timer`、`users`、`workflow`、`x`。
+| 模块 / Skill | 许可 |
+| --- | --- |
+| `information/alphaxiv` | MIT |
+| `information/deepxiv` | MIT |
+| `information/literature-download` | MIT |
+| `information/openalex` | MIT |
+| `information/paper-intensive-reading` | MIT |
+| `information/research-roundup` | MIT |
+| `memory/kaggle-experience` | MIT |
+| `memory/research-wiki` | MIT |
+| `analysis/kill-argument` | MIT |
+| `analysis/math-research` | MIT |
+| `analysis/math-research-activator` | MIT |
+| `analysis/ml-math` | MIT |
+| `analysis/paper-claim-audit` | MIT |
+| `analysis/sympy` | https://github.com/sympy/sympy/blob/master/LICENSE |
+| `decision/ablation-planner` | MIT |
+| `decision/creative-thinking-for-research` | MIT |
+| `decision/dse-loop` | MIT |
+| `decision/ideation` | MIT |
+| `decision/novelty-assessment` | MIT |
+| `code/agentic-kaggle-skill` | MIT |
+| `code/colab-hub` | MIT |
+| `code/remote-codex-account-reconnect` | MIT |
+| `code/remote-codex-provider-switch` | MIT |
+| `code/review-agent` | MIT |
+| `file-structure/skill-creator` | MIT |
+| `dashboard/math-modeling-figure` | MIT |
+| `dashboard/nature-figure` | MIT |
+| `dashboard/sciplot` | MIT |
+| `dashboard/tikz-scientific-figures` | MIT |
+
+## 致谢
+
+- [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)
+- [scverse/anndata](https://github.com/scverse/anndata) 与 [scverse/scanpy](https://github.com/scverse/scanpy)
+- [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin)
+- [obra/superpowers](https://github.com/obra/superpowers)
+- `Auto-claude-code-research-in-sleep` (ARIS) 共享契约与工具脚本
+- [SymPy](https://github.com/sympy/sympy/blob/master/LICENSE)

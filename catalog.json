@@ -1,1551 +1,1134 @@
 {
-  "schema_version": "1.0",
-  "library": "Skills for the Loop",
-  "status": "公开离线版",
-  "notes": [
-    "路径以解压根目录为准。按 module 与资产 id 联合定位，同名不代表可互换。",
-    "external 保留原模块独立使用时的声明。可选项即使在另一模块同名，也不自动替换。使用前核对版本和用途。",
-    "空值表示没有单独记录。试用范围见资产与模块说明，无法按动作拆分的耗时和净收益均留空。"
-  ],
+  "schema_version": "2.0",
+  "library": "skills-for-the-loop",
+  "total_skills": 71,
+  "origin_counts": {
+    "self-built": 31,
+    "curated-open": 11,
+    "imported": 29
+  },
   "modules": [
     {
       "id": "information",
-      "name": "Information",
-      "release": "2026-12-28",
-      "entry": "information/START.md",
-      "catalog": "information/catalog.json",
-      "checks": "information/evals/README.md"
+      "title": "信息获取与核验",
+      "scope": "赛题规则提取、多源情报搜集去重、增量追踪、论文检索精读与核验分工",
+      "count": 9,
+      "readme": "information/README.md"
     },
     {
-      "id": "logs-memory",
-      "name": "Logs & Memory",
-      "release": "2026-12-28",
-      "entry": "logs-memory/START.md",
-      "catalog": "logs-memory/catalog.json",
-      "checks": "logs-memory/evals/logs-memory/README.md"
+      "id": "data",
+      "title": "数据治理与探查",
+      "scope": "H5AD 交互网页探查、数据盘点、血缘防泄漏审计、测量体检与单细胞预处理",
+      "count": 6,
+      "readme": "data/README.md"
     },
     {
-      "id": "phase3",
-      "name": "分析、创意、决策、评估与复盘",
-      "release": "2026-12-28",
-      "entry": "phase3/START.md",
-      "catalog": "phase3/catalog.json",
-      "checks": "phase3/evals/phase3/README.md"
+      "id": "logs",
+      "title": "实验与事件日志",
+      "scope": "原始回执与台账对账、多时区客观事件时间线与日报/周报摘编",
+      "count": 2,
+      "readme": "logs/README.md"
     },
     {
-      "id": "phase4",
-      "name": "数据、代码、文件与看板",
-      "release": "2026-12-28",
-      "entry": "phase4/START.md",
-      "catalog": "phase4/catalog.json",
-      "checks": "phase4/evals/phase4/README.md"
+      "id": "memory",
+      "title": "记忆沉淀与接力",
+      "scope": "跨会话/切模型接力包、通用实验谱系账本、Memory Bank 与历史经验检索",
+      "count": 6,
+      "readme": "memory/README.md"
+    },
+    {
+      "id": "analysis",
+      "title": "问题分析与质询",
+      "scope": "失败根因分诊、红队审计、第一性原理、统计假设检验、审稿与数学推导",
+      "count": 12,
+      "readme": "analysis/README.md"
+    },
+    {
+      "id": "decision",
+      "title": "创意构思与决策",
+      "scope": "假说预注册、苏格拉底追问、事前验尸、消融规划、轮次排期与创新性评估",
+      "count": 9,
+      "readme": "decision/README.md"
+    },
+    {
+      "id": "code",
+      "title": "代码工程与执行",
+      "scope": "陌生仓库接手、可复现清单、长作业续跑、并发防冲突锁、提交终检与远端执行",
+      "count": 10,
+      "readme": "code/README.md"
+    },
+    {
+      "id": "evaluation",
+      "title": "评估校准与复盘",
+      "scope": "官方指标对拍、闭卷真值库切分、隔离推理盖章、噪声校准、配对切片分解与复盘",
+      "count": 7,
+      "readme": "evaluation/README.md"
+    },
+    {
+      "id": "file-structure",
+      "title": "项目目录与卫生",
+      "scope": "科研项目三档脚手架、文件断链与重号巡检、上下文瘦身与 Skill 制作工具",
+      "count": 4,
+      "readme": "file-structure/README.md"
+    },
+    {
+      "id": "dashboard",
+      "title": "看板与科研可视化",
+      "scope": "零依赖离线项目看板、评估诊断出图与顶刊/LaTeX/学术统计绘图",
+      "count": 6,
+      "readme": "dashboard/README.md"
     }
   ],
-  "actions": [
+  "skills": [
     {
-      "id": "INF-01",
-      "original_name": "赛题初读",
-      "display_name": "赛题初读",
+      "id": "alphaxiv",
       "module": "information",
-      "disposition": "复用章程模板",
-      "asset": "research-handoff",
-      "asset_refs": [
-        "information/workflows/research-handoff.md"
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/alphaxiv/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "research_wiki.py"
       ],
-      "action": "正式要求逐项对到条款，自拟方法标作建议。",
-      "limits": "只验证过局部规则核读。",
-      "evidence_basis": null,
-      "cost": null
+      "lines": 196,
+      "summary": "检索与阅读 alphaXiv 论文讨论与摘要"
     },
     {
-      "id": "INF-02",
-      "original_name": "找博客和系列长文",
-      "display_name": "博客和系列长文",
+      "id": "deepxiv",
       "module": "information",
-      "disposition": "可选共用入口",
-      "asset": "discover-sources",
-      "asset_refs": [
-        "information/skills/discover-sources/SKILL.md"
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/deepxiv/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "deepxiv_fetch.py",
+        "research_wiki.py"
       ],
-      "action": "从作者目录追续篇、勘误和原始引用，留首次可证接触时间。",
-      "limits": "尚未见拆分有增益。",
-      "evidence_basis": null,
-      "cost": null
+      "lines": 260,
+      "summary": "抓取与整理 arXiv/deepXiv 论文结构化内容"
     },
     {
-      "id": "INF-03",
-      "original_name": "找公开仓库",
-      "display_name": "公开仓库",
+      "id": "literature-download",
       "module": "information",
-      "disposition": "可选共用入口",
-      "asset": "discover-sources",
-      "asset_refs": [
-        "information/skills/discover-sources/SKILL.md"
-      ],
-      "action": "从链接回到库键、固定版本、完整路径和证据段，区分实现与看榜工具。",
-      "limits": "不会自动抓取代码。",
-      "evidence_basis": null,
-      "cost": null
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/literature-download/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 280,
+      "summary": "按 DOI / BibTeX / 书单批量下载论文 PDF"
     },
     {
-      "id": "INF-04",
-      "original_name": "跨轮更新核对",
-      "display_name": "跨轮更新核对",
+      "id": "multi-source-intel-harvester",
       "module": "information",
-      "disposition": "工具配合单次回访",
-      "asset": "source-diff",
-      "asset_refs": [
-        "information/tools/source_diff.py"
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/multi-source-intel-harvester/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "triage_sources.py"
       ],
-      "action": "核查双向差集、中间状态与旧摘记，只重读会改变结论的段落。",
-      "limits": "没有完整树时保留不可比。",
-      "evidence_basis": null,
-      "cost": null
+      "lines": 77,
+      "summary": "多源搜集 GitHub/博客/榜单说明/讨论贴并去重初筛"
     },
     {
-      "id": "INF-05",
-      "original_name": "读榜单里的公开线索",
-      "display_name": "公开榜单线索",
+      "id": "openalex",
       "module": "information",
-      "disposition": "线索与归属分开核",
-      "asset": "discover-sources",
-      "asset_refs": [
-        "information/skills/discover-sources/SKILL.md"
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/openalex/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "openalex_fetch.py"
       ],
-      "action": "读非空说明，按官方口径另核公式，关联产物须有对应回执。",
-      "limits": "无自动评分或成绩认领。",
-      "evidence_basis": null,
-      "cost": null
+      "lines": 237,
+      "summary": "通过 OpenAlex 检索论文元数据、引用与作者"
     },
     {
-      "id": "INF-06",
-      "original_name": "社区讨论整理",
-      "display_name": "社区讨论",
+      "id": "paper-intensive-reading",
       "module": "information",
-      "disposition": "共用核读流程",
-      "asset": "research-handoff",
-      "asset_refs": [
-        "information/workflows/research-handoff.md"
-      ],
-      "action": "保留原号、回复和更正，同一分析的转述不增加独立验证。",
-      "limits": "未测开放社区搜索。",
-      "evidence_basis": null,
-      "cost": null
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/paper-intensive-reading/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 26,
+      "summary": "生成论文精读导读并沉淀关键结论卡片"
     },
     {
-      "id": "INF-07",
-      "original_name": "论文发现",
-      "display_name": "论文发现与核读",
+      "id": "research-roundup",
       "module": "information",
-      "disposition": "本地索引试用",
-      "asset": "research-handoff",
-      "asset_refs": [
-        "information/workflows/research-handoff.md"
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/research-roundup/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "check_doc.py"
       ],
-      "action": "按问题找原作、版本、对照条件和表注，记录正文可见性。",
-      "limits": "未测联网召回和全文下载。",
-      "evidence_basis": null,
-      "cost": null
+      "lines": 108,
+      "summary": "多源资料逐条核实说法、评证据等级与团队分工交接"
     },
     {
-      "id": "INF-08",
-      "original_name": "研究版图",
-      "display_name": "研究版图与改判",
+      "id": "source-watch-diff",
       "module": "information",
-      "disposition": "用流程和来源记录",
-      "asset": "research-handoff",
-      "asset_refs": [
-        "information/workflows/research-handoff.md"
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/source-watch-diff/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "source_diff.py"
       ],
-      "action": "围绕问题列来源依赖、反证、旧判断变化和下一问。",
-      "limits": "短交接保留人工复核。",
-      "evidence_basis": null,
-      "cost": null
+      "lines": 73,
+      "summary": "对比两版来源快照，识别真改动与临时不可达"
     },
     {
-      "id": "INF-09",
-      "original_name": "给定材料逐条核对与分工",
-      "display_name": "指定材料核验与分工",
+      "id": "task-rule-extractor",
       "module": "information",
-      "disposition": "复用 research-roundup",
-      "asset": "research-handoff",
-      "asset_refs": [
-        "information/workflows/research-handoff.md"
-      ],
-      "action": "只核指定对象，原文位置、结论、缺口和下一问交给相应研究者。",
-      "limits": "外部技能未打包，缺失时按简版交付。",
-      "evidence_basis": null,
-      "cost": null
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "information/task-rule-extractor/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 80,
+      "summary": "从赛题或课题规则提取目标、公式、时区截止与禁区"
     },
     {
-      "id": "INF-10",
-      "original_name": "定期追踪",
-      "display_name": "持续跟踪",
-      "module": "information",
-      "disposition": "按变化回访，暂缓定时任务",
-      "asset": "source-record",
-      "asset_refs": [
-        "information/templates/source-record.md"
-      ],
-      "action": "记录重开条件，新快照到来时沿用 INF-04 复核，追加更正。",
-      "limits": "未启用调度或验证长期效果。",
-      "evidence_basis": null,
-      "cost": null
+      "id": "anndata-ops",
+      "module": "data",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "scverse/anndata & K-Dense-AI/scientific-agent-skills",
+      "path": "data/anndata-ops/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 60,
+      "summary": "AnnData (.h5ad/Zarr) 读写、backed 模式与基因轴对齐规范"
     },
     {
-      "id": "LOG-01",
-      "original_name": "研究日报",
-      "display_name": "研究日报",
-      "module": "logs-memory",
-      "disposition": "复用模板",
-      "asset": "log-record",
-      "asset_refs": [
-        "logs-memory/templates/logs-memory/record.md"
+      "id": "dataset-profiler-catalog",
+      "module": "data",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "data/dataset-profiler-catalog/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "profile_dataset.py"
       ],
-      "action": "只写有据的本人动作，给出对象和交接状态。",
-      "limits": "多人并发录入未测。",
-      "evidence_basis": "两赛档案与工作区合成日报",
-      "cost": null
+      "lines": 77,
+      "summary": "盘点目录与表格，生成字段字典、SHA-256 清单与别名消歧"
     },
     {
-      "id": "LOG-02",
-      "original_name": "会话整理",
-      "display_name": "会话整理",
-      "module": "logs-memory",
-      "disposition": "按需摘记",
-      "asset": "log-record",
-      "asset_refs": [
-        "logs-memory/templates/logs-memory/record.md"
+      "id": "h5ad-web-explorer",
+      "module": "data",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "data/h5ad-web-explorer/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "build_h5ad_viewer.py"
       ],
-      "action": "授权摘要只留影响选择的提议、行动和凭据，明确哪些还待核。",
-      "limits": "不能靠聊天替代本人回执，未测持续自动整理。",
-      "evidence_basis": "历史交班与普通科研演练",
-      "cost": null
+      "lines": 81,
+      "summary": "流式读取 .h5ad/.npz/.csv，生成零后端单文件交互探查网页"
     },
     {
-      "id": "LOG-03",
-      "original_name": "单次工作记录",
-      "display_name": "单次工作记录",
-      "module": "logs-memory",
-      "disposition": "复用模板",
-      "asset": "log-record",
-      "asset_refs": [
-        "logs-memory/templates/logs-memory/record.md"
+      "id": "leakage-and-split-auditor",
+      "module": "data",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "data/leakage-and-split-auditor/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "audit_splits.py"
       ],
-      "action": "记起止、范围、产物和结束原因，区分主动中止、无结果和有据失败。",
-      "limits": "没有旧记录时保留未知。",
-      "evidence_basis": "两赛事前记录与回执",
-      "cost": null
+      "lines": 80,
+      "summary": "审计训练/验证切分的实体重叠、派生泄漏与双向配对伪重复"
     },
     {
-      "id": "LOG-04",
-      "original_name": "提交回执对账",
-      "display_name": "提交回执对账",
-      "module": "logs-memory",
-      "disposition": "复用已有门户核验",
-      "asset": "log-handoff",
-      "asset_refs": [
-        "logs-memory/workflows/logs-memory/handoff.md"
+      "id": "measurement-sanity-check",
+      "module": "data",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "data/measurement-sanity-check/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "sanity_check.py"
       ],
-      "action": "按批次和条目标识核实，分开发布、已见分数、归档、独立恢复。",
-      "limits": "不据同名文件认定远端版本，未操作线上平台。",
-      "evidence_basis": "两赛收官记录与工具对照",
-      "cost": null
+      "lines": 76,
+      "summary": "开训前体检单位/尺度/掩码，跑零效应、打乱与均值基线"
     },
     {
-      "id": "LOG-05",
-      "original_name": "时间线",
-      "display_name": "时间线",
-      "module": "logs-memory",
-      "disposition": "沿用时点字段",
-      "asset": "log-record",
-      "asset_refs": [
-        "logs-memory/templates/logs-memory/record.md"
-      ],
-      "action": "分别记录实际发生、观察、决定、确认的原时区和精度。",
-      "limits": "不同事件不强行排序，暂缓自动生成时间线。",
-      "evidence_basis": "两赛时区记录与合成边界测试",
-      "cost": null
+      "id": "scanpy-qc-workflow",
+      "module": "data",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "scverse/scanpy & K-Dense-AI/scientific-agent-skills",
+      "path": "data/scanpy-qc-workflow/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 61,
+      "summary": "单细胞 QC、归一化、HVG、PCA/UMAP 与去伪重复 pseudobulk"
     },
     {
-      "id": "LOG-06",
-      "original_name": "周报",
-      "display_name": "周报",
-      "module": "logs-memory",
-      "disposition": "从原记录摘编，暂缓独立入口",
-      "asset": "log-handoff",
-      "asset_refs": [
-        "logs-memory/workflows/logs-memory/handoff.md"
+      "id": "objective-timeline-digest",
+      "module": "logs",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "logs/objective-timeline-digest/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "build_timeline.py"
       ],
-      "action": "比较时间窗内的新增证据、撤回和待办，留下位置。",
-      "limits": "只演练短摘，未验证长期自动汇编。",
-      "evidence_basis": "星图演练与限时试用",
-      "cost": null
+      "lines": 74,
+      "summary": "按产物时间戳对齐多时区事件线，输出客观日报/周报"
     },
     {
-      "id": "MEM-01",
-      "original_name": "查历史尝试",
-      "display_name": "查历史尝试",
-      "module": "logs-memory",
-      "disposition": "按问题回查",
-      "asset": "log-handoff",
-      "asset_refs": [
-        "logs-memory/workflows/logs-memory/handoff.md"
+      "id": "receipt-and-run-reconciler",
+      "module": "logs",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "logs/receipt-and-run-reconciler/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "reconcile_receipts.py"
       ],
-      "action": "由问题、原表、编号和版本定位运行与当时决定，先核可比条件。",
-      "limits": "不承诺全库召回和跨目录自动串联。",
-      "evidence_basis": "历史台账与限时交接",
-      "cost": null
+      "lines": 75,
+      "summary": "原始回执与台账对账，分离上传/盲评/出分/取消与本地分"
     },
     {
-      "id": "MEM-02",
-      "original_name": "失败经验与反例",
-      "display_name": "失败经验与反例",
-      "module": "logs-memory",
-      "disposition": "复用交接流程",
-      "asset": "log-review",
-      "asset_refs": [
-        "logs-memory/CHECK.md"
-      ],
-      "action": "记录反例推翻哪种用途、保留的风险和重开条件。",
-      "limits": "一次反例不支持普遍结论。",
-      "evidence_basis": "两赛复盘与两组离线演练",
-      "cost": null
+      "id": "compound-knowledge",
+      "module": "memory",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "EveryInc/compound-engineering-plugin",
+      "path": "memory/compound-knowledge/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 78,
+      "summary": "按「症状→根因→否决→规则→反例」沉淀复用知识卡"
     },
     {
-      "id": "MEM-03",
-      "original_name": "决策记忆",
-      "display_name": "决策记忆",
-      "module": "logs-memory",
-      "disposition": "沿用日志和决定记录",
-      "asset": "log-record",
-      "asset_refs": [
-        "logs-memory/templates/logs-memory/record.md"
+      "id": "context-handoff",
+      "module": "memory",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "memory/context-handoff/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "pack_handoff.py"
       ],
-      "action": "保留决定当时已见的依据，晚到资料另记。",
-      "limits": "不把后来观察到的结果写回旧决定。",
-      "evidence_basis": "两赛事前决定与事后记录",
-      "cost": null
+      "lines": 67,
+      "summary": "生成一页有界跨会话/跨模型接力单，禁止倾倒原始长对话"
     },
     {
-      "id": "MEM-04",
-      "original_name": "记忆提炼",
-      "display_name": "记忆提炼",
-      "module": "logs-memory",
-      "disposition": "并入交接",
-      "asset": "log-handoff",
-      "asset_refs": [
-        "logs-memory/workflows/logs-memory/handoff.md"
+      "id": "experiment-lineage",
+      "module": "memory",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "memory/experiment-lineage/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "history.py"
       ],
-      "action": "只把会影响下次行动的判断移交，原始观察留在日志。",
-      "limits": "长期复用效果未测。",
-      "evidence_basis": "历史决定与跨日演练",
-      "cost": null
+      "lines": 80,
+      "summary": "通用实验谱系 JSONL 账本（父子改动、同口径涨跌与防重）"
     },
     {
-      "id": "MEM-05",
-      "original_name": "冲突记忆订正",
-      "display_name": "冲突记忆订正",
-      "module": "logs-memory",
-      "disposition": "补充转述复核",
-      "asset": "log-review",
-      "asset_refs": [
-        "logs-memory/CHECK.md"
+      "id": "kaggle-experience",
+      "module": "memory",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "memory/kaggle-experience/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "lookup.py"
       ],
-      "action": "写明撤回用途、保留条件及证据限度，回指当前决定。",
-      "limits": "转述可能丢失限定，需逐句人工核实。",
-      "evidence_basis": "两赛改判与接手试用",
-      "cost": null
+      "lines": 28,
+      "summary": "只读检索本地竞赛案例库（支持环境变量配置路径）"
     },
     {
-      "id": "MEM-06",
-      "original_name": "恢复项目上下文",
-      "display_name": "恢复项目上下文",
-      "module": "logs-memory",
-      "disposition": "按需短交接",
-      "asset": "log-handoff",
-      "asset_refs": [
-        "logs-memory/workflows/logs-memory/handoff.md"
+      "id": "memory-bank",
+      "module": "memory",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "memory-bank pattern",
+      "path": "memory/memory-bank/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "init_memory_bank.py"
       ],
-      "action": "在短件中保留旧值、单位、定位与一项首查，接手后用新增证据更新。",
-      "limits": "两次接手都找到目标并更新了判断。原话的证据限度和复查条件各有一次遗漏，移交前要人工核对。",
-      "evidence_basis": "同题交接与跨模型接手",
-      "cost": null
+      "lines": 72,
+      "summary": "初始化零数据库分层 Markdown Memory Bank 持久状态"
     },
     {
-      "id": "MEM-07",
-      "original_name": "跨轮交接",
-      "display_name": "跨轮交接",
-      "module": "logs-memory",
-      "disposition": "复用原工作区约定，补充文件比对",
-      "asset": "log-handoff",
-      "asset_refs": [
-        "logs-memory/workflows/logs-memory/handoff.md"
+      "id": "research-wiki",
+      "module": "memory",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "memory/research-wiki/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "research_wiki.py"
       ],
-      "action": "把责任、下一行动、本人接收与指定版本确认分开。",
-      "limits": "目录、看板和摘要不能替代人的确认。追查差异需留能定位同一版本、同一处与复现条件的凭据。",
-      "evidence_basis": "工作区合成记录与两组演练",
-      "cost": null
+      "lines": 459,
+      "summary": "持续维护课题领域 Markdown 知识库与增量词条"
     },
     {
-      "id": "ANA-01",
-      "original_name": "问题拆解",
-      "display_name": "问题拆解",
-      "module": "phase3",
-      "disposition": "并入短分析",
-      "asset": "p3-analysis",
-      "asset_refs": [
-        "phase3/workflows/phase3/analysis.md"
-      ],
-      "action": "先说要改哪项选择。把影响选择的争议拆成一项可查的观察。",
-      "limits": "若目标不明且不同目标会导向不同行动，先确认目标。",
-      "evidence_basis": "VCC、VEM 历史与会前请求",
-      "cost": null
+      "id": "failure-and-bottleneck-triage",
+      "module": "analysis",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "analysis/failure-and-bottleneck-triage/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 79,
+      "summary": "分诊未启动/阻塞/测量伪影/bug/欠拟合/真阴性与最小对照"
     },
     {
-      "id": "ANA-02",
-      "original_name": "证据综合",
-      "display_name": "证据综合",
-      "module": "phase3",
-      "disposition": "复用来源记录",
-      "asset": "p3-analysis",
-      "asset_refs": [
-        "phase3/workflows/phase3/analysis.md"
-      ],
-      "action": "把摘要、转述和原记录放回同一个证据来源，分列可比和不可比的读数。",
-      "limits": "同源复述无法增加独立验证次数。",
-      "evidence_basis": "两赛原件与同题试用",
-      "cost": null
+      "id": "first-principles",
+      "module": "analysis",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "first-principles-skill",
+      "path": "analysis/first-principles/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 85,
+      "summary": "第一性原理拆解：质疑前提、剥离类比、隔离硬约束并重构方案"
     },
     {
-      "id": "ANA-03",
-      "original_name": "方法分类",
-      "display_name": "方法分类",
-      "module": "phase3",
-      "disposition": "按变量整理，暂缓独立入口",
-      "asset": "p3-analysis",
-      "asset_refs": [
-        "phase3/workflows/phase3/analysis.md"
-      ],
-      "action": "用相同的对象、单项改动和未改变的条件区分方法。",
-      "limits": "缺少单项对照时保留多种可能，未验证跨领域分类体系。",
-      "evidence_basis": "两赛历史与声桥方案",
-      "cost": null
+      "id": "kill-argument",
+      "module": "analysis",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "analysis/kill-argument/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 437,
+      "summary": "定向攻击核心论点，寻找致命反驳与脆弱前提"
     },
     {
-      "id": "ANA-04",
-      "original_name": "失败分析",
-      "display_name": "失败分析",
-      "module": "phase3",
-      "disposition": "并入分析与评估",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
+      "id": "math-research",
+      "module": "analysis",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "analysis/math-research/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "audit_ledger.py",
+        "check_attempt.py",
+        "computation_artifact.py",
+        "frontier_evidence.py",
+        "lean_bridge.py",
+        "loop_checkpoint.py",
+        "matlas_search.py",
+        "new_ledger.py",
+        "new_lemma_card.py",
+        "new_trick_card.py",
+        "pattern_miner.py",
+        "plan_idea.py",
+        "proof_doctor.py",
+        "proof_loop.py",
+        "proof_runtime.py",
+        "run_referee.py",
+        "select_playbook.py",
+        "smoke_proof_loop.py",
+        "smoke_workbench.py",
+        "start_proof.py",
+        "statement_search.py",
+        "test_attempt_matching.py",
+        "test_computation_scope.py",
+        "test_evidence_lifecycle.py",
+        "test_proof_loop_recovery.py"
       ],
-      "action": "先区分未启动、中途停止、缺记录、不可比较及已有反向结果，再决定查哪份原件。",
-      "limits": "没有停止记录时不能断言工作从未发生。",
-      "evidence_basis": "VCC 停止记录与声桥首次导出",
-      "cost": null
+      "lines": 81,
+      "summary": "复杂数学命题证明发现、修复、反例构造与简化"
     },
     {
-      "id": "ANA-05",
-      "original_name": "研究结论质疑",
-      "display_name": "研究结论质疑",
-      "module": "phase3",
-      "disposition": "保留短分析，撤下额外提示",
-      "asset": "p3-analysis",
-      "asset_refs": [
-        "phase3/workflows/phase3/analysis.md"
-      ],
-      "action": "用会改变行动的反证或替代解释检验原建议，指出一项有区分力的检查。",
-      "limits": "两份同题分析均达标，未证实额外一句指导的收益。",
-      "evidence_basis": "历史反例与同题试用",
-      "cost": null
+      "id": "math-research-activator",
+      "module": "analysis",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "analysis/math-research-activator/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 32,
+      "summary": "从数学原理、证明思路与反例启发新 AI 算子与架构"
     },
     {
-      "id": "ANA-06",
-      "original_name": "逐条主张核验",
-      "display_name": "逐条主张核验",
-      "module": "phase3",
-      "disposition": "复用现有核验",
-      "asset": "p3-analysis",
-      "asset_refs": [
-        "phase3/workflows/phase3/analysis.md"
+      "id": "ml-math",
+      "module": "analysis",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "analysis/ml-math/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "math_check.py",
+        "plot_toy_flow.py"
       ],
-      "action": "按版本和位置核实指定主张，限定读过的范围。只问一处就答到这一处。",
-      "limits": "没有原件时只能确认转述的内容。限域试用没有开放搜索。",
-      "evidence_basis": "Information 与限域试用",
-      "cost": null
+      "lines": 95,
+      "summary": "ML 公式推导、梯度/损失审计与公式-代码对齐检查"
     },
     {
-      "id": "ANA-07",
-      "original_name": "缺口分析",
-      "display_name": "缺口分析",
-      "module": "phase3",
-      "disposition": "并入短分析",
-      "asset": "p3-analysis",
-      "asset_refs": [
-        "phase3/workflows/phase3/analysis.md"
-      ],
-      "action": "写清尚缺的最小凭据、取得后如何区分解释，以及缺失时可以继续做什么。",
-      "limits": "检查无论得到什么都不改变行动时，可以停止。",
-      "evidence_basis": "声桥漏计记录与同题试用",
-      "cost": null
+      "id": "paper-claim-audit",
+      "module": "analysis",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "analysis/paper-claim-audit/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 351,
+      "summary": "逐条核验论文主张与实验表格、图表证据是否闭环"
     },
     {
-      "id": "DEC-01",
-      "original_name": "收集想法",
-      "display_name": "收集想法",
-      "module": "phase3",
-      "disposition": "沿用决策卡",
-      "asset": "p3-card",
-      "asset_refs": [
-        "phase3/templates/phase3/decision.md"
-      ],
-      "action": "记下每个方案改变的对象、预期所得和需要舍弃的机会。合并只换名称的提案。",
-      "limits": "若约束下只有一个可行方案，不硬造第二个。",
-      "evidence_basis": "两赛历史、声桥会前提案",
-      "cost": null
+      "id": "peer-review",
+      "module": "analysis",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "K-Dense-AI/scientific-agent-skills",
+      "path": "analysis/peer-review/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 84,
+      "summary": "按顶刊标准核查主张-证据一致、方法统计与可复现缺陷"
     },
     {
-      "id": "DEC-02",
-      "original_name": "方案辩论",
-      "display_name": "方案辩论",
-      "module": "phase3",
-      "disposition": "并入提案与决策",
-      "asset": "p3-decision",
-      "asset_refs": [
-        "phase3/workflows/phase3/decision.md"
-      ],
-      "action": "让各方先独立写出依据，再交换最强反对意见，保留使自己改选的证据。",
-      "limits": "单人自我质询不能证明提案由不同人独立产生。",
-      "evidence_basis": "设计质询与同题试用",
-      "cost": null
+      "id": "red-team-audit",
+      "module": "analysis",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "analysis/red-team-audit/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 79,
+      "summary": "结论红队打假：抓整包差冒充单组件因果、时间线倒推与偷换口径"
     },
     {
-      "id": "DEC-03",
-      "original_name": "事前决策卡",
-      "display_name": "事前决策卡",
-      "module": "phase3",
-      "disposition": "复用原卡，附简版",
-      "asset": "p3-card",
-      "asset_refs": [
-        "phase3/templates/phase3/decision.md"
-      ],
-      "action": "在结果可见前留存当时版本、证据、选择、时点、预期及放弃条件。",
-      "limits": "提议、批准和执行分别取证。原始决定只说明获准范围。",
-      "evidence_basis": "声桥周会决定与同题试用",
-      "cost": null
+      "id": "scientific-critical-thinking",
+      "module": "analysis",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "K-Dense-AI/scientific-agent-skills",
+      "path": "analysis/scientific-critical-thinking/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 84,
+      "summary": "筛查混杂偏倚、伪重复、选择偏差与过度因果外推"
     },
     {
-      "id": "DEC-04",
-      "original_name": "研究优先级",
-      "display_name": "研究优先级",
-      "module": "phase3",
-      "disposition": "并入资源取舍",
-      "asset": "p3-decision",
-      "asset_refs": [
-        "phase3/workflows/phase3/decision.md"
+      "id": "statistical-analysis",
+      "module": "analysis",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "K-Dense-AI/scientific-agent-skills",
+      "path": "analysis/statistical-analysis/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "stat_checks.py"
       ],
-      "action": "在同一时限、预算和权限下，按能区分什么、错过什么，选眼下第一步。",
-      "limits": "一次名额分配不提供通用优先顺序。",
-      "evidence_basis": "两赛历史、声桥与同题试用",
-      "cost": null
+      "lines": 86,
+      "summary": "假设检验前提核查、效应量、bootstrap CI 与多重检验校正"
     },
     {
-      "id": "DEC-05",
-      "original_name": "回看决定",
-      "display_name": "回看决定",
-      "module": "phase3",
-      "disposition": "并入复盘",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
-      ],
-      "action": "先按事前可见材料评价取舍，再用后到回执更新预期，保留两份记录。",
-      "limits": "先前已经看过结果时需注明事后回看。",
-      "evidence_basis": "声桥原决定与分段试用",
-      "cost": null
+      "id": "sympy",
+      "module": "analysis",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "https://github.com/sympy/sympy/blob/master/LICENSE",
+      "inspired_by": "",
+      "path": "analysis/sympy/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 413,
+      "summary": "SymPy 精确符号计算、方程求解与 LaTeX/代码转换"
     },
     {
-      "id": "DEC-06",
-      "original_name": "长期策略复审",
-      "display_name": "长期策略复审",
-      "module": "phase3",
-      "disposition": "保留重议条件，暂缓自动化",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
-      ],
-      "action": "写清需要哪些独立批次与可比对照才重议策略，条件未满足时保留当前边界。",
-      "limits": "缺少多轮独立结果，未验证长期策略收益。",
-      "evidence_basis": "两赛历史与声桥复盘",
-      "cost": null
+      "id": "ablation-planner",
+      "module": "decision",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "decision/ablation-planner/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 123,
+      "summary": "审稿人视角设计组件/超参/替代方案消融矩阵与优先级"
     },
     {
-      "id": "EVA-01",
-      "original_name": "指标说明",
-      "display_name": "指标说明",
-      "module": "phase3",
-      "disposition": "沿用评估记录",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
-      ],
-      "action": "写明批次、样本资格、单位、方向、分母、聚合和精度约定。",
-      "limits": "同名指标的采样或权重不同，需要分别解释。",
-      "evidence_basis": "两赛口径与同题试用",
-      "cost": null
+      "id": "creative-thinking-for-research",
+      "module": "decision",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "decision/creative-thinking-for-research/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 373,
+      "summary": "用组合创新、类比迁移与约束反转启发新思路"
     },
     {
-      "id": "EVA-02",
-      "original_name": "评估报告",
-      "display_name": "评估报告",
-      "module": "phase3",
-      "disposition": "并入回执核对",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
-      ],
-      "action": "分开登记、执行、结果可见和确认。给出原始读数及缺项，未确认处留待核。",
-      "limits": "回执能证明的范围受版本、时点和签收对象限制。",
-      "evidence_basis": "声桥分时回执与更正",
-      "cost": null
+      "id": "dse-loop",
+      "module": "decision",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "decision/dse-loop/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 292,
+      "summary": "有界预算下的设计空间探索与收敛循环"
     },
     {
-      "id": "EVA-03",
-      "original_name": "结果一致性复查",
-      "display_name": "结果一致性复查",
-      "module": "phase3",
-      "disposition": "手工核对，可选复算",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
-      ],
-      "action": "把记录对回同一对象和规则。更正只替换指定条目，明确先舍入还是先作差。",
-      "limits": "原值未知时，展示值相同不能证明原值并列。",
-      "evidence_basis": "VCC 版本、VEM 读数与复算用例",
-      "cost": null
+      "id": "grill-me",
+      "module": "decision",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "community grill-me pattern",
+      "path": "decision/grill-me/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 82,
+      "summary": "开跑前苏格拉底式逐题拷问隐含假设、边界与退路"
     },
     {
-      "id": "EVA-04",
-      "original_name": "榜单复算与对账",
-      "display_name": "榜单复算与对账",
-      "module": "phase3",
-      "disposition": "提供可选离线工具",
-      "asset": "p3-compare",
-      "asset_refs": [
-        "phase3/tools/phase3/compare_scores.py"
-      ],
-      "action": "按预先指定的一对条目复算差值和有效子集中的并列排名，另列排除原因。",
-      "limits": "只核输入声明和算术。需人工证明资格、全榜覆盖、归属与汇总规则。",
-      "evidence_basis": "54 项合成检查",
-      "cost": null
+      "id": "hypothesis-generation",
+      "module": "decision",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "K-Dense-AI/scientific-agent-skills",
+      "path": "decision/hypothesis-generation/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 75,
+      "summary": "构建可证伪竞争假说、正负对照与 Anti-HARKing 预注册"
     },
     {
-      "id": "EVA-05",
-      "original_name": "结果解读",
-      "display_name": "结果解读",
-      "module": "phase3",
-      "disposition": "并入评估与复盘",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
-      ],
-      "action": "区分整版差值、子集信号和单项作用。标出还缺哪个可区分解释的对照。",
-      "limits": "一次总分或某个子集的变化不足以证明某项改动造成结果。",
-      "evidence_basis": "两赛历史与声桥分组复算",
-      "cost": null
+      "id": "ideation",
+      "module": "decision",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "decision/ideation/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 438,
+      "summary": "多角色发散与收敛式长程研究方案构思"
     },
     {
-      "id": "EVA-06",
-      "original_name": "代理评估与异步回执",
-      "display_name": "代理评估与异步回执",
-      "module": "phase3",
-      "disposition": "复用既有评估流程",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
-      ],
-      "action": "本地估计与正式回执分存，按稳定标识匹配同批次与版本，另记首次可见时间。",
-      "limits": "未访问线上平台，无法仅凭文件名或近似读数确认远端归属。",
-      "evidence_basis": "两赛历史与分时试用",
-      "cost": null
+      "id": "novelty-assessment",
+      "module": "decision",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "decision/novelty-assessment/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 93,
+      "summary": "多轮文献检索与严苛审稿视角评估研究想法创新性"
     },
     {
-      "id": "REV-01",
-      "original_name": "研究协调",
-      "display_name": "研究协调",
-      "module": "phase3",
-      "disposition": "沿用责任与时点记录",
-      "asset": "p3-decision",
-      "asset_refs": [
-        "phase3/workflows/phase3/decision.md"
-      ],
-      "action": "区分谁提议、谁能决定、谁应执行和谁确认了哪份交付。",
-      "limits": "任务安排不能证明本人已接收或执行。",
-      "evidence_basis": "Logs & Memory 与声桥决定",
-      "cost": null
+      "id": "pre-mortem",
+      "module": "decision",
+      "origin": "curated-open",
+      "origin_label": "外部精选",
+      "license": "MIT",
+      "inspired_by": "community pre-mortem pattern",
+      "path": "decision/pre-mortem/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 71,
+      "summary": "Gary Klein 事前验尸：假设失败倒推数据/指标/算力死因"
     },
     {
-      "id": "REV-02",
-      "original_name": "多角色互审",
-      "display_name": "多角色互审",
-      "module": "phase3",
-      "disposition": "沿用分开初稿与互审",
-      "asset": "p3-decision",
-      "asset_refs": [
-        "phase3/workflows/phase3/decision.md"
+      "id": "quota-and-endgame-planner",
+      "module": "decision",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "decision/quota-and-endgame-planner/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "round_planner.py"
       ],
-      "action": "先留独立意见，再把分歧对回同一份原件，记录何种反证足以改判。",
-      "limits": "共享上下文可能影响判断，未测增加审阅者的净收益。",
-      "evidence_basis": "方案质询与分段评审",
-      "cost": null
+      "lines": 89,
+      "summary": "倒排剩余完整实验轮数、配额分配、终盘冻结线与五门授权解耦"
     },
     {
-      "id": "REV-03",
-      "original_name": "研究交班",
-      "display_name": "研究交班",
-      "module": "phase3",
-      "disposition": "衔接既有交班记录",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
+      "id": "agentic-kaggle-skill",
+      "module": "code",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/agentic-kaggle-skill/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "make_folds.py",
+        "prepare_kaggle_dataset.py",
+        "prepare_kaggle_kernel.py",
+        "scaffold_competition.py"
       ],
-      "action": "交接正文保留原件位置、版本、条件和首个核查动作，让接手者凭新增证据另写更新。",
-      "limits": "只实际转交了一份复盘，未比较两种交班方式的接手效果。",
-      "evidence_basis": "Logs & Memory 与一次跨模型接手",
-      "cost": null
+      "lines": 209,
+      "summary": "Kaggle 原生赛事 CLI、Notebook、Dataset 与提交流程"
     },
     {
-      "id": "REV-04",
-      "original_name": "比赛复盘",
-      "display_name": "比赛复盘",
-      "module": "phase3",
-      "disposition": "复用复盘经验卡",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
+      "id": "colab-hub",
+      "module": "code",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/colab-hub/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "colab_hub_cli.py"
       ],
-      "action": "对照事前决定，区分当时选择是否合理和后来结果如何，另写反例、撤回及保留范围。",
-      "limits": "历史回查和合成试用未覆盖新赛事的完整周期。",
-      "evidence_basis": "两赛历史、声桥及同题复盘",
-      "cost": null
+      "lines": 88,
+      "summary": "远程 ColabWatch Hub GPU 作业提交、监控与产物回收"
     },
     {
-      "id": "REV-05",
-      "original_name": "战略提炼",
-      "display_name": "战略提炼",
-      "module": "phase3",
-      "disposition": "并入有条件的经验",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
+      "id": "long-job-recovery",
+      "module": "code",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/long-job-recovery/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "check_job_survivors.py"
       ],
-      "action": "为一条做法写清适用目标、失效情况和支持恢复采用的证据。",
-      "limits": "不能凭一条反例承诺跨项目或长期收益。",
-      "evidence_basis": "两赛取舍与声桥经验修订",
-      "cost": null
+      "lines": 78,
+      "summary": "长作业验活、盘点完好分片、记录停止来源并生成增量续跑清单"
     },
     {
-      "id": "REV-06",
-      "original_name": "战术教训",
-      "display_name": "战术教训",
-      "module": "phase3",
-      "disposition": "并入操作复盘",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
+      "id": "multi-agent-workspace-guard",
+      "module": "code",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/multi-agent-workspace-guard/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "id_lease.py"
       ],
-      "action": "指出最小错误、找回原件的办法和更正后改变的动作，旧稿保留。",
-      "limits": "个案修正不能证明以后不会再次错配。",
-      "evidence_basis": "声桥单格更正与错配练习",
-      "cost": null
+      "lines": 74,
+      "summary": "多 Agent 原子预占 ID、文件读写租约与单一收尾锁"
     },
     {
-      "id": "REV-07",
-      "original_name": "跨比赛对照",
-      "display_name": "跨比赛对照",
-      "module": "phase3",
-      "disposition": "复用比较问题，暂缓跨赛排序",
-      "asset": "p3-analysis",
-      "asset_refs": [
-        "phase3/workflows/phase3/analysis.md"
-      ],
-      "action": "对照目标、规则、证据及时点，迁移核查方法，重定新项目的比较条件。",
-      "limits": "两赛指标和阈值不共用，未实测新项目迁移。",
-      "evidence_basis": "VCC 与 VEM 历史对照",
-      "cost": null
+      "id": "remote-codex-account-reconnect",
+      "module": "code",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/remote-codex-account-reconnect/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 84,
+      "summary": "诊断与重连远端 SSH 上切换账号后的 Codex 服务"
     },
     {
-      "id": "REV-08",
-      "original_name": "经验转为 Skill",
-      "display_name": "经验转为 Skill",
-      "module": "phase3",
-      "disposition": "暂缓新建独立 Skill",
-      "asset": "p3-review",
-      "asset_refs": [
-        "phase3/workflows/phase3/review.md"
+      "id": "remote-codex-provider-switch",
+      "module": "code",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/remote-codex-provider-switch/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "codex_account_recovery.py",
+        "codex_fuel.py",
+        "repair_paginated_rollout.py"
       ],
-      "action": "保存能复现的错例，先检验现有做法是否足够，再以同条件对照决定是否另建入口。",
-      "limits": "本次没有证据支持强制新增提示，也没有测试自动触发。",
-      "evidence_basis": "同题对照、限域与接手试用",
-      "cost": null
+      "lines": 114,
+      "summary": "无损切换本地或远端 Agent 的供应商与 API 配置"
     },
     {
-      "id": "DAT-01",
-      "original_name": "资料目录",
-      "display_name": "资料目录",
-      "module": "phase4",
-      "disposition": "复用摘记",
-      "asset": "p4-record",
-      "asset_refs": [
-        "phase4/templates/phase4/provenance.md"
+      "id": "repo-quickstart-onboard",
+      "module": "code",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/repo-quickstart-onboard/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "scan_entrypoints.py"
       ],
-      "action": "把来源表、原号、固定版本、取回单和当前可读状态写在一起。",
-      "limits": "只登记了目录时，取回和核验仍待证。",
-      "evidence_basis": "VEM 的展示号、历史号和稳定编号并存。",
-      "cost": null
+      "lines": 71,
+      "summary": "扫描陌生开源/基线仓库真实入口、依赖与废弃脚本并冒烟"
     },
     {
-      "id": "DAT-02",
-      "original_name": "来源辨认",
-      "display_name": "来源辨认",
-      "module": "phase4",
-      "disposition": "改进来源核对",
-      "asset": "p4-source",
-      "asset_refs": [
-        "phase4/workflows/phase4/provenance.md"
+      "id": "repro-and-run-manifest",
+      "module": "code",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/repro-and-run-manifest/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "make_run_manifest.py"
       ],
-      "action": "按原表和稳定编号查每个别名，再用版本与取回凭据消歧。",
-      "limits": "同名或单个别名不足以合并。证据冲突时保留两个候选。",
-      "evidence_basis": "VCC 有同名异件，VEM 有一名多指，试用未见额外提示改善。",
-      "cost": null
+      "lines": 81,
+      "summary": "将产物绑定到代码树 SHA-256、配置/种子与输入摘要并校验漂移"
     },
     {
-      "id": "DAT-03",
-      "original_name": "使用条件整理",
-      "display_name": "使用条件整理",
-      "module": "phase4",
-      "disposition": "并入来源核对",
-      "asset": "p4-source",
-      "asset_refs": [
-        "phase4/workflows/phase4/provenance.md"
-      ],
-      "action": "把条款位置、适用版本、用途与可转发范围对到同一份数据。",
-      "limits": "未取得适用条款时请负责人核准。本轮未审查真实外发资格。",
-      "evidence_basis": "书库可做内部汇总，原表另有使用限制。",
-      "cost": null
+      "id": "review-agent",
+      "module": "code",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/review-agent/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 59,
+      "summary": "只读、缺陷优先的代码变更审查"
     },
     {
-      "id": "DAT-04",
-      "original_name": "盘点已有资产",
-      "display_name": "盘点已有资产",
-      "module": "phase4",
-      "disposition": "按清单核对",
-      "asset": "p4-scope",
-      "asset_refs": [
-        "phase4/tools/phase4/check_scope.py"
+      "id": "submission-preflight-packer",
+      "module": "code",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "code/submission-preflight-packer/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "preflight_check.py"
       ],
-      "action": "分别报列项、读到、可比和相符件数，必要时另比获准目录的完整集合。",
-      "limits": "文件在场不能证明研究用过它，清单也可能漏列。",
-      "evidence_basis": "VCC 的声明与实读数量相同，成员却不同。",
-      "cost": null
+      "lines": 84,
+      "summary": "提交包格式/NaN/轴序/零真值终检与独立备份恢复核验"
     },
     {
-      "id": "DAT-05",
-      "original_name": "字段字典",
-      "display_name": "字段字典",
-      "module": "phase4",
-      "disposition": "并入摘记",
-      "asset": "p4-record",
-      "asset_refs": [
-        "phase4/templates/phase4/provenance.md"
+      "id": "evaluator-noise-calibrator",
+      "module": "evaluation",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "evaluation/evaluator-noise-calibrator/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "calibrate_trust.py"
       ],
-      "action": "在需要解释的字段旁记单位、缺失含义、有效范围和字段表出处。",
-      "limits": "单位不明就保留原值待核，独立字段字典的收益未测。",
-      "evidence_basis": "书库六单仅四单可配对，规划长度有明确含义。",
-      "cost": null
+      "lines": 68,
+      "summary": "测多随机种子噪声底线，校准筛错/头部排序/增量 MAE（A-D 分级）"
     },
     {
-      "id": "DAT-06",
-      "original_name": "版本变动复查",
-      "display_name": "版本变动复查",
-      "module": "phase4",
-      "disposition": "复用版本对照",
-      "asset": "p4-source",
-      "asset_refs": [
-        "phase4/workflows/phase4/provenance.md"
+      "id": "isolated-eval-runner",
+      "module": "evaluation",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "evaluation/isolated-eval-runner/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "isolated_runner.py"
       ],
-      "action": "并排核对两次观察的版本与摘要，再列受影响的判断和仍适用的条件。",
-      "limits": "后来取到文件不能回填早期观察。差之何处会改结论要人判断。",
-      "evidence_basis": "VEM 后到凭据与合成报表补件。",
-      "cost": null
+      "lines": 74,
+      "summary": "public_blind 闭卷推理、访问审计盖章 GREEN/RED 与接口文档生成"
     },
     {
-      "id": "DEV-01",
-      "original_name": "接手代码库",
-      "display_name": "接手代码库",
-      "module": "phase4",
-      "disposition": "并入运行追查",
-      "asset": "p4-source",
-      "asset_refs": [
-        "phase4/workflows/phase4/provenance.md"
+      "id": "leaderboard-score-reconciler",
+      "module": "evaluation",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "evaluation/leaderboard-score-reconciler/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "reconcile_leaderboard.py"
       ],
-      "action": "沿作业号找当次入口、代码树、输入、配置和输出，分开标出当前默认值。",
-      "limits": "缺作业绑定时只列候选。未运行历史代码。",
-      "evidence_basis": "VCC 的同名入口须靠代码树区分，书库示范区分 r2 与 r3。",
-      "cost": null
+      "lines": 68,
+      "summary": "从原始快照重算未舍入分差、并列排名与多板加权总分"
     },
     {
-      "id": "DEV-02",
-      "original_name": "可复核性审阅",
-      "display_name": "可复核性审阅",
-      "module": "phase4",
-      "disposition": "改进可复核性审阅",
-      "asset": "p4-source",
-      "asset_refs": [
-        "phase4/workflows/phase4/provenance.md"
+      "id": "leakfree-vault-splitter",
+      "module": "evaluation",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "evaluation/leakfree-vault-splitter/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "vault_splitter.py"
       ],
-      "action": "对清单相符、归档、独立恢复和结果复现逐项列凭证及缺口。",
-      "limits": "仅部分可核时暂停相关推断，继续核不受影响的项目。",
-      "evidence_basis": "VCC 见封存记录但指定位置缺包，VEM 缺服务端文件绑定。",
-      "cost": null
+      "lines": 73,
+      "summary": "按实体/研究血缘切分 Dev/OOD/Locked 真值库与 12 项隔离审计"
     },
     {
-      "id": "DEV-03",
-      "original_name": "版本清单",
-      "display_name": "版本清单",
-      "module": "phase4",
-      "disposition": "按清单核对",
-      "asset": "p4-scope",
-      "asset_refs": [
-        "phase4/tools/phase4/check_scope.py"
+      "id": "official-metric-parity",
+      "module": "evaluation",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "evaluation/official-metric-parity/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "parity_harness.py"
       ],
-      "action": "用明确的目录根、相对路径、字节数和完整摘要对比每一件。",
-      "limits": "清单来源和版本含义须另核。工具不自动挑选版本。",
-      "evidence_basis": "合成测试检出了同名等长的错误版本。",
-      "cost": null
+      "lines": 64,
+      "summary": "1:1 复刻官方指标，跑手算样例、锚点与无定义边界测试"
     },
     {
-      "id": "DEV-04",
-      "original_name": "研究代码审阅",
-      "display_name": "研究代码审阅",
-      "module": "phase4",
-      "disposition": "暂缓独立能力",
-      "asset": "p4-source",
-      "asset_refs": [
-        "phase4/workflows/phase4/provenance.md"
+      "id": "paired-slice-decomposer",
+      "module": "evaluation",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "evaluation/paired-slice-decomposer/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "slice_decompose.py"
       ],
-      "action": "先定位实际运行的代码和受影响的原判断，记录需要领域审阅的问题。",
-      "limits": "缺少审阅发现、验证及改判链，不能把入口核对当成代码正确性审查。",
-      "evidence_basis": "两条历史链仅支持部分版本追查。",
-      "cost": null
+      "lines": 71,
+      "summary": "配对四象限「救回/丢失/共命中升降」分解、表达式切片与最差组报警"
     },
     {
-      "id": "DEV-05",
-      "original_name": "工件归档",
-      "display_name": "工件归档",
-      "module": "phase4",
-      "disposition": "复用归档记录",
-      "asset": "p4-record",
-      "asset_refs": [
-        "phase4/templates/phase4/provenance.md"
-      ],
-      "action": "按件记录入库位置、版本、摘要、当前可读性及异地取回记录。",
-      "limits": "需有独立恢复凭据才能写已恢复，档案中仅见收据时停在收据。",
-      "evidence_basis": "两赛归档凭据与当前可取得范围不同。",
-      "cost": null
+      "id": "project-retrospective",
+      "module": "evaluation",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "evaluation/project-retrospective/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 65,
+      "summary": "隔离事后视角对照事前决策，按事实/解释/建议提炼带反例复盘"
     },
     {
-      "id": "DEV-06",
-      "original_name": "工程交接",
-      "display_name": "工程交接",
-      "module": "phase4",
-      "disposition": "并入交接",
-      "asset": "p4-record",
-      "asset_refs": [
-        "phase4/templates/phase4/provenance.md"
+      "id": "doc-and-context-trimmer",
+      "module": "file-structure",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "file-structure/doc-and-context-trimmer/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "check_context_bloat.py"
       ],
-      "action": "给下一位留最小补件、责任角色、查到后的动作和停点。",
-      "limits": "交付与签收分别核。单次接手未覆盖全部协作情形。",
-      "evidence_basis": "书库两份交件和一次单独的跨模型接手。",
-      "cost": null
+      "lines": 61,
+      "summary": "检测臃肿 AGENTS/RUNBOOK，将动态状态剥离到 CURRENT.md"
     },
     {
-      "id": "SYS-01",
-      "original_name": "比赛目录初始化",
-      "display_name": "比赛目录初始化",
-      "module": "phase4",
-      "disposition": "复用已有初始化",
-      "asset": "p4-workspace",
-      "asset_refs": [
-        "phase4/workflows/phase4/workspace.md"
+      "id": "research-project-scaffold",
+      "module": "file-structure",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "file-structure/research-project-scaffold/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "init_project.py"
       ],
-      "action": "在获准空白副本准备新目录，保留规则、成员配置和相对层级。",
-      "limits": "本例初始化使用两个成员，已有目录不重建。没有生成器可以手工复制。",
-      "evidence_basis": "旧生成器在新路径初始化与迁移实测。",
-      "cost": null
+      "lines": 62,
+      "summary": "一键生成 minimal/competition/paper 三档标准目录与精简 AGENTS.md"
     },
     {
-      "id": "SYS-02",
-      "original_name": "目录巡检",
-      "display_name": "目录巡检",
-      "module": "phase4",
-      "disposition": "结合工具巡检",
-      "asset": "p4-workspace",
-      "asset_refs": [
-        "phase4/workflows/phase4/workspace.md"
+      "id": "skill-creator",
+      "module": "file-structure",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "file-structure/skill-creator/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "generate_openai_yaml.py",
+        "init_skill.py",
+        "quick_validate.py"
       ],
-      "action": "对缺件、重号、断引用和版本冲突列出位置，先查应收范围再提修复建议。",
-      "limits": "只查授权范围。不能据漏收推定文件不存在，也不改原件。",
-      "evidence_basis": "异常样本区分重号剔除和留在页内的失效记录。",
-      "cost": null
+      "lines": 230,
+      "summary": "创建、修改与校验标准 Agent Skill 的元工具"
     },
     {
-      "id": "SYS-03",
-      "original_name": "看板配置",
-      "display_name": "看板配置",
-      "module": "phase4",
-      "disposition": "复用看板生成器",
-      "asset": "p4-workspace",
-      "asset_refs": [
-        "phase4/workflows/phase4/workspace.md"
+      "id": "workspace-lint-auditor",
+      "module": "file-structure",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "file-structure/workspace-lint-auditor/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "lint_workspace.py"
       ],
-      "action": "保留旧页，按同一规则重建，逐条核对页内记录、引用、正文与诊断。",
-      "limits": "缺组件时可查留存页。未验浏览器交互和线上更新。",
-      "evidence_basis": "追加后旧页只有五条，重建页七条均相符。",
-      "cost": null
+      "lines": 69,
+      "summary": "巡检 Markdown 重号、断链、缺字段、超大文件与保护文件摘要"
     },
     {
-      "id": "SYS-04",
-      "original_name": "证据索引",
-      "display_name": "证据索引",
-      "module": "phase4",
-      "disposition": "复用原号与引用",
-      "asset": "p4-workspace",
-      "asset_refs": [
-        "phase4/workflows/phase4/workspace.md"
+      "id": "eval-diagnostic-plots",
+      "module": "dashboard",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "dashboard/eval-diagnostic-plots/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "plot_diagnostics.py"
       ],
-      "action": "从结论按原号、相对路径、版本和引用找原件，也查后来的订正。",
-      "limits": "标明实际阅读范围，登记或出现在页面上都不能证明正文已读。",
-      "evidence_basis": "书库的订正记录能回指旧说法和当次依据。",
-      "cost": null
+      "lines": 71,
+      "summary": "生成排序反转散点图、多指标涨跌热力图与消融瀑布图（SVG+HTML）"
     },
     {
-      "id": "SYS-05",
-      "original_name": "封存复查",
-      "display_name": "封存复查",
-      "module": "phase4",
-      "disposition": "并入恢复复查",
-      "asset": "p4-workspace",
-      "asset_refs": [
-        "phase4/workflows/phase4/workspace.md"
+      "id": "math-modeling-figure",
+      "module": "dashboard",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "dashboard/math-modeling-figure/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "check_figure.py",
+        "export_figure.py",
+        "layout_tools.py",
+        "profile_data.py",
+        "setup_style.py",
+        "style_constants.py",
+        "validate_figure.py",
+        "visual_qa.py"
       ],
-      "action": "另取空目标，按基线恢复指定件，逐件核字节并另比文件集合。",
-      "limits": "仅支持指定文件的恢复，不外推到整库、环境或研究结果。",
-      "evidence_basis": "四件恢复后另放一件，原清单仍全符，集合核对发现差异。",
-      "cost": null
+      "lines": 250,
+      "summary": "数学建模与统计分析图表模板与样式检查工具"
+    },
+    {
+      "id": "nature-figure",
+      "module": "dashboard",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "dashboard/nature-figure/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 206,
+      "summary": "顶刊级多面板科研图表布局、配色与导出规范"
+    },
+    {
+      "id": "project-board-generator",
+      "module": "dashboard",
+      "origin": "self-built",
+      "origin_label": "自研",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "dashboard/project-board-generator/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "build_board.py"
+      ],
+      "lines": 76,
+      "summary": "扫描 Markdown/JSON 实验记录，生成零依赖离线 HTML 看板"
+    },
+    {
+      "id": "sciplot",
+      "module": "dashboard",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "dashboard/sciplot/SKILL.md",
+      "has_scripts": false,
+      "scripts": [],
+      "lines": 196,
+      "summary": "Python 学术统计与论文插图标准绘图工作流"
+    },
+    {
+      "id": "tikz-scientific-figures",
+      "module": "dashboard",
+      "origin": "imported",
+      "origin_label": "存量收编",
+      "license": "MIT",
+      "inspired_by": "",
+      "path": "dashboard/tikz-scientific-figures/SKILL.md",
+      "has_scripts": true,
+      "scripts": [
+        "__init__.py",
+        "edit_server.py"
+      ],
+      "lines": 92,
+      "summary": "LaTeX / TikZ 矢量架构图与科研原理图绘制"
     }
-  ],
-  "assets": [
-    {
-      "module": "information",
-      "id": "discover-sources",
-      "name": "来源发现与选读",
-      "kind": "skill",
-      "status": "按需手动使用",
-      "request": "只有赛名和旧表，漏掉了哪些博客、公开仓库和榜单线索？",
-      "skip": "只核指定片段或仅比文件。",
-      "depends_on": [],
-      "optional": [
-        "source-record",
-        "source-diff",
-        "research-roundup"
-      ],
-      "limits": "未单测整份技能的自动触发、联网召回率或相对收益。保留目录层级，手工指定入口。",
-      "path": "information/skills/discover-sources/SKILL.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "共用条件和增加五条指导各 18/18。额外指导组少开一次正文、多用 44 秒。"
-    },
-    {
-      "module": "information",
-      "id": "source-record",
-      "name": "来源与回访记录",
-      "kind": "template",
-      "status": "按需使用",
-      "request": "把上周查过的入口、实读范围和待核问题留给下一位。",
-      "skip": "一次性短答不强制填表。",
-      "depends_on": [],
-      "optional": [],
-      "limits": "记录本身不证明已读、已执行或已签收。",
-      "path": "information/templates/source-record.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "两组共用，与两套首日和回访示范配套。"
-    },
-    {
-      "module": "information",
-      "id": "source-diff",
-      "name": "离线清单与文件回执比对",
-      "kind": "tool",
-      "status": "本地可用",
-      "request": "两次清单之间有哪些新增、缺列、同名异路径或内容变化？",
-      "skip": "只知道网址而没有快照时，不推断站点变化。",
-      "depends_on": [
-        "Python >= 3.11 标准库"
-      ],
-      "optional": [],
-      "limits": "静态本地目录。只计算输入事实。完整性、同源性、真实迁移和成绩归属须另核。",
-      "path": "information/tools/source_diff.py",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "脱敏回执 44 + 156 条，16 对同版同路径同摘要的匹配与独立复算一致。主套件 25 项通过、1 项跳过，跨来源 7 项通过。"
-    },
-    {
-      "module": "information",
-      "id": "research-handoff",
-      "name": "跨来源核读与研究交接",
-      "kind": "workflow",
-      "status": "人工复核后试用",
-      "request": "论文、社区转述和更正相互冲突，研究方案哪一句要改，下一位先核什么？",
-      "skip": "给定范围内能回答时不扩搜。",
-      "depends_on": [],
-      "optional": [
-        "source-record",
-        "source-diff",
-        "research-roundup",
-        "competition_charter.md",
-        "ai4science-competition-gate"
-      ],
-      "limits": "原稿可能把落款写成提交时刻，或把缺记录写成未发生。转交前逐个核对动作、时点、来源与分母。",
-      "path": "information/workflows/research-handoff.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "双人接力首段内容 4/5，接手人用原样短件及新增材料得 5/5。两段可转发性各 2/2，整条未全过。另一次新题合用流程与复核卡，内容 3/3，可用性 2/2。"
-    },
-    {
-      "module": "logs-memory",
-      "id": "log-handoff",
-      "name": "从日志接班",
-      "kind": "workflow",
-      "status": "按需使用",
-      "request": "昨天决定了什么？现在谁在办，下一步从哪里开始？",
-      "skip": "只问单点可直接答。",
-      "depends_on": [],
-      "optional": [
-        "log-record",
-        "log-review",
-        "source-record",
-        "check-file",
-        "competition-round-bridge",
-        "ai4science-competition-gate"
-      ],
-      "limits": "不保证专项指引有增益。",
-      "path": "logs-memory/workflows/logs-memory/handoff.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": null
-    },
-    {
-      "module": "logs-memory",
-      "id": "log-record",
-      "name": "日志与订正片段",
-      "kind": "template",
-      "status": "按需使用",
-      "request": "只需要记一条事件或订正一项旧判断。",
-      "skip": "沿用现有格式即可。",
-      "depends_on": [],
-      "optional": [],
-      "limits": "填写不证明实际发生。",
-      "path": "logs-memory/templates/logs-memory/record.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": null
-    },
-    {
-      "module": "logs-memory",
-      "id": "log-review",
-      "name": "转述旧判断",
-      "kind": "workflow",
-      "status": "按需使用",
-      "request": "如何保留原话的证据限度和本次行动范围？",
-      "skip": "无旧判断需要转述时可略过。",
-      "depends_on": [],
-      "optional": [],
-      "limits": "须人工回读原文。",
-      "path": "logs-memory/CHECK.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": null
-    },
-    {
-      "module": "logs-memory",
-      "id": "source-record",
-      "name": "Information 来源记录",
-      "kind": "template",
-      "status": "按需使用",
-      "request": "要沿用原来的来源、版本、位置和已读范围。",
-      "skip": "不重复登记已有内容。",
-      "depends_on": [],
-      "optional": [],
-      "limits": "来源记录本身不代表已决定采用。",
-      "path": "logs-memory/templates/source-record.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": null
-    },
-    {
-      "module": "logs-memory",
-      "id": "check-file",
-      "name": "本地单文件字节核对",
-      "kind": "tool",
-      "status": "按需使用",
-      "request": "有可信旧摘要，现件与它是否一致？",
-      "skip": "没有整件读取授权时跳过。",
-      "depends_on": [
-        "source-diff",
-        "Python >= 3.11 标准库"
-      ],
-      "optional": [],
-      "limits": "只适用静态本地独立普通文件。",
-      "path": "logs-memory/tools/logs-memory/check_file.py",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": null
-    },
-    {
-      "module": "logs-memory",
-      "id": "source-diff",
-      "name": "Information 原版文件校验依赖",
-      "kind": "tool",
-      "status": "按需使用",
-      "request": "已有来源快照需要离线比对。",
-      "skip": "普通本地文件直接使用单件入口。",
-      "depends_on": [
-        "Python >= 3.11 标准库"
-      ],
-      "optional": [],
-      "limits": "缺少来源信息不补造标识。",
-      "path": "logs-memory/tools/source_diff.py",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": null
-    },
-    {
-      "module": "phase3",
-      "id": "p3-analysis",
-      "name": "短分析",
-      "kind": "workflow",
-      "status": "按需使用",
-      "request": "这条依据足以改变选择吗？",
-      "skip": "仅核一条主张时只答指定范围。",
-      "depends_on": [],
-      "optional": [
-        "research-roundup",
-        "source-record"
-      ],
-      "limits": "缺少可区分的对照时保留未决。",
-      "path": "phase3/workflows/phase3/analysis.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "两份事前分析与两份限域答复，未证明新增提示有收益。"
-    },
-    {
-      "module": "phase3",
-      "id": "p3-decision",
-      "name": "创意与事前决定",
-      "kind": "workflow",
-      "status": "按需使用",
-      "request": "名额只剩一个，先试什么？",
-      "skip": "只问是否已选定时，回查有效决定即可。",
-      "depends_on": [],
-      "optional": [
-        "p3-analysis",
-        "p3-card",
-        "competition-round-bridge"
-      ],
-      "limits": "模拟的分歧不能代替独立提案。",
-      "path": "phase3/workflows/phase3/decision.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "两人同条件独立交付，未检验长周期资源配置。"
-    },
-    {
-      "module": "phase3",
-      "id": "p3-card",
-      "name": "事前决定简版",
-      "kind": "template",
-      "status": "按需使用",
-      "request": "替我留下当时的建议、决定和放弃条件。",
-      "skip": "已有决定卡或原始会议记录时沿用其必要部分。",
-      "depends_on": [],
-      "optional": [
-        "experiment_decision_card.md"
-      ],
-      "limits": "填写卡片不能替代批准或签收。",
-      "path": "phase3/templates/phase3/decision.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "合成案例检查。未单独验证模板收益。"
-    },
-    {
-      "module": "phase3",
-      "id": "p3-review",
-      "name": "回执核对与追加复盘",
-      "kind": "workflow",
-      "status": "按需使用",
-      "request": "回执到了，原先哪一句要改？下一班据什么继续？",
-      "skip": "只核一条回执时报告所能证实的范围。",
-      "depends_on": [],
-      "optional": [
-        "p3-decision",
-        "p3-compare",
-        "ai4science-competition-gate",
-        "log-handoff",
-        "retrospective_lesson.md"
-      ],
-      "limits": "一批读数不能确立单项因果或长期策略。",
-      "path": "phase3/workflows/phase3/review.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "两份复盘及其中一份的跨模型接手。"
-    },
-    {
-      "module": "phase3",
-      "id": "p3-compare",
-      "name": "两条读数与有效表内排名",
-      "kind": "tool",
-      "status": "按需使用",
-      "request": "按给定的版本和计分规则复算这对读数。",
-      "skip": "能直接从原件回答时手核。未约定舍入规则时不使用。",
-      "depends_on": [],
-      "optional": [],
-      "limits": "输入资格、原件归属、完整榜单、因果和授权均须另核。",
-      "path": "phase3/tools/phase3/compare_scores.py",
-      "runtime": "Python 3.11+ 标准库",
-      "bundled_files": [],
-      "tested_scope": "54 项合成检查，未在同题作答中实际调用。"
-    },
-    {
-      "module": "phase4",
-      "id": "p4-source",
-      "name": "从结论核来源与版本",
-      "kind": "workflow",
-      "status": "按需使用",
-      "request": "这句话可以沿用到哪里，用的是哪一版？",
-      "skip": "只核一个字段时只查该处。",
-      "depends_on": [],
-      "optional": [
-        "p4-record",
-        "p4-scope",
-        "source-record",
-        "decision-card"
-      ],
-      "limits": "同名无法消歧时保留候选，缺运行凭据时不认定实际入口。",
-      "path": "phase4/workflows/phase4/provenance.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "核过合成样件和两人交接，未验证额外提示增益。"
-    },
-    {
-      "module": "phase4",
-      "id": "p4-record",
-      "name": "来源与运行记录摘记",
-      "kind": "template",
-      "status": "按需使用",
-      "request": "请留下接手要用的原件、缺口和下一步。",
-      "skip": "已有交接单时只补缺项。",
-      "depends_on": [],
-      "optional": [
-        "handoff_manifest.md",
-        "log-handoff"
-      ],
-      "limits": "实际接收、执行或签收各查自己的凭据。",
-      "path": "phase4/templates/phase4/provenance.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "作者用例与字段复查，未单独测试模板收益。"
-    },
-    {
-      "module": "phase4",
-      "id": "p4-workspace",
-      "name": "从看板回查和迁移目录",
-      "kind": "workflow",
-      "status": "按需使用",
-      "request": "换目录后哪些结论仍能用，旧页面漏了什么？",
-      "skip": "没有页面时从记录号和引用开始。",
-      "depends_on": [],
-      "optional": [
-        "p4-source",
-        "p4-scope",
-        "studio"
-      ],
-      "limits": "只在授权副本演练，生成成功仍须核实收集合和记录有效性。",
-      "path": "phase4/workflows/phase4/workspace.md",
-      "runtime": null,
-      "bundled_files": [],
-      "tested_scope": "在空白目录建页、补件、追加订正、重建并恢复指定四件。"
-    },
-    {
-      "module": "phase4",
-      "id": "p4-scope",
-      "name": "清单与页面记录核对",
-      "kind": "tool",
-      "status": "按需使用",
-      "request": "请按授权清单核对文件或保留页。",
-      "skip": "不能读整件时按授权片段手核，注明摘要未查。",
-      "depends_on": [],
-      "optional": [],
-      "limits": "只读指定的本地普通文件。归属、使用许可、签收及是否复现须另查。",
-      "path": "phase4/tools/phase4/check_scope.py",
-      "runtime": "Python 3.11+，仅标准库",
-      "bundled_files": [
-        "phase4/tools/source_diff.py"
-      ],
-      "tested_scope": "41 项合成测试和 11 步留存页演练。"
-    }
-  ],
-  "external": [
-    {
-      "module": "information",
-      "name": "research-roundup",
-      "use": "逐条查证与分工",
-      "included": false,
-      "required": false,
-      "fallback": "只在指定材料内按主张、原文位置、限定、缺口和下一问交付。"
-    },
-    {
-      "module": "information",
-      "name": "competition_charter.md",
-      "use": "初读赛题章程",
-      "included": false,
-      "required": false,
-      "fallback": "摘记官方条款、日期时区、资格、允许材料、禁区和未知项。"
-    },
-    {
-      "module": "information",
-      "name": "ai4science-competition-gate",
-      "use": "后续核对产物、计分和签收依据",
-      "included": false,
-      "required": false,
-      "fallback": "没有匹配凭证就保留归属未知，单列尚需的文件。"
-    },
-    {
-      "module": "logs-memory",
-      "name": "competition-round-bridge",
-      "use": "原工作区内的日报与跨轮交接",
-      "included": false,
-      "required": false,
-      "fallback": "从有效约定、本人记录、工件和确认回查。"
-    },
-    {
-      "module": "logs-memory",
-      "name": "ai4science-competition-gate",
-      "use": "特殊门户或本地代理评估",
-      "included": false,
-      "required": false,
-      "fallback": "在获准的同条目、同板记录内对账，保留版本缺口。"
-    },
-    {
-      "module": "phase3",
-      "name": "research-roundup",
-      "use": "核对给定资料及其主张",
-      "included": false,
-      "required": false,
-      "fallback": "按原号记录支持、冲突与未读范围。"
-    },
-    {
-      "module": "phase3",
-      "name": "source-record",
-      "use": "Information 来源记录",
-      "included": false,
-      "required": false,
-      "fallback": "在原件旁注明来源、版本、观察时点和实读范围。"
-    },
-    {
-      "module": "phase3",
-      "name": "competition-round-bridge",
-      "use": "工作区的跨轮协作与状态记录",
-      "included": false,
-      "required": false,
-      "fallback": "保留实际角色、时间、同版凭据和下一步。"
-    },
-    {
-      "module": "phase3",
-      "name": "ai4science-competition-gate",
-      "use": "特定竞赛的评估与异步回执核验",
-      "included": false,
-      "required": false,
-      "fallback": "只在授权本地记录内对账。未见正式凭据时保留待核。"
-    },
-    {
-      "module": "phase3",
-      "name": "experiment_decision_card.md",
-      "use": "现有事前决定卡",
-      "included": false,
-      "required": false,
-      "fallback": "可用随包简版或一段带时间的原稿。"
-    },
-    {
-      "module": "phase3",
-      "name": "log-handoff",
-      "use": "Logs & Memory 交班",
-      "included": false,
-      "required": false,
-      "fallback": "写清旧决定、追加凭据、待确认事项和下一位首查。"
-    },
-    {
-      "module": "phase3",
-      "name": "retrospective_lesson.md",
-      "use": "经验复盘",
-      "included": false,
-      "required": false,
-      "fallback": "参照随包复盘流程留下反例、适用条件与重议依据。"
-    },
-    {
-      "module": "phase4",
-      "name": "source-record",
-      "use": "来源记录",
-      "included": false,
-      "required": false,
-      "fallback": "保留原表原号、版本、实际所读位置与观察时点。"
-    },
-    {
-      "module": "phase4",
-      "name": "decision-card",
-      "use": "事前决定",
-      "included": false,
-      "required": false,
-      "fallback": "沿用当时选定的对象、基准和可比条件。"
-    },
-    {
-      "module": "phase4",
-      "name": "handoff_manifest.md",
-      "use": "工程交接清单",
-      "included": false,
-      "required": false,
-      "fallback": "按随包摘记保留关键文件与待核环节。"
-    },
-    {
-      "module": "phase4",
-      "name": "log-handoff",
-      "use": "日志和记忆交接",
-      "included": false,
-      "required": false,
-      "fallback": "写明原说法、后到凭据和仍待确认的问题。"
-    },
-    {
-      "module": "phase4",
-      "name": "studio",
-      "use": "在隔离目录初始化并按记录重建静态看板",
-      "included": false,
-      "required": false,
-      "fallback": "对读留存页和原记录，未生成页面时照实说明。"
-    }
-  ],
-  "release": "2026-12-28",
-  "license": "LICENSE",
-  "notices": "NOTICE.md"
+  ]
 }

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Kaggle 实战经验"
+  short_description: "只读检索历次比赛的验证、交接、提交事故与证据，判断当前适用性"
