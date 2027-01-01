@@ -3,12 +3,8 @@ name: doc-and-context-trimmer
 description: 扫描 AGENTS.md、CLAUDE.md、RUNBOOK.md 及配置文件的行数膨胀（超过 150 行）、内嵌动态状态/时间戳/过期豁免和冗长散文，输出分离规则、CURRENT.md 与归档历史的瘦身方案。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - context-budget
-    - agents-md
-    - documentation
-    - trimming
+  version: 1.0.0
+  tags: context-budget, agents-md, documentation, trimming
 ---
 
 # 文档与上下文瘦身审计

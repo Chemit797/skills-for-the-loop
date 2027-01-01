@@ -3,11 +3,8 @@ name: leaderboard-score-reconciler
 description: Deterministically recompute leaderboard positions, exact unrounded score diffs, tie-aware competition ranks, and weighted multi-task aggregations from raw JSON/CSV snapshots while separating observed fields from computed ranks and recording SHA-256 provenance.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - evaluation
-    - leaderboard
-    - provenance
+  version: '1.0'
+  tags: evaluation, leaderboard, provenance
 ---
 
 # 榜单快照确定性复算与对账

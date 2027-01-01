@@ -11,7 +11,7 @@ metadata:
 
 For historical questions or a read-only review, use the sibling `kaggle-experience` skill alone and stop after answering. The scoring loop and its completion criteria apply only to tasks that request a scored run. A lookup never expands authorization.
 
-During a competition, optionally consult `../../memory/kaggle-experience/SKILL.md` (if installed) and run its read-only lookup at the relevant decision below. Resolve paths from this SKILL.md directory. For example, `python -B ../../memory/kaggle-experience/scripts/lookup.py --stage validation "代理 头部 排序"`. Replace the terms with the actual symptoms or dataset structure. Reuse a prior result until evidence changes.
+During a competition, if the optional companion `kaggle-experience` skill is installed in your active skills directory, consult it and run its read-only lookup (`scripts/lookup.py` inside that skill, e.g., `python -B <kaggle-experience-dir>/scripts/lookup.py --stage validation "代理 头部 排序"`). If it is not installed, note the gap briefly and continue without error. Replace the terms with the actual symptoms or dataset structure. Reuse a prior result until evidence changes.
 
 | When | --stage | Apply the result |
 | --- | --- | --- |

@@ -3,12 +3,8 @@ name: dataset-profiler-catalog
 description: 扫描数据集目录或单张表格，自动生成字段数据字典（类型、缺失率、唯一值与单位占位符）、SHA-256 文件清点表，并标记重名文件、归一化别名冲突与重复内容。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - dataset
-    - catalog
-    - sha256
-    - data-dictionary
+  version: 1.0.0
+  tags: dataset, catalog, sha256, data-dictionary
 ---
 
 # 数据集目录盘点与数据字典（dataset-profiler-catalog）

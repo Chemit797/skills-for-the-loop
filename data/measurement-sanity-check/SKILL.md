@@ -3,12 +3,8 @@ name: measurement-sanity-check
 description: 训练前测量契约审计：检查量纲/计数与 log1p 缩放提示、方差膨胀、NaN/Inf/异常负值、measured_mask 未测占位符，并计算 Null、Shuffled、Mean 与 Oracle 四项基线分。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - sanity-check
-    - baselines
-    - measurement-contract
-    - masked-metrics
+  version: 1.0.0
+  tags: sanity-check, baselines, measurement-contract, masked-metrics
 ---
 
 # 训练前测量契约与基线校验（measurement-sanity-check）

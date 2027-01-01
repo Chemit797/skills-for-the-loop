@@ -1,12 +1,12 @@
 ---
 name: paper-claim-audit
 description: Zero-context verification that every number, comparison, and scope claim in the paper matches raw result files. Uses a fresh cross-model reviewer with NO prior context to prevent confirmation bias. Use when user says "审查论文数据", "check paper claims", "verify numbers", "论文数字核对", or before submission to ensure paper-to-evidence fidelity.
-allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, mcp__codex__codex
 metadata:
-  argument-hint:
-  - paper-directory
+  argument-hint: paper-directory
   origin: imported
 ---
+
+> **Portable execution note**: Each reviewer call below requires a **fresh zero-context subagent / independent reviewer thread** (use your harness's clean subagent tool in Antigravity/Codex/Cursor, or `mcp__codex__codex` if running inside Claude Code with Codex MCP configured).
 
 # Paper Claim Audit: Zero-Context Evidence Verification
 
@@ -16,7 +16,7 @@ metadata:
 > no new signal (it changes only when the *paper or results* change). Schedule
 > the *external wait that precedes it* — paper draft ready → then audit
 > **once**. See
-> [`shared-references/external-cadence.md`](references/external-cadence.md).
+> [`references/external-cadence.md`](references/external-cadence.md).
 
 Verify that every claim in the paper matches raw evidence for: **$ARGUMENTS**
 
@@ -269,7 +269,7 @@ Skip if `RENDER_HTML = false` is set in the project's `CLAUDE.md` or passed as `
 
 ## Review Tracing
 
-After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
 
 ## Submission Artifact Emission
 
@@ -280,7 +280,7 @@ raw-results run emits `BLOCKED`. Silent skip is forbidden — `paper-writing`
 Phase 6 and `verify_paper_audits.sh` both rely on this artifact
 existing at a predictable path.
 
-The artifact conforms to the schema in `shared-references/assurance-contract.md`:
+The artifact conforms to the schema in `references/assurance-contract.md`:
 
 ```json
 {
@@ -340,7 +340,7 @@ Every invocation uses a fresh `mcp__codex__codex` thread. Never
 `codex-reply`. Do not accept prior audit outputs (PROOF_AUDIT, CITATION_AUDIT,
 EXPERIMENT_LOG, AUTO_REVIEW summaries) as input to this audit — the fresh
 thread preserves reviewer independence per
-`shared-references/reviewer-independence.md`.
+`references/reviewer-independence.md`.
 
 ### Human-readable sibling
 

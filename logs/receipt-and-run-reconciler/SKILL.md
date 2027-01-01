@@ -3,12 +3,8 @@ name: receipt-and-run-reconciler
 description: 将平台原始 API JSON 回执或运行日志与汇总 CSV/JSONL 台账严格对账，分离 uploaded、launching、published、published_blind、score_visible、cancelled、failed 状态，捕获账外已出分条目与陈旧缓存状态，并强制将本地代理分数与官方回执分表展示。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - logs
-    - receipts
-    - reconciliation
-    - audit
+  version: 1.0.0
+  tags: logs, receipts, reconciliation, audit
 ---
 
 # 平台回执与台账对账器

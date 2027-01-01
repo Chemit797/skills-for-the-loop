@@ -92,7 +92,7 @@
       "scripts": [
         "research_wiki.py"
       ],
-      "lines": 196,
+      "lines": 194,
       "summary": "检索与阅读 alphaXiv 论文讨论与摘要"
     },
     {
@@ -108,7 +108,7 @@
         "deepxiv_fetch.py",
         "research_wiki.py"
       ],
-      "lines": 260,
+      "lines": 258,
       "summary": "抓取与整理 arXiv/deepXiv 论文结构化内容"
     },
     {
@@ -136,7 +136,7 @@
       "scripts": [
         "triage_sources.py"
       ],
-      "lines": 77,
+      "lines": 73,
       "summary": "多源搜集 GitHub/博客/榜单说明/讨论贴并去重初筛"
     },
     {
@@ -151,7 +151,7 @@
       "scripts": [
         "openalex_fetch.py"
       ],
-      "lines": 237,
+      "lines": 235,
       "summary": "通过 OpenAlex 检索论文元数据、引用与作者"
     },
     {
@@ -194,7 +194,7 @@
       "scripts": [
         "source_diff.py"
       ],
-      "lines": 73,
+      "lines": 69,
       "summary": "对比两版来源快照，识别真改动与临时不可达"
     },
     {
@@ -207,7 +207,7 @@
       "path": "information/task-rule-extractor/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 80,
+      "lines": 76,
       "summary": "从赛题或课题规则提取目标、公式、时区截止与禁区"
     },
     {
@@ -220,7 +220,7 @@
       "path": "data/anndata-ops/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 60,
+      "lines": 56,
       "summary": "AnnData (.h5ad/Zarr) 读写、backed 模式与基因轴对齐规范"
     },
     {
@@ -235,7 +235,7 @@
       "scripts": [
         "profile_dataset.py"
       ],
-      "lines": 77,
+      "lines": 73,
       "summary": "盘点目录与表格，生成字段字典、SHA-256 清单与别名消歧"
     },
     {
@@ -250,7 +250,7 @@
       "scripts": [
         "build_h5ad_viewer.py"
       ],
-      "lines": 81,
+      "lines": 77,
       "summary": "流式读取 .h5ad/.npz/.csv，生成零后端单文件交互探查网页"
     },
     {
@@ -265,7 +265,7 @@
       "scripts": [
         "audit_splits.py"
       ],
-      "lines": 80,
+      "lines": 76,
       "summary": "审计训练/验证切分的实体重叠、派生泄漏与双向配对伪重复"
     },
     {
@@ -280,7 +280,7 @@
       "scripts": [
         "sanity_check.py"
       ],
-      "lines": 76,
+      "lines": 72,
       "summary": "开训前体检单位/尺度/掩码，跑零效应、打乱与均值基线"
     },
     {
@@ -293,7 +293,7 @@
       "path": "data/scanpy-qc-workflow/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 61,
+      "lines": 57,
       "summary": "单细胞 QC、归一化、HVG、PCA/UMAP 与去伪重复 pseudobulk"
     },
     {
@@ -308,7 +308,7 @@
       "scripts": [
         "build_timeline.py"
       ],
-      "lines": 74,
+      "lines": 70,
       "summary": "按产物时间戳对齐多时区事件线，输出客观日报/周报"
     },
     {
@@ -323,7 +323,7 @@
       "scripts": [
         "reconcile_receipts.py"
       ],
-      "lines": 75,
+      "lines": 71,
       "summary": "原始回执与台账对账，分离上传/盲评/出分/取消与本地分"
     },
     {
@@ -336,7 +336,7 @@
       "path": "memory/compound-knowledge/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 78,
+      "lines": 74,
       "summary": "按「症状→根因→否决→规则→反例」沉淀复用知识卡"
     },
     {
@@ -351,7 +351,7 @@
       "scripts": [
         "pack_handoff.py"
       ],
-      "lines": 67,
+      "lines": 63,
       "summary": "生成一页有界跨会话/跨模型接力单，禁止倾倒原始长对话"
     },
     {
@@ -366,7 +366,7 @@
       "scripts": [
         "history.py"
       ],
-      "lines": 80,
+      "lines": 76,
       "summary": "通用实验谱系 JSONL 账本（父子改动、同口径涨跌与防重）"
     },
     {
@@ -396,7 +396,7 @@
       "scripts": [
         "init_memory_bank.py"
       ],
-      "lines": 72,
+      "lines": 68,
       "summary": "初始化零数据库分层 Markdown Memory Bank 持久状态"
     },
     {
@@ -411,7 +411,7 @@
       "scripts": [
         "research_wiki.py"
       ],
-      "lines": 459,
+      "lines": 457,
       "summary": "持续维护课题领域 Markdown 知识库与增量词条"
     },
     {
@@ -424,7 +424,7 @@
       "path": "analysis/failure-and-bottleneck-triage/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 79,
+      "lines": 75,
       "summary": "分诊未启动/阻塞/测量伪影/bug/欠拟合/真阴性与最小对照"
     },
     {
@@ -437,7 +437,7 @@
       "path": "analysis/first-principles/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 85,
+      "lines": 81,
       "summary": "第一性原理拆解：质疑前提、剥离类比、隔离硬约束并重构方案"
     },
     {
@@ -544,7 +544,7 @@
       "path": "analysis/peer-review/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 84,
+      "lines": 80,
       "summary": "按顶刊标准核查主张-证据一致、方法统计与可复现缺陷"
     },
     {
@@ -557,7 +557,7 @@
       "path": "analysis/red-team-audit/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 79,
+      "lines": 75,
       "summary": "结论红队打假：抓整包差冒充单组件因果、时间线倒推与偷换口径"
     },
     {
@@ -570,7 +570,7 @@
       "path": "analysis/scientific-critical-thinking/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 84,
+      "lines": 80,
       "summary": "筛查混杂偏倚、伪重复、选择偏差与过度因果外推"
     },
     {
@@ -585,7 +585,7 @@
       "scripts": [
         "stat_checks.py"
       ],
-      "lines": 86,
+      "lines": 81,
       "summary": "假设检验前提核查、效应量、bootstrap CI 与多重检验校正"
     },
     {
@@ -611,7 +611,7 @@
       "path": "decision/ablation-planner/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 123,
+      "lines": 122,
       "summary": "审稿人视角设计组件/超参/替代方案消融矩阵与优先级"
     },
     {
@@ -624,7 +624,7 @@
       "path": "decision/creative-thinking-for-research/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 373,
+      "lines": 367,
       "summary": "用组合创新、类比迁移与约束反转启发新思路"
     },
     {
@@ -637,7 +637,7 @@
       "path": "decision/dse-loop/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 292,
+      "lines": 287,
       "summary": "有界预算下的设计空间探索与收敛循环"
     },
     {
@@ -650,7 +650,7 @@
       "path": "decision/grill-me/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 82,
+      "lines": 78,
       "summary": "开跑前苏格拉底式逐题拷问隐含假设、边界与退路"
     },
     {
@@ -663,7 +663,7 @@
       "path": "decision/hypothesis-generation/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 75,
+      "lines": 71,
       "summary": "构建可证伪竞争假说、正负对照与 Anti-HARKing 预注册"
     },
     {
@@ -676,7 +676,7 @@
       "path": "decision/ideation/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 438,
+      "lines": 433,
       "summary": "多角色发散与收敛式长程研究方案构思"
     },
     {
@@ -689,7 +689,7 @@
       "path": "decision/novelty-assessment/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 93,
+      "lines": 88,
       "summary": "多轮文献检索与严苛审稿视角评估研究想法创新性"
     },
     {
@@ -702,7 +702,7 @@
       "path": "decision/pre-mortem/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 71,
+      "lines": 66,
       "summary": "Gary Klein 事前验尸：假设失败倒推数据/指标/算力死因"
     },
     {
@@ -717,7 +717,7 @@
       "scripts": [
         "round_planner.py"
       ],
-      "lines": 89,
+      "lines": 84,
       "summary": "倒排剩余完整实验轮数、配额分配、终盘冻结线与五门授权解耦"
     },
     {
@@ -765,7 +765,7 @@
       "scripts": [
         "check_job_survivors.py"
       ],
-      "lines": 78,
+      "lines": 74,
       "summary": "长作业验活、盘点完好分片、记录停止来源并生成增量续跑清单"
     },
     {
@@ -780,7 +780,7 @@
       "scripts": [
         "id_lease.py"
       ],
-      "lines": 74,
+      "lines": 70,
       "summary": "多 Agent 原子预占 ID、文件读写租约与单一收尾锁"
     },
     {
@@ -825,7 +825,7 @@
       "scripts": [
         "scan_entrypoints.py"
       ],
-      "lines": 71,
+      "lines": 67,
       "summary": "扫描陌生开源/基线仓库真实入口、依赖与废弃脚本并冒烟"
     },
     {
@@ -840,7 +840,7 @@
       "scripts": [
         "make_run_manifest.py"
       ],
-      "lines": 81,
+      "lines": 77,
       "summary": "将产物绑定到代码树 SHA-256、配置/种子与输入摘要并校验漂移"
     },
     {
@@ -868,7 +868,7 @@
       "scripts": [
         "preflight_check.py"
       ],
-      "lines": 84,
+      "lines": 80,
       "summary": "提交包格式/NaN/轴序/零真值终检与独立备份恢复核验"
     },
     {
@@ -883,7 +883,7 @@
       "scripts": [
         "calibrate_trust.py"
       ],
-      "lines": 68,
+      "lines": 65,
       "summary": "测多随机种子噪声底线，校准筛错/头部排序/增量 MAE（A-D 分级）"
     },
     {
@@ -898,7 +898,7 @@
       "scripts": [
         "isolated_runner.py"
       ],
-      "lines": 74,
+      "lines": 71,
       "summary": "public_blind 闭卷推理、访问审计盖章 GREEN/RED 与接口文档生成"
     },
     {
@@ -913,7 +913,7 @@
       "scripts": [
         "reconcile_leaderboard.py"
       ],
-      "lines": 68,
+      "lines": 65,
       "summary": "从原始快照重算未舍入分差、并列排名与多板加权总分"
     },
     {
@@ -928,7 +928,7 @@
       "scripts": [
         "vault_splitter.py"
       ],
-      "lines": 73,
+      "lines": 70,
       "summary": "按实体/研究血缘切分 Dev/OOD/Locked 真值库与 12 项隔离审计"
     },
     {
@@ -943,7 +943,7 @@
       "scripts": [
         "parity_harness.py"
       ],
-      "lines": 64,
+      "lines": 61,
       "summary": "1:1 复刻官方指标，跑手算样例、锚点与无定义边界测试"
     },
     {
@@ -958,7 +958,7 @@
       "scripts": [
         "slice_decompose.py"
       ],
-      "lines": 71,
+      "lines": 68,
       "summary": "配对四象限「救回/丢失/共命中升降」分解、表达式切片与最差组报警"
     },
     {
@@ -971,7 +971,7 @@
       "path": "evaluation/project-retrospective/SKILL.md",
       "has_scripts": false,
       "scripts": [],
-      "lines": 65,
+      "lines": 62,
       "summary": "隔离事后视角对照事前决策，按事实/解释/建议提炼带反例复盘"
     },
     {
@@ -986,7 +986,7 @@
       "scripts": [
         "check_context_bloat.py"
       ],
-      "lines": 61,
+      "lines": 57,
       "summary": "检测臃肿 AGENTS/RUNBOOK，将动态状态剥离到 CURRENT.md"
     },
     {
@@ -1001,7 +1001,7 @@
       "scripts": [
         "init_project.py"
       ],
-      "lines": 62,
+      "lines": 58,
       "summary": "一键生成 minimal/competition/paper 三档标准目录与精简 AGENTS.md"
     },
     {
@@ -1033,7 +1033,7 @@
       "scripts": [
         "lint_workspace.py"
       ],
-      "lines": 69,
+      "lines": 65,
       "summary": "巡检 Markdown 重号、断链、缺字段、超大文件与保护文件摘要"
     },
     {
@@ -1048,7 +1048,7 @@
       "scripts": [
         "plot_diagnostics.py"
       ],
-      "lines": 71,
+      "lines": 67,
       "summary": "生成排序反转散点图、多指标涨跌热力图与消融瀑布图（SVG+HTML）"
     },
     {
@@ -1098,7 +1098,7 @@
       "scripts": [
         "build_board.py"
       ],
-      "lines": 76,
+      "lines": 72,
       "summary": "扫描 Markdown/JSON 实验记录，生成零依赖离线 HTML 看板"
     },
     {

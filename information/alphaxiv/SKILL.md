@@ -1,10 +1,8 @@
 ---
 name: alphaxiv
 description: Quick single-paper lookup via AlphaXiv LLM-optimized summaries with tiered source fallback. Use when user says "explain this paper", "summarize paper", pastes an arXiv/AlphaXiv URL, or provides a bare arXiv ID for quick understanding - not for broad literature search.
-allowed-tools: Bash(*), Read, Write, Glob
 metadata:
-  argument-hint:
-  - arxiv-id-or-url
+  argument-hint: arxiv-id-or-url
   origin: imported
 ---
 
@@ -153,7 +151,7 @@ fi
 
 The helper handles metadata fetch, slug, dedup, page creation, index
 rebuild, and log append — **do not handwrite `papers/<slug>.md`**. See
-[`shared-references/integration-contract.md`](references/integration-contract.md).
+[`references/integration-contract.md`](references/integration-contract.md).
 If wiki was not present at read time (or the helper was unreachable),
 the user can backfill via
 `python3 "$WIKI_SCRIPT" sync research-wiki/ --arxiv-ids <id>` after

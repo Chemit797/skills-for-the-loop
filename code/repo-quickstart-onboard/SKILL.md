@@ -3,12 +3,8 @@ name: repo-quickstart-onboard
 description: 快速摸清陌生科研或基线代码仓库的目录结构、CLI/Python 入口点、依赖清单与疑似归档脚本，并给出只读安全审查与最小 smoke test 方案，避免盲目执行未知代码。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - onboarding
-    - repo-scan
-    - smoke-test
-    - engineering-guardrail
+  version: 1.0.0
+  tags: onboarding, repo-scan, smoke-test, engineering-guardrail
 ---
 
 # 陌生代码仓库快速上手

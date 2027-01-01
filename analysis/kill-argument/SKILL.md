@@ -1,12 +1,12 @@
 ---
 name: kill-argument
 description: 'Two-thread adversarial review: a fresh reviewer constructs the strongest 200-word rejection memo, then a second fresh reviewer defends the paper point-by-point and surfaces still-unresolved critical issues. Use when user says "kill argument", "adversarial review", "hostile review", "rebuttal preparation", "reviewer-2 simulation", or before submitting a theory paper that has already passed standard review rounds.'
-allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, mcp__codex__codex
 metadata:
-  argument-hint:
-  - paper-directory
+  argument-hint: paper-directory
   origin: imported
 ---
+
+> **Portable execution note**: Each reviewer call below requires a **fresh zero-context subagent / independent reviewer thread** (use your harness's clean subagent tool in Antigravity/Codex/Cursor, or `mcp__codex__codex` if running inside Claude Code with Codex MCP configured).
 
 # Kill Argument Exercise: Adversarial Attack-Defense Review
 
@@ -16,7 +16,7 @@ metadata:
 > attack changes only when the *paper* changes). Schedule the *external wait
 > that precedes it* — draft stable → then run this **once** before submission.
 > See
-> [`shared-references/external-cadence.md`](references/external-cadence.md).
+> [`references/external-cadence.md`](references/external-cadence.md).
 
 Stress-test the headline claims of a paper against the strongest possible rejection argument: **$ARGUMENTS**
 
@@ -149,7 +149,7 @@ Save the returned `threadId` for the trace; do NOT pass it to Thread 2.  Save th
 
 **Default OFF.** The deliverable of this skill *is* a verdict — the single
 strongest rejection paragraph — and
-[`shared-references/fan-out-pattern.md`](references/fan-out-pattern.md)
+[`references/fan-out-pattern.md`](references/fan-out-pattern.md)
 is explicit: **do not fan out the verdict; fan out only the evidence that
 feeds it.** The default single-commitment attack (Step 2) is deliberate —
 forcing one paragraph produces sharper feedback than a balanced list (see *Why
@@ -302,7 +302,7 @@ writing-level, queue for next /auto-paper-improvement-loop round.
 ```
 
 Compose the machine-readable `<paper-dir>/KILL_ARGUMENT.json` per the
-ARIS Audit Artifact Schema (`shared-references/assurance-contract.md`):
+ARIS Audit Artifact Schema (`references/assurance-contract.md`):
 
 ```json
 {
@@ -430,7 +430,7 @@ To the user:
 
 ## Review Tracing
 
-After each `mcp__codex__codex` reviewer call, save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip).  Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/kill-argument/<date>_run<NN>/`.  Both threads' raw responses should be preserved.
+After each `mcp__codex__codex` reviewer call, save the trace following `references/review-tracing.md` (Policy C — forensic; never silently skip).  Use `save_trace.sh` (resolved per the chain in `references/integration-contract.md` §2) or write files directly to `.aris/traces/kill-argument/<date>_run<NN>/`.  Both threads' raw responses should be preserved.
 
 ## Notes
 

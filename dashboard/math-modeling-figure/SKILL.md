@@ -88,7 +88,7 @@ setup_style(journal='general', lang='zh', serif_for_zh=True)   # 中文宋体混
 
 `SciencePlots` 装了自动用，没装回退到内置预设。
 
-**MATLAB**：将 `references/roles/编程手/scripts/<optional-matlab-style-helper.m>` 复制到 `PROJECT_ROOT/utils/` 后调用。
+**MATLAB**：将 `<project-matlab-style-helper.m>`（可选自备 MATLAB 样式脚本；Python 脚本见 `scripts/`） 复制到 `PROJECT_ROOT/utils/` 后调用。
 
 ### 第 6 步：绘制
 
@@ -99,7 +99,7 @@ setup_style(journal='general', lang='zh', serif_for_zh=True)   # 中文宋体混
 - 用 `seaborn.color_palette('colorblind')` 或 Okabe-Ito + 冗余编码（不同线型/marker）
 - 误差棒/阴影要在图注交代是 SD / SEM / 95% CI + n
 
-**MATLAB**：按 `references/roles/编程手/scripts/<optional-matlab-style-helper.m>` 的出版规范绘制，用 `export_publication_figure()` 导出。
+**MATLAB**：按 `<project-matlab-style-helper.m>`（可选自备 MATLAB 样式脚本；Python 脚本见 `scripts/`） 的出版规范绘制，用 `export_publication_figure()` 导出。
 
 数学建模场景（两种语言均适用）：按三类图体系生成（原始数据图 / 过程图 / 结果图），每类至少 3 张、合计至少 9 张，且每个子问题在三类中各至少 1 张。**每类内部图型要有变化**（如原始数据类至少含 1 张分布图 + 1 张关系图），全文图型种类 ≥ 3 种。
 
@@ -247,4 +247,4 @@ kaleido>=0.2.1         # 可选；plotly 导出
 | 不确定用什么图 | `references/chart-types/chart_selection.md` |
 | 需要图表函数 | `references/api-templates/plot_recipes.md` |
 | 交付前 | `references/quality/publication_checklist.md` |
-| MATLAB 出版绘图 | `references/roles/编程手/scripts/<optional-matlab-style-helper.m>` + `<optional-matlab-export-helper.m>` |
+| MATLAB 出版绘图 | `<project-matlab-style-helper.m>`（可选自备 MATLAB 样式脚本；Python 脚本见 `scripts/`） + `<optional-matlab-export-helper.m>` |

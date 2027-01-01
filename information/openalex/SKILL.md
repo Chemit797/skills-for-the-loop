@@ -1,10 +1,8 @@
 ---
 name: openalex
 description: Search academic papers via OpenAlex API for open citation data, institutional affiliations, and funding information. Use when user says "openalex search", "search openalex", "open citation graph", or wants comprehensive academic metadata beyond arXiv/Semantic Scholar.
-allowed-tools: Bash(*), Read, Write
 metadata:
-  argument-hint:
-  - search-query
+  argument-hint: search-query
   origin: imported
 ---
 
@@ -37,7 +35,7 @@ Use OpenAlex when you want:
 - **MAX_RESULTS = 10** — Default number of results. Override with `— max: 20`.
 - **DEFAULT_SORT = relevance** — Sort by relevance. Override with `— sort: citations` or `— sort: date`.
 - **OPENALEX_FETCHER** — canonical name `openalex_fetch.py`, resolved per
-  [`shared-references/integration-contract.md`](references/integration-contract.md) §2
+  [`references/integration-contract.md`](references/integration-contract.md) §2
   (Policy D1 — standalone `/openalex` has no documented inline fallback,
   so unresolved helper terminates with an explicit error).
 
@@ -102,7 +100,7 @@ Parse `$ARGUMENTS` for:
 ### Step 2: Locate Script
 
 Resolve `$OPENALEX_FETCHER` via the canonical strict-safe chain (see
-[`shared-references/integration-contract.md`](references/integration-contract.md) §2).
+[`references/integration-contract.md`](references/integration-contract.md) §2).
 Policy D1: there is no native inline fallback for OpenAlex
 (retrieval requires the `requests` SDK + optional API key — the
 fetcher script encapsulates pagination, throttling, and per-source

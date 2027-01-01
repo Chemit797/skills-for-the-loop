@@ -2,8 +2,7 @@
 name: ablation-planner
 description: Design prioritized component, hyperparameter, and alternative-choice ablation studies after main results show signal. Does not execute training jobs or replace statistical evaluation.
 metadata:
-  argument-hint:
-  - method-description-or-claim
+  argument-hint: method-description-or-claim
   origin: imported
 ---
 

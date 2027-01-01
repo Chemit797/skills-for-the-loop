@@ -3,12 +3,8 @@ name: objective-timeline-digest
 description: 基于产物与回执时间戳构建 UTC 加可配置本地时区偏移的客观时间线，显式分离 event_time、scored_time 与 first_observed_time，排除未核实群聊声明并生成仅含事实证据的日/周进展摘要。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - logs
-    - timeline
-    - timezone
-    - digest
+  version: 1.0.0
+  tags: logs, timeline, timezone, digest
 ---
 
 # 客观时间线与进展摘要

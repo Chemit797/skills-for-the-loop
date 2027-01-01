@@ -3,12 +3,8 @@ name: source-watch-diff
 description: 对按观察时间排序的仓库、URL 与榜单快照执行跨快照增量追踪，按规范键精确区分真正的代码版本或内容摘要变更、瞬时不可达状态、重复导出以及新出现条目，并支持本地副本 SHA-256 校验与树差异/移动候选检测。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - information
-    - snapshot
-    - diff
-    - tracking
+  version: 1.0.0
+  tags: information, snapshot, diff, tracking
 ---
 
 # 来源快照增量追踪

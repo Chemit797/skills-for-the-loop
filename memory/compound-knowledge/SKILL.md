@@ -5,12 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: EveryInc/compound-engineering-plugin
-  version: "1.0.0"
-  tags:
-    - knowledge-base
-    - postmortem
-    - negative-results
-    - compounding
+  version: 1.0.0
+  tags: knowledge-base, postmortem, negative-results, compounding
 ---
 
 # 复合知识沉淀卡

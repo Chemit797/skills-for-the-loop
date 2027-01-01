@@ -1,10 +1,8 @@
 ---
 name: research-wiki
 description: Persistent research knowledge base that accumulates papers, ideas, experiments, claims, and their relationships across the entire research lifecycle. Inspired by Karpathy's LLM Wiki pattern. Use when user says "知识库", "research wiki", "add paper", "wiki query", "查知识库", or wants to build/query a persistent field map.
-allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, mcp__codex__codex, mcp__codex__codex-reply
 metadata:
-  argument-hint:
-  - subcommand: init|ingest|sync|query|update|lint|stats
+  argument-hint: '{''subcommand'': ''init|ingest|sync|query|update|lint|stats''}'
   origin: imported
 ---
 
@@ -48,7 +46,7 @@ Edges are stored in `graph/edges.jsonl` only. The `## Connections` section on ea
 
 Before persisting an **idea / claim / experiment** note, screen it for
 operational noise that would harden into a self-cited falsehood (see
-[`shared-references/capture-antipatterns.md`](references/capture-antipatterns.md)).
+[`references/capture-antipatterns.md`](references/capture-antipatterns.md)).
 Resolve the helper via the canonical chain (integration-contract §2):
 `.aris/tools/capture_filter.py` → `tools/capture_filter.py` →
 `$ARIS_REPO/tools/capture_filter.py` (warn-and-skip if unresolved). Run
@@ -141,7 +139,7 @@ truth for the wiki schema.)
 Add a paper to the wiki. This subcommand is thin wrapping around
 `python3 "$WIKI_SCRIPT" ingest_paper …`, which is the single
 implementation of paper ingest in ARIS (per
-[`shared-references/integration-contract.md`](references/integration-contract.md)
+[`references/integration-contract.md`](references/integration-contract.md)
 — one helper, no copies). The helper does all of:
 
 1. **Fetch metadata** — queries the arXiv Atom API when `--arxiv-id` is given
@@ -320,7 +318,7 @@ Last updated: 2026-04-07T10:12:00Z
 ## Integration with Existing Workflows
 
 All paper-reading skills follow the same **integration contract** (see
-[`shared-references/integration-contract.md`](references/integration-contract.md)):
+[`references/integration-contract.md`](references/integration-contract.md)):
 
 - single predicate — `[ -d research-wiki/ ]`
 - single canonical helper — `python3 "$WIKI_SCRIPT" ingest_paper …` after resolving `$WIKI_SCRIPT` via the chain at the top of this SKILL

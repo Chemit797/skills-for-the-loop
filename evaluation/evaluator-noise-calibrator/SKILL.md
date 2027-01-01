@@ -3,11 +3,8 @@ name: evaluator-noise-calibrator
 description: Measure multi-seed parent_noise floor (std/range/quantiles) and replay baselines plus external receipts to evaluate failure screening, top-k close-leader pairwise accuracy/Spearman rho, and upgrade delta MAE vs zero-change forecast, emitting an A/B/C/D trust grade.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - evaluation
-    - noise-floor
-    - proxy-calibration
+  version: '1.0'
+  tags: evaluation, noise-floor, proxy-calibration
 ---
 
 # 评估器噪声尺与可信度校准

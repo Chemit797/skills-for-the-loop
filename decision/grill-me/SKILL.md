@@ -5,12 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: community grill-me pattern
-  version: "1.0"
-  tags:
-    - interview
-    - stress-test
-    - assumptions
-    - planning
+  version: '1.0'
+  tags: interview, stress-test, assumptions, planning
 ---
 
 # 拷问式压力面试（Grill Me）

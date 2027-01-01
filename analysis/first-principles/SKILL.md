@@ -5,12 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: first-principles-skill
-  version: "1.0"
-  tags:
-    - first-principles
-    - decomposition
-    - architecture
-    - constraints
+  version: '1.0'
+  tags: first-principles, decomposition, architecture, constraints
 ---
 
 # 第一性原理拆解

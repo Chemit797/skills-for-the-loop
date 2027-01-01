@@ -5,12 +5,7 @@ license: MIT
 metadata:
   version: 1.0.0
   author: Research-Equality
-  tags:
-  - Novelty Assessment
-  - Research Ideation
-  - Literature Gaps
-  - Problem Discovery
-  dependencies: []
+  tags: Novelty Assessment, Research Ideation, Literature Gaps, Problem Discovery
   origin: imported
 ---
 
@@ -90,4 +85,4 @@ formulation, or insight.
 
 ## Related Skills
 
-- In this repository: [creative-thinking-for-research](../creative-thinking-for-research/), [ideation](../ideation/)
+- Optional companion skills (if installed): `creative-thinking-for-research`, `ideation`

@@ -3,12 +3,8 @@ name: experiment-lineage
 description: 维护通用、仅追加的实验谱系账本（history.jsonl 与自动渲染的 DIRECTIONS.md），支持任意指标字典、分口径管理（local/official/external）、全状态记录与同口径父子差值计算。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - experiment-tracking
-    - lineage
-    - jsonl
-    - reproducibility
+  version: 1.0.0
+  tags: experiment-tracking, lineage, jsonl, reproducibility
 ---
 
 # 通用实验谱系账本

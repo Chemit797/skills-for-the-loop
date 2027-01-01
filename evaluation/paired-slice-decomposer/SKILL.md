@@ -3,11 +3,8 @@ name: paired-slice-decomposer
 description: Join candidate and parent per-item score CSV/JSONL on exact IDs, compute paired delta and bootstrap CI, decompose gains into 4 exact quadrants summing to total delta, slice metadata safely with --slice without rerunning inference, and flag worst-subgroup regressions.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - evaluation
-    - error-analysis
-    - slicing
+  version: '1.0'
+  tags: evaluation, error-analysis, slicing
 ---
 
 # 配对差值四象限拆解与切片诊断

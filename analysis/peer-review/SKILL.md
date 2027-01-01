@@ -5,12 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: K-Dense-AI/scientific-agent-skills
-  version: "1.0"
-  tags:
-    - peer-review
-    - manuscript
-    - reproducibility
-    - technical-report
+  version: '1.0'
+  tags: peer-review, manuscript, reproducibility, technical-report
 ---
 
 # 同行评议审查

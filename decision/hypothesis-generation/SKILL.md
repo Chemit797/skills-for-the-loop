@@ -5,12 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: K-Dense-AI/scientific-agent-skills
-  version: "1.0"
-  tags:
-    - hypothesis
-    - pre-registration
-    - anti-harking
-    - experimental-controls
+  version: '1.0'
+  tags: hypothesis, pre-registration, anti-harking, experimental-controls
 ---
 
 # 假设生成与预注册

@@ -3,11 +3,8 @@ name: isolated-eval-runner
 description: Execute candidate inference against a read-only public_blind directory, record input/output SHA-256, guard forbidden vault paths via mtime/size/hash snapshots and optional Linux strace verification, emit GREEN or RED STAMP.json, and generate AGENT_EVAL_INTERFACE.md.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - evaluation
-    - isolation
-    - audit-stamp
+  version: '1.0'
+  tags: evaluation, isolation, audit-stamp
 ---
 
 # 受守卫隔离推理与印记器

@@ -5,12 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: K-Dense-AI/scientific-agent-skills
-  version: "1.0"
-  tags:
-    - critical-thinking
-    - bias
-    - evidence-grading
-    - methodology
+  version: '1.0'
+  tags: critical-thinking, bias, evidence-grading, methodology
 ---
 
 # 科学批判性审查

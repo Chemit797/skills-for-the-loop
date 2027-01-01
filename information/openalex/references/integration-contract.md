@@ -437,9 +437,9 @@ and confirm all six columns are populated.
 
 ## See Also
 
-- `shared-references/assurance-contract.md` — implementation of the
+- `references/assurance-contract.md` — implementation of the
   paper-writing submission gate under this contract
-- `shared-references/reviewer-independence.md` — the adjacent contract
+- `references/reviewer-independence.md` — the adjacent contract
   for cross-model review (executor never filters reviewer inputs)
 - `tools/verify_paper_audits.sh`, `tools/research_wiki.py ingest_paper`,
   `tools/verify_wiki_coverage.sh` — current canonical helpers

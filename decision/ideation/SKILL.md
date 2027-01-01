@@ -5,12 +5,7 @@ license: MIT
 metadata:
   version: 1.0.0
   author: Research-Equality
-  tags:
-  - Research Ideation
-  - Problem Discovery
-  - Multi-Agent Collaboration
-  - Session Design
-  dependencies: []
+  tags: Research Ideation, Problem Discovery, Multi-Agent Collaboration, Session Design
   origin: imported
 ---
 
@@ -434,5 +429,5 @@ By the end of a successful session, the repository should contain:
 
 ## Related Skills
 
-- In this repository: [creative-thinking-for-research](../creative-thinking-for-research/), [novelty-assessment](../novelty-assessment/), [grill-me](../grill-me/)
+- Optional companion skills (if installed): `creative-thinking-for-research`, `novelty-assessment`, `grill-me`
 - Downstream literature work, implementation planning, and paper writing should stay in neighboring repositories rather than inside this skill.

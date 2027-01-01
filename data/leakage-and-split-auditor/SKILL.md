@@ -3,12 +3,8 @@ name: leakage-and-split-auditor
 description: 审计 train/val/test（CSV/TSV/JSONL）数据划分中的 ID/实体/研究/批次/时间重叠、双向配对伪重复 (a,b) vs (b,a) 与衍生血缘祖先泄漏。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - leakage
-    - split-audit
-    - pseudo-replication
-    - validation
+  version: 1.0.0
+  tags: leakage, split-audit, pseudo-replication, validation
 ---
 
 # 数据划分泄漏与伪重复审计（leakage-and-split-auditor）

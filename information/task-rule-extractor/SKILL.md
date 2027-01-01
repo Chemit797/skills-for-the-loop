@@ -3,12 +3,8 @@ name: task-rule-extractor
 description: 从赛事规则、评测基准文档或 RFP 原文中提取结构化任务宪章，明确目标范围、精确指标公式与方向、带时区的截止时间、提交配额与版本要求、允许的外部数据或模型、禁止的真值边界以及未决歧义与核验状态。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - information
-    - rules
-    - charter
-    - benchmark
+  version: 1.0.0
+  tags: information, rules, charter, benchmark
 ---
 
 # 任务规则提取器

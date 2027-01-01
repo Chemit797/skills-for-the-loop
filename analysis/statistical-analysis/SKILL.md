@@ -5,13 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: K-Dense-AI/scientific-agent-skills
-  version: "1.0"
-  tags:
-    - statistics
-    - effect-size
-    - bootstrap
-    - fdr
-    - power
+  version: '1.0'
+  tags: statistics, effect-size, bootstrap, fdr, power
 ---
 
 # 统计严谨检验

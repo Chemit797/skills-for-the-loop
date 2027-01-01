@@ -3,12 +3,8 @@ name: workspace-lint-auditor
 description: 对任意科研工作区执行只读审计，检查 Markdown frontmatter 重复 ID、失效相对链接、超大文件、受保护文件 SHA-256 摘要不匹配及缺失必填元数据字段。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - lint
-    - audit
-    - integrity
-    - markdown
+  version: 1.0.0
+  tags: lint, audit, integrity, markdown
 ---
 
 # 工作区只读审计器

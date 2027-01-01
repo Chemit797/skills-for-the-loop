@@ -3,12 +3,8 @@ name: project-board-generator
 description: 通用离线 HTML 项目看板生成器：扫描任意项目目录中的 Markdown frontmatter 笔记与 JSON 记录，生成单文件零依赖交互式 board.html，支持轮次/状态筛选、refs 跳转、反向引用与缺字段挂起标记。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - dashboard
-    - project-board
-    - offline-html
-    - markdown
+  version: 1.0.0
+  tags: dashboard, project-board, offline-html, markdown
 ---
 
 # 通用离线项目看板生成器（project-board-generator）

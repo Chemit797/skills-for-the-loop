@@ -3,12 +3,8 @@ name: failure-and-bottleneck-triage
 description: Structure failure and bottleneck triage across unstarted work, data or dependency blocks, measurement or renderer artifacts, implementation bugs, optimization underfitting, and true hypothesis negatives, then design the minimum discriminating experiment.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - triage
-    - debugging
-    - bottleneck
-    - experiment-design
+  version: '1.0'
+  tags: triage, debugging, bottleneck, experiment-design
 ---
 
 # 失败与瓶颈分诊

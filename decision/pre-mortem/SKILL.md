@@ -5,13 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: community pre-mortem pattern
-  version: "1.0"
-  tags:
-    - pre-mortem
-    - risk
-    - tripwire
-    - mitigation
-    - planning
+  version: '1.0'
+  tags: pre-mortem, risk, tripwire, mitigation, planning
 ---
 
 # 事前验尸（Pre-Mortem）

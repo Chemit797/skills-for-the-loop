@@ -3,12 +3,8 @@ name: context-handoff
 description: 生成有边界的一页式跨会话、跨模型（额度切换）或多人交接清单与 JSON 清单，实时计算产物 SHA-256、区分已核与未核项、记录过期时间与唯一负责人，禁止倾倒数千行原始对话日志。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - handoff
-    - context
-    - continuity
-    - multi-agent
+  version: 1.0.0
+  tags: handoff, context, continuity, multi-agent
 ---
 
 # 跨会话有边界交接

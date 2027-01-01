@@ -3,12 +3,8 @@ name: multi-agent-workspace-guard
 description: 在多 Agent 共享工作区中通过纯 Python 标准库锁文件与原子替换防止并发冲突，提供实验 ID 原子预约、带 TTL 的路径编辑租约与单关闭者 closeout-lock。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - multi-agent
-    - locking
-    - lease
-    - atomic-id
+  version: 1.0.0
+  tags: multi-agent, locking, lease, atomic-id
 ---
 
 # 多 Agent 共享工作区防冲突守卫

@@ -1,13 +1,8 @@
 ---
 name: dse-loop
 description: Autonomous design space exploration loop for computer architecture and EDA. Runs a program, analyzes results, tunes parameters, and iterates until objective is met or timeout. Use when user says "DSE", "design space exploration", "sweep parameters", "optimize", "find best config", or wants iterative parameter tuning.
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
 metadata:
-  argument-hint:
-  - task-description — include program
-  - parameters
-  - objective
-  - and timeout
+  argument-hint: task-description — include program, parameters, objective, and timeout
   origin: imported
 ---
 
@@ -19,7 +14,7 @@ metadata:
 > machine-checkable metric** (Type-A), so its self-termination is safe
 > same-model — the reason not to wrap it is **scheduler duplication**, not the
 > verdict fence. See
-> [`shared-references/external-cadence.md`](references/external-cadence.md).
+> [`references/external-cadence.md`](references/external-cadence.md).
 
 Autonomously explore a design space: run → analyze → pick next parameters → repeat, until the objective is met or timeout is reached. Designed for computer architecture and EDA problems.
 

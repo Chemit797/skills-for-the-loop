@@ -3,12 +3,8 @@ name: red-team-audit
 description: Perform an adversarial scientific audit of high-impact conclusions against raw evidence, catching package-level diffs misattributed to single components, hindsight timeline inversions, pseudo-independent replicates, metric denominator shifts, and cherry-picked slices.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - red-team
-    - audit
-    - evidence
-    - verification
+  version: '1.0'
+  tags: red-team, audit, evidence, verification
 ---
 
 # 红队证据审计

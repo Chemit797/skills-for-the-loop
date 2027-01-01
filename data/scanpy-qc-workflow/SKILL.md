@@ -4,13 +4,9 @@ description: 单细胞 RNA-seq 标准化 QC 与预处理流程：线粒体/核�
 license: MIT
 metadata:
   origin: curated-open
-  inspired_by: "scverse/scanpy & K-Dense-AI/scientific-agent-skills"
-  version: "1.0.0"
-  tags:
-    - scanpy
-    - scrna-seq
-    - qc
-    - pseudobulk
+  inspired_by: scverse/scanpy & K-Dense-AI/scientific-agent-skills
+  version: 1.0.0
+  tags: scanpy, scrna-seq, qc, pseudobulk
 ---
 
 # 单细胞 RNA-seq QC 与预处理工作流

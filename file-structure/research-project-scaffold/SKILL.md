@@ -3,12 +3,8 @@ name: research-project-scaffold
 description: 按 minimal、competition、paper 三种配置快速搭建干净的科研项目目录，生成隔离原始数据/权重/缓存的 .gitignore、不超过 100 行的 AGENTS.md 模板与易变状态分离文件 CURRENT.md。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - scaffold
-    - project-structure
-    - gitignore
-    - agents-md
+  version: 1.0.0
+  tags: scaffold, project-structure, gitignore, agents-md
 ---
 
 # 科研项目目录脚手架

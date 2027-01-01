@@ -3,12 +3,8 @@ name: multi-source-intel-harvester
 description: 执行面向科研竞赛与技术基准的全漏斗多源情报收集与分诊，覆盖 GitHub 仓库元数据与 README（绝不运行不可信代码）、技术博客、榜单非空 description 字段以及 Discord/论坛讨论，去重并识别同 commit 分叉、空壳仓库、陈旧项、无关赛事与二手传闻，输出可直接喂给 research-roundup 的优先级阅读队列。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - information
-    - intelligence
-    - triage
-    - deduplication
+  version: 1.0.0
+  tags: information, intelligence, triage, deduplication
 ---
 
 # 多源情报收集与分诊

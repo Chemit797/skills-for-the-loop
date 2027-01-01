@@ -5,7 +5,7 @@ allowed-tools: Read Write Edit Bash Glob Grep
 metadata:
   version: 2.0.8
   author: rippleshe
-  user-invocable: true
+  user-invocable: 'true'
   origin: imported
 ---
 

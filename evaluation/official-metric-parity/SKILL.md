@@ -3,11 +3,8 @@ name: official-metric-parity
 description: Replicate an official evaluation metric 1:1 locally and verify parity with hand-calculable toy vectors, null/oracle anchors, and tie/NaN/empty-set/zero-denominator boundary assertions. Use before trusting any local scorer or scaled proxy score.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - evaluation
-    - metric-parity
-    - verification
+  version: '1.0'
+  tags: evaluation, metric-parity, verification
 ---
 
 # 官方指标 1:1 对拍验证

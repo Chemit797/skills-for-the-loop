@@ -5,12 +5,8 @@ license: MIT
 metadata:
   origin: curated-open
   inspired_by: memory-bank pattern
-  version: "1.0.0"
-  tags:
-    - memory
-    - markdown
-    - persistence
-    - context
+  version: 1.0.0
+  tags: memory, markdown, persistence, context
 ---
 
 # 轻量 Markdown Memory Bank

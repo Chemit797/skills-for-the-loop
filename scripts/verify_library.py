@@ -153,6 +153,48 @@ def validate_skill_md(skill_dir: Path) -> list[str]:
             errors.append(f"description length {len(desc_s)} exceeds {MAX_DESC_LEN}")
 
     body = content[match.end() :]
+    if "allowed-tools" in fm:
+        at = fm["allowed-tools"]
+        if not isinstance(at, str) or "," in at or "mcp__" in at:
+            errors.append(
+                f"allowed-tools must be a space-delimited portable string without commas or mcp__ prefixes (got {at!r})"
+            )
+
+    if "metadata" in fm:
+        meta = fm["metadata"]
+        if not isinstance(meta, dict):
+            errors.append(f"metadata must be a mapping of string->string (got {type(meta).__name__})")
+        else:
+            bad_meta = [
+                f"{k}={type(v).__name__}"
+                for k, v in meta.items()
+                if not isinstance(k, str) or not isinstance(v, str)
+            ]
+            if bad_meta:
+                errors.append(
+                    f"metadata values must all be strings per agentskills.io spec: {', '.join(bad_meta)}"
+                )
+
+    md_link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    skill_root = skill_dir.resolve()
+    for md_file in sorted(skill_dir.rglob("*.md")):
+        md_txt = md_file.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n")
+        # Strip fenced code blocks and inline backtick spans so illustrative examples are ignored.
+        stripped = re.sub(r"```.*?```", "", md_txt, flags=re.DOTALL)
+        stripped = re.sub(r"`[^`\n]*`", "", stripped)
+        for target in md_link_re.findall(stripped):
+            t = target.strip().split("#")[0].split("?")[0].strip("<>")
+            if not t or t.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            if any(ch in t for ch in ("<", ">", "{", "}", "*", "$", "【", "】")):
+                continue
+            resolved = (md_file.parent / t).resolve()
+            rel_md = md_file.relative_to(skill_dir).as_posix()
+            if not resolved.is_relative_to(skill_root):
+                errors.append(f"{rel_md}: markdown link escapes skill root: '{t}'")
+            elif not resolved.exists():
+                errors.append(f"{rel_md}: broken markdown link: '{t}'")
+
     fence_char = None
     fence_len = 0
     for lineno, line in enumerate(body.splitlines(), start=1):

@@ -3,12 +3,8 @@ name: repro-and-run-manifest
 description: 为每次实验运行生成绑定代码树 SHA-256、同名脚本相对路径、Git 状态、配置与种子、Python 环境及输入输出摘要的清单，并提供 verify 子命令检测运行后漂移。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - reproducibility
-    - manifest
-    - sha256
-    - drift-detection
+  version: 1.0.0
+  tags: reproducibility, manifest, sha256, drift-detection
 ---
 
 # 可复现运行清单与漂移校验

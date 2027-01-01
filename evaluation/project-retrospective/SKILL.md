@@ -3,11 +3,8 @@ name: project-retrospective
 description: Run a time-sliced scientific project retrospective that isolates pre-decision evidence from post-hoc outcomes, tags every statement as fact, interpretation, or recommendation, and documents explicit counterexamples and validity boundaries.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - evaluation
-    - retrospective
-    - epistemology
+  version: '1.0'
+  tags: evaluation, retrospective, epistemology
 ---
 
 # 时间切片项目复盘协议

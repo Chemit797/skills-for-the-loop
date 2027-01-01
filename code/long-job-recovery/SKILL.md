@@ -3,12 +3,8 @@ name: long-job-recovery
 description: 在中断或超时后核查长任务的真实存活状态（绝不盲信缓存 running 文本），按 SHA-256 与字节大小盘点完整与损坏/缺失分片，记录 stop_origin 并生成增量续跑清单。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - recovery
-    - checkpoint
-    - shards
-    - operations
+  version: 1.0.0
+  tags: recovery, checkpoint, shards, operations
 ---
 
 # 长任务中断核查与增量续跑

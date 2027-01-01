@@ -3,12 +3,8 @@ name: eval-diagnostic-plots
 description: 纯 Python 标准库生成三类评估诊断 SVG 图与单文件离线 HTML 报告包：本地与官方排名相关性及 top-k 倒挂散点、多数据集×多指标差值热图、父子消融瀑布图。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - diagnostics
-    - svg
-    - evaluation
-    - visualization
+  version: 1.0.0
+  tags: diagnostics, svg, evaluation, visualization
 ---
 
 # 评估诊断图生成工具（eval-diagnostic-plots）

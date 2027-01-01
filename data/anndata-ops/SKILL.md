@@ -4,13 +4,9 @@ description: 结构化操作 AnnData（.h5ad 与 Zarr）对象：低内存 backe
 license: MIT
 metadata:
   origin: curated-open
-  inspired_by: "scverse/anndata & K-Dense-AI/scientific-agent-skills"
-  version: "1.0.0"
-  tags:
-    - anndata
-    - h5ad
-    - zarr
-    - single-cell
+  inspired_by: scverse/anndata & K-Dense-AI/scientific-agent-skills
+  version: 1.0.0
+  tags: anndata, h5ad, zarr, single-cell
 ---
 
 # AnnData 结构操作与流式卫生

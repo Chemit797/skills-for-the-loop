@@ -3,12 +3,8 @@ name: h5ad-web-explorer
 description: 低内存流式扫描 .h5ad、.npz、.csv 矩阵并生成单文件零依赖离线交互式 HTML 浏览器，支持 2D obsm 散点着色、obs/var 分布、基因搜索、Panel 缺失基因检查与批次计数表。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - h5ad
-    - single-cell
-    - html-explorer
-    - profiling
+  version: 1.0.0
+  tags: h5ad, single-cell, html-explorer, profiling
 ---
 
 # 单细胞矩阵离线交互浏览器（h5ad-web-explorer）

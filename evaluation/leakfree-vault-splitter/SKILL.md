@@ -3,11 +3,8 @@ name: leakfree-vault-splitter
 description: Build lineage-aware train/dev/ood_diag/vault data splits grouped by entity, study, scaffold, and parent-child derivation, strip labels into public_blind tables, run 12 isolation/zero-overlap audits, and admit new external rows without mutating frozen split SHA-256.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - evaluation
-    - data-split
-    - leakage-audit
+  version: '1.0'
+  tags: evaluation, data-split, leakage-audit
 ---
 
 # 无泄漏血缘切分与封存保险库

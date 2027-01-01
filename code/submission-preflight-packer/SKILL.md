@@ -3,12 +3,8 @@ name: submission-preflight-packer
 description: 提交前与归档最终闸门：校验 CSV/TSV/JSONL/JSON 模式、行数、必填列与 ID 精确顺序、NaN/Inf/空值、可选 truth_read=false 回执断言、SHA-256 绑定及独立备份恢复核验（拒绝仅硬链接声明）。
 metadata:
   origin: self-built
-  version: "1.0.0"
-  tags:
-    - preflight
-    - submission
-    - verification
-    - backup-restore
+  version: 1.0.0
+  tags: preflight, submission, verification, backup-restore
 ---
 
 # 提交前预检与独立恢复验收

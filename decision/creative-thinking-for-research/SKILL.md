@@ -5,13 +5,7 @@ license: MIT
 metadata:
   version: 1.0.0
   author: Orchestra Research
-  tags:
-  - Creative Thinking
-  - Research Ideation
-  - Analogical Reasoning
-  - Problem Reformulation
-  - Cognitive Science
-  dependencies: []
+  tags: Creative Thinking, Research Ideation, Analogical Reasoning, Problem Reformulation, Cognitive Science
   origin: imported
 ---
 

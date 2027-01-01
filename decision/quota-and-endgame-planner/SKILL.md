@@ -3,13 +3,8 @@ name: quota-and-endgame-planner
 description: Plan remaining full iteration rounds from deadline, parallel or serial prep paths, and delivery margins; allocate scarce compute and submission quotas between safe exploitation and exploration; set endgame freeze cutoffs; and enforce five decoupled authorization gates.
 metadata:
   origin: self-built
-  version: "1.0"
-  tags:
-    - planning
-    - quota
-    - endgame
-    - gates
-    - scheduling
+  version: '1.0'
+  tags: planning, quota, endgame, gates, scheduling
 ---
 
 # 配额与终局规划器
